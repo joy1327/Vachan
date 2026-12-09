@@ -1,0 +1,156 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: #243B53;
+    --color-primary-deep: #102A43;
+    --color-primary-light: #334E68;
+    --color-accent-gold: #C6A15B;
+    --color-accent-gold-light: #DFC285;
+    --color-bg-ivory: #FAF7F0;
+    --color-bg-sage: #E8EFE8;
+    --color-card-white: #FFFFFF;
+    --color-text-main: #1E293B;
+    --color-text-body: #475569;
+    --color-text-secondary: #64748B;
+    --color-text-muted: #94A3B8;
+    --color-border: #E2E8F0;
+  }
+
+  .dark {
+    --color-primary: #38BDF8;
+    --color-primary-deep: #0B132B;
+    --color-primary-light: #1E2D44;
+    --color-accent-gold: #DFBE75;
+    --color-bg-ivory: #0B132B;
+    --color-bg-sage: #16253B;
+    --color-card-white: #16253B;
+    --color-text-main: #F8FAFC;
+    --color-text-body: #CBD5E1;
+    --color-text-secondary: #94A3B8;
+    --color-text-muted: #64748B;
+    --color-border: #263B59;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Noto Sans Gujarati', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    @apply bg-ivory text-vachanText-body transition-colors duration-200 min-h-screen flex flex-col antialiased selection:bg-gold/25 selection:text-forest-deep;
+  }
+
+  /* Dark mode root styles */
+  .dark body {
+    @apply bg-darkBg text-gray-200 selection:bg-gold/30 selection:text-gold-light;
+  }
+
+  /* Focus visible accessibility */
+  :focus-visible {
+    @apply outline-none ring-2 ring-gold ring-offset-2 ring-offset-ivory dark:ring-offset-darkBg;
+  }
+}
+
+/* Custom scrollbar for Bible chapters and modals */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #334E68;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #486581;
+}
+
+/* Highlight classes for verses */
+.highlight-gold {
+  background-color: rgba(198, 161, 91, 0.22);
+  border-bottom: 2px solid #C6A15B;
+  border-radius: 4px;
+}
+
+.highlight-sage {
+  background-color: rgba(110, 152, 123, 0.22);
+  border-bottom: 2px solid #6E987B;
+  border-radius: 4px;
+}
+
+.highlight-rose {
+  background-color: rgba(244, 114, 182, 0.2);
+  border-bottom: 2px solid #F472B6;
+  border-radius: 4px;
+}
+
+.highlight-blue {
+  background-color: rgba(56, 189, 248, 0.2);
+  border-bottom: 2px solid #38BDF8;
+  border-radius: 4px;
+}
+
+/* Reader font size classes */
+.reader-size-sm {
+  font-size: 1.05rem;
+  line-height: 1.95rem;
+}
+
+.reader-size-base {
+  font-size: 1.25rem;
+  line-height: 2.3rem;
+}
+
+.reader-size-lg {
+  font-size: 1.45rem;
+  line-height: 2.6rem;
+}
+
+.reader-size-xl {
+  font-size: 1.7rem;
+  line-height: 3.0rem;
+}
+
+/* Animation helpers */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.22s ease-out;
+}
+
+@keyframes scaleUp {
+  from { opacity: 0; transform: scale(0.96) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.animate-scale-up {
+  animation: scaleUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2s ease-in-out infinite;
+}
