@@ -13,12 +13,12 @@ import {
   Heart,
   HelpCircle,
   ChevronRight,
-  Quote,
 } from 'lucide-react';
 import { bibleService } from '../services/bibleService';
 import { useBible } from '../context/BibleContext';
 import { useToast } from '../context/ToastContext';
 import { useLanguage } from '../context/LanguageContext';
+import { copyToClipboard, shareContent } from '../utils/shareUtils';
 
 export const DailyVerse = () => {
   const { language, isEnglish } = useLanguage();
@@ -38,25 +38,24 @@ export const DailyVerse = () => {
   const fullText = `"${selectedEntry.text}"\n— ${selectedEntry.reference} (${isEnglish ? 'Vachan | Holy Bible' : 'વચન | પવિત્ર બાઇબલ'})`;
 
   const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(fullText);
+    const copied = await copyToClipboard(fullText);
+    if (copied) {
       addToast(isEnglish ? 'Verse copied to clipboard!' : 'વચન ક્લિપબોર્ડ પર કોપી થયું!', 'success');
-    } catch {
+    } else {
       addToast(isEnglish ? 'Unable to copy' : 'કોપી કરવામાં અસમર્થ', 'error');
     }
   };
 
   const handleShare = async () => {
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: `વચન — ${selectedEntry.reference}`,
-          text: fullText,
-          url: window.location.href,
-        });
-      } catch {}
-    } else {
-      handleCopy();
+    const result = await shareContent({
+      title: `વચન — ${selectedEntry.reference}`,
+      text: fullText,
+      url: window.location.href,
+    });
+    if (result === 'copied') {
+      addToast(isEnglish ? 'Verse copied to share!' : 'શેર કરવા માટે વચન કોપી થયું!', 'success');
+    } else if (result === 'failed') {
+      addToast(isEnglish ? 'Unable to copy' : 'કોપી કરવામાં અસમર્થ', 'error');
     }
   };
 
@@ -96,7 +95,7 @@ export const DailyVerse = () => {
 
       {/* Main Verse Hero Card */}
       <div className="rounded-3xl bg-white dark:bg-darkBg-card border border-stone-200/80 dark:border-darkBg-border shadow-soft-lg p-6 sm:p-10 relative overflow-hidden space-y-6">
-        <Quote className="absolute -bottom-8 -right-8 w-40 h-40 text-slate-100 dark:text-darkBg pointer-events-none stroke-[1]" />
+        <div className="absolute top-0 right-0 w-72 h-72 bg-gradient-to-br from-gold/15 to-transparent rounded-full blur-3xl pointer-events-none -mr-16 -mt-16" />
 
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-stone-200/70 dark:border-darkBg-border relative z-10">
           <div className="flex items-center gap-2 text-xs font-sans text-vachanText-secondary dark:text-gray-400 font-bold">
@@ -206,7 +205,7 @@ export const DailyVerse = () => {
           {selectedEntry.prayer && (
             <div className="p-5 rounded-2xl bg-forest/5 dark:bg-darkBg border border-forest/15 dark:border-darkBg-border space-y-2">
               <div className="text-xs font-bold uppercase tracking-wider text-forest dark:text-gold flex items-center gap-1.5">
-                <span>🙏</span>
+                <Sparkles className="w-3.5 h-3.5 text-gold" />
                 <span>{isEnglish ? 'Daily Guided Prayer' : 'આજની પ્રાર્થના (Daily Prayer)'}</span>
               </div>
               <p className="text-xs sm:text-sm italic text-vachanText-main dark:text-gray-200 leading-relaxed font-serif">

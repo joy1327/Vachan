@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import {
   Music,
   Search,
@@ -8,7 +8,6 @@ import {
   ArrowRight,
   Volume2,
   X,
-  Settings,
   FileAudio,
   ChevronDown,
 } from 'lucide-react';
@@ -17,6 +16,7 @@ import { useToast } from '../context/ToastContext';
 import { SongArtwork } from '../components/songs/SongArtwork';
 import { EmptyState } from '../components/common/EmptyState';
 import { SkeletonLoader } from '../components/common/SkeletonLoader';
+import { shareContent } from '../utils/shareUtils';
 
 const PAGE_SIZE = 36;
 
@@ -67,7 +67,6 @@ export const SongSangrah = () => {
           s.authorOrSource?.toLowerCase().includes(q)
       );
 
-      // Put exact song number match at the top when searching a number
       if (numericQ !== null) {
         return list.sort((a, b) => {
           const aExact = Number(a.songNumber) === numericQ ? 0 : 1;
@@ -92,27 +91,21 @@ export const SongSangrah = () => {
   );
 
   const handleShareSong = async (e, song) => {
+    e.preventDefault();
     e.stopPropagation();
     const shareUrl = `${window.location.origin}/songs/${song.id}`;
-    const shareText = `✝️ #${song.songNumber} ${song.title}\n\n${song.lyrics}\n\n— ગુજરાતી ખ્રિસ્તી ભજન સંગ્રહ (વચન)\n${shareUrl}`;
+    const shareText = `✝️ #${song.songNumber} ${song.title}\n\n${song.lyrics}\n\n— વચન • ભજન સંગ્રહ (Bhajan Sangrah)\n${shareUrl}`;
 
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: `${song.title} — ભજન સંગ્રહ #${song.songNumber}`,
-          text: shareText,
-          url: shareUrl,
-        });
-      } catch {
-        // cancelled
-      }
-    } else {
-      try {
-        await navigator.clipboard.writeText(shareText);
-        addToast('ગીતનું લખાણ શેર કરવા માટે કોપી થયું!', 'success');
-      } catch {
-        addToast('કોપી કરવામાં અસમર્થ', 'error');
-      }
+    const result = await shareContent({
+      title: `${song.title} — ભજન સંગ્રહ #${song.songNumber}`,
+      text: shareText,
+      url: shareUrl,
+    });
+
+    if (result === 'copied') {
+      addToast('ગીતનું લખાણ શેર કરવા માટે કોપી થયું!', 'success');
+    } else if (result === 'failed') {
+      addToast('શેર અથવા કોપી કરવામાં અસમર્થ', 'error');
     }
   };
 
@@ -133,7 +126,7 @@ export const SongSangrah = () => {
             </h1>
 
             <p className="text-xs sm:text-base text-ivory/80 leading-relaxed">
-              ભજન સંગ્રહના પરંપરાગત ખ્રિસ્તી સ્તોત્રો, આરાધના, સ્તુતિ, પ્રાર્થના, નાતાલ અને ઈસ્ટર ગીતો — ગીત નંબર અથવા શબ્દો વડે શોધો, વાંચો અને સાંભળો.
+              ભજન સંગ્રહના પરંપરાગત ખ્રિસ્તી સ્તોત્રો, આરાધના, સ્તુતિ, પ્રાર્થના, નાતાલ અને ઈસ્ટર ગીતો — ગીત નંબર અથવા શબ્દો વડે શોધો, વાંચો અને MP3 સાંભળો.
             </p>
           </div>
 
@@ -149,14 +142,6 @@ export const SongSangrah = () => {
               <Heart className={`w-4 h-4 ${selectedCategory === 'favorites' ? 'fill-forest-deep' : 'text-gold'}`} />
               <span>મનપસંદ ({favoriteIds.length})</span>
             </button>
-
-            <Link
-              to="/songs/admin"
-              className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-ivory text-xs sm:text-sm font-bold border border-white/20 flex items-center gap-2 transition-all"
-            >
-              <Settings className="w-4 h-4 text-gold" />
-              <span>સંચાલક પેનલ (Admin)</span>
-            </Link>
           </div>
         </div>
       </section>
@@ -173,7 +158,7 @@ export const SongSangrah = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="ભજન નંબર (દા.ત. 1, 6, 263), ગીતનું નામ અથવા શબ્દો લખીને શોધો..."
-              className="w-full pl-11 pr-10 py-3 rounded-2xl border border-stone-200/80 dark:border-darkBg-border bg-stone-50 dark:bg-darkBg text-forest-deep dark:text-white placeholder:text-vachanText-muted text-sm focus:outline-none focus:ring-2 focus:ring-gold/60 transition-all"
+              className="w-full pl-11 pr-10 py-3 rounded-2xl border border-stone-200/80 dark:border-darkBg-border bg-stone-50 dark:bg-darkBg text-forest-deep dark:text-white placeholder:text-vachanText-muted text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-gold/60 transition-all"
             />
             {searchQuery && (
               <button
@@ -187,7 +172,7 @@ export const SongSangrah = () => {
           </div>
 
           {/* Category Filter Chips */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-1">
+          <div className="flex items-center gap-2 overflow-x-auto scrollbar-none pb-1">
             <button
               onClick={() => setSelectedCategory('all')}
               className={`whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
@@ -243,7 +228,7 @@ export const SongSangrah = () => {
         </div>
 
         {/* Results Info Bar */}
-        <div className="flex items-center justify-between text-xs text-vachanText-secondary dark:text-gray-400 px-1">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-vachanText-secondary dark:text-gray-400 px-1">
           <span>
             કુલ <strong className="text-forest-deep dark:text-gold font-sans">{filteredSongs.length}</strong> ભજન સંગ્રહ ગીતો મળી આવ્યા (દર્શિત: {visibleSongs.length})
           </span>
@@ -297,20 +282,27 @@ export const SongSangrah = () => {
                     className="rounded-3xl bg-white dark:bg-darkBg-card border border-stone-200/80 dark:border-darkBg-border hover:border-gold/70 hover:shadow-soft-lg transition-all cursor-pointer group overflow-hidden flex flex-col shadow-xs"
                   >
                     {/* Artwork Header */}
-                    <div className="relative h-32">
-                      <SongArtwork song={song} className="w-full h-full" />
+                    <div className="relative h-44 sm:h-48 bg-white border-b border-stone-200/80 dark:border-darkBg-border">
+                      <SongArtwork
+                        song={song}
+                        fit="contain"
+                        showOverlay={false}
+                        className="w-full h-full"
+                      />
 
                       {/* Top Right Quick Actions */}
                       <div className="absolute top-2.5 right-2.5 flex items-center gap-1.5 z-10">
                         <button
+                          type="button"
                           onClick={(e) => {
+                            e.preventDefault();
                             e.stopPropagation();
                             toggleFavorite(song.id);
                           }}
-                          className={`w-8 h-8 rounded-xl backdrop-blur-md flex items-center justify-center transition-all border ${
+                          className={`w-9 h-9 rounded-xl backdrop-blur-md flex items-center justify-center transition-all border shadow-xs ${
                             fav
-                              ? 'bg-rose-500/90 text-white border-rose-400 shadow-sm'
-                              : 'bg-black/45 text-white/90 border-white/20 hover:bg-black/65'
+                              ? 'bg-rose-500 text-white border-rose-500'
+                              : 'bg-forest/85 text-ivory border-forest/20 hover:bg-forest'
                           }`}
                           title={fav ? 'મનપસંદમાંથી દૂર કરો' : 'મનપસંદમાં ઉમેરો'}
                           aria-label="Toggle Favorite"
@@ -319,8 +311,9 @@ export const SongSangrah = () => {
                         </button>
 
                         <button
+                          type="button"
                           onClick={(e) => handleShareSong(e, song)}
-                          className="w-8 h-8 rounded-xl bg-black/45 hover:bg-black/65 backdrop-blur-md text-white/90 border border-white/20 flex items-center justify-center transition-all"
+                          className="w-9 h-9 rounded-xl bg-forest/85 hover:bg-forest backdrop-blur-md text-ivory border border-forest/20 shadow-xs flex items-center justify-center transition-all"
                           title="ગીત શેર કરો"
                           aria-label="Share Song"
                         >
@@ -329,21 +322,17 @@ export const SongSangrah = () => {
                       </div>
 
                       {/* Category Pill Bottom Left */}
-                      <span className="absolute bottom-2.5 left-3 px-2.5 py-0.5 rounded-lg bg-black/55 backdrop-blur-sm text-ivory text-[11px] font-bold border border-white/15">
+                      <span className="absolute bottom-2.5 left-3 px-2.5 py-0.5 rounded-lg bg-forest/90 backdrop-blur-sm text-ivory text-[11px] font-bold border border-forest-light/40 shadow-xs">
                         {cat?.name}
                       </span>
 
-                      {/* Audio Badge Bottom Right */}
-                      <span
-                        className={`absolute bottom-2.5 right-3 px-2 py-0.5 rounded-lg text-[10px] font-bold flex items-center gap-1 shadow-xs ${
-                          hasUploadedTrack
-                            ? 'bg-gold text-forest-deep'
-                            : 'bg-white/20 backdrop-blur-sm text-ivory border border-white/20'
-                        }`}
-                      >
-                        <Volume2 className="w-3 h-3" />
-                        {hasUploadedTrack ? 'ઓડિયો MP3' : 'પઠન'}
-                      </span>
+                      {/* Audio Badge Bottom Right (only shown when MP3 is available) */}
+                      {hasUploadedTrack && (
+                        <span className="absolute bottom-2.5 right-3 px-2 py-0.5 rounded-lg text-[10px] font-bold flex items-center gap-1 shadow-xs bg-gold text-forest-deep">
+                          <Volume2 className="w-3 h-3" />
+                          ઓડિયો MP3
+                        </span>
+                      )}
                     </div>
 
                     {/* Card Body */}

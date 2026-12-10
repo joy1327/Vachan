@@ -277,7 +277,7 @@ export const Home = () => {
                 <span>{isEnglish ? 'Gujarati Christian Worship & Hymns' : 'ગુજરાતી ખ્રિસ્તી સંગીત અને સ્તોત્રો'}</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-forest-deep dark:text-ivory">
-                ગુજરાતી ખ્રિસ્તી ગીતોનો સંગ્રહ (Song Sangrah)
+                ભજન સંગ્રહ (Bhajan Sangrah)
               </h2>
               <p className="text-xs sm:text-sm text-vachanText-body dark:text-gray-300 leading-relaxed">
                 {isEnglish
@@ -285,19 +285,13 @@ export const Home = () => {
                   : 'આરાધના, સ્તુતિ, પ્રાર્થના, પરંપરાગત સ્તોત્રો, નાતાલ અને ઈસ્ટરનાં શુદ્ધ ગુજરાતી ખ્રિસ્તી ગીતો સ્પષ્ટ લખાણ અને ઓડિયો સાથે માણો.'}
               </p>
             </div>
-            <div className="md:col-span-4 flex flex-col gap-2.5">
+            <div className="md:col-span-4 flex flex-col justify-center">
               <Link
                 to="/songs"
                 className="w-full py-3.5 rounded-2xl bg-forest hover:bg-forest-light text-ivory text-center font-bold text-sm transition-all shadow-sm flex items-center justify-center gap-2"
               >
                 <Music className="w-4 h-4 text-gold" />
-                <span>{isEnglish ? 'Open Song Sangrah' : 'ગીત સંગ્રહ ખોલો'}</span>
-              </Link>
-              <Link
-                to="/songs/admin"
-                className="w-full py-3 rounded-2xl bg-stone-100 dark:bg-darkBg text-forest-deep dark:text-gray-200 text-center font-bold text-xs hover:bg-stone-200 transition-all border border-stone-200/80 dark:border-darkBg-border"
-              >
-                {isEnglish ? 'Song Admin Panel' : 'સંચાલક પેનલ (Admin)'}
+                <span>{isEnglish ? 'Open Bhajan Sangrah' : 'ભજન સંગ્રહ ખોલો'}</span>
               </Link>
             </div>
           </div>

@@ -14,7 +14,12 @@ export const SongProvider = ({ children }) => {
 
   const [categories, setCategories] = useState(() => songStorageService.getCategories());
   const [favoriteIds, setFavoriteIds] = useState(() => songStorageService.getFavoriteIds());
+  const favoriteIdsRef = useRef(favoriteIds);
   const [songFontSize, setSongFontSizeState] = useState(() => songStorageService.getSongFontSize());
+
+  useEffect(() => {
+    favoriteIdsRef.current = favoriteIds;
+  }, [favoriteIds]);
 
   // Object URL cache for IndexedDB media blobs: { mediaId: objectUrl }
   const [mediaUrls, setMediaUrls] = useState({});
@@ -104,18 +109,22 @@ export const SongProvider = ({ children }) => {
 
   const toggleFavorite = useCallback(
     (songId) => {
-      setFavoriteIds((prev) => {
-        const exists = prev.includes(songId);
-        const updated = exists ? prev.filter((id) => id !== songId) : [songId, ...prev];
-        songStorageService.saveFavoriteIds(updated);
-        addToast(
-          exists
-            ? 'ગીત મનપસંદ યાદીમાંથી દૂર કરવામાં આવ્યું'
-            : 'ગીત મનપસંદ યાદીમાં ઉમેરવામાં આવ્યું ❤️',
-          exists ? 'info' : 'success'
-        );
-        return updated;
-      });
+      const currentFavs = favoriteIdsRef.current;
+      const exists = currentFavs.includes(songId);
+      const updated = exists
+        ? currentFavs.filter((id) => id !== songId)
+        : [songId, ...currentFavs];
+
+      favoriteIdsRef.current = updated;
+      songStorageService.saveFavoriteIds(updated);
+      setFavoriteIds(updated);
+
+      addToast(
+        exists
+          ? 'ગીત મનપસંદ યાદીમાંથી દૂર કરવામાં આવ્યું'
+          : 'ગીત મનપસંદ યાદીમાં ઉમેરવામાં આવ્યું ❤️',
+        exists ? 'info' : 'success'
+      );
     },
     [addToast]
   );

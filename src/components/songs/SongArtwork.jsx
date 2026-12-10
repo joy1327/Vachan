@@ -12,7 +12,13 @@ const CATEGORY_GRADIENTS = {
   devotional: 'from-[#1D3557] via-[#2B6CB0] to-[#102A43]',
 };
 
-export const SongArtwork = ({ song, size = 'md', className = '' }) => {
+export const SongArtwork = ({
+  song,
+  size = 'md',
+  fit = 'cover',
+  showOverlay = true,
+  className = '',
+}) => {
   const { getThumbnailSrc } = useSongs();
   const [imgFailed, setImgFailed] = useState(false);
 
@@ -20,17 +26,32 @@ export const SongArtwork = ({ song, size = 'md', className = '' }) => {
   const gradient = CATEGORY_GRADIENTS[song?.category] || CATEGORY_GRADIENTS.worship;
 
   if (thumbnailSrc && !imgFailed) {
+    const isContain = fit === 'contain';
     return (
-      <div className={`relative overflow-hidden bg-forest-deep ${className}`}>
+      <div
+        className={`relative overflow-hidden ${
+          isContain ? 'bg-white' : 'bg-forest-deep'
+        } ${className}`}
+      >
         <img
           src={thumbnailSrc}
           alt={song?.title || 'Christian Song Artwork'}
           onError={() => setImgFailed(true)}
-          className="w-full h-full object-cover"
+          className={`w-full h-full ${
+            isContain ? 'object-contain p-2' : 'object-cover'
+          }`}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
+        {showOverlay && (
+          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
+        )}
         {song?.songNumber && (
-          <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-lg bg-black/55 backdrop-blur-sm text-gold-light text-[11px] font-sans font-bold border border-gold/30">
+          <span
+            className={`absolute top-2.5 left-2.5 px-2 py-0.5 rounded-lg text-[11px] font-sans font-bold border ${
+              isContain && !showOverlay
+                ? 'bg-forest text-gold-light border-forest-light shadow-xs'
+                : 'bg-black/55 backdrop-blur-sm text-gold-light border-gold/30'
+            }`}
+          >
             #{song.songNumber}
           </span>
         )}

@@ -1,9 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Sparkles, Copy, Share2, Bookmark, BookmarkCheck, ArrowRight, Sun, Quote } from 'lucide-react';
+import { Sparkles, Copy, Share2, Bookmark, BookmarkCheck, ArrowRight, Sun } from 'lucide-react';
 import { useBible } from '../../context/BibleContext';
 import { useToast } from '../../context/ToastContext';
 import { useLanguage } from '../../context/LanguageContext';
+import { copyToClipboard, shareContent } from '../../utils/shareUtils';
 
 export const DailyVerseCard = ({ verseData, showReflection = true, className = '' }) => {
   const { toggleBookmark, isBookmarked } = useBible();
@@ -16,27 +17,24 @@ export const DailyVerseCard = ({ verseData, showReflection = true, className = '
   const fullText = `"${verseData.text}"\n— ${verseData.reference} (${isEnglish ? 'Vachan | Holy Bible' : 'વચન | પવિત્ર બાઇબલ'})`;
 
   const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(fullText);
+    const copied = await copyToClipboard(fullText);
+    if (copied) {
       addToast(isEnglish ? 'Verse copied to clipboard!' : 'આજનું વચન કોપી કરવામાં આવ્યું!', 'success');
-    } catch {
+    } else {
       addToast(isEnglish ? 'Unable to copy' : 'કોપી કરવામાં અસમર્થ', 'error');
     }
   };
 
   const handleShare = async () => {
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: `વચન — ${verseData.reference}`,
-          text: fullText,
-          url: window.location.href,
-        });
-      } catch {
-        // cancelled
-      }
-    } else {
-      handleCopy();
+    const result = await shareContent({
+      title: `વચન — ${verseData.reference}`,
+      text: fullText,
+      url: window.location.href,
+    });
+    if (result === 'copied') {
+      addToast(isEnglish ? 'Verse copied to share!' : 'શેર કરવા માટે વચન કોપી થયું!', 'success');
+    } else if (result === 'failed') {
+      addToast(isEnglish ? 'Unable to copy' : 'કોપી કરવામાં અસમર્થ', 'error');
     }
   };
 
@@ -54,9 +52,8 @@ export const DailyVerseCard = ({ verseData, showReflection = true, className = '
     <div
       className={`relative overflow-hidden rounded-3xl bg-white dark:bg-darkBg-card border border-stone-200/80 dark:border-darkBg-border shadow-soft-lg p-6 sm:p-9 font-gujarati transition-all ${className}`}
     >
-      {/* Subtle Background Accent & Watermark */}
+      {/* Subtle Top-Right Ambient Gold Accent */}
       <div className="absolute top-0 right-0 w-72 h-72 bg-gradient-to-br from-gold/15 to-transparent rounded-full blur-3xl pointer-events-none -mr-16 -mt-16" />
-      <Quote className="absolute -bottom-6 -right-6 w-36 h-36 text-slate-100 dark:text-darkBg pointer-events-none stroke-[1]" />
 
       {/* Top Header Badge & Action Icons */}
       <div className="flex items-center justify-between mb-6 relative z-10">

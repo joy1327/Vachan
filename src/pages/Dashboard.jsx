@@ -81,7 +81,7 @@ export const Dashboard = () => {
       </div>
 
       {/* Tabs */}
-      <div className="flex flex-wrap items-center gap-2 border-b border-stone-200/70 dark:border-darkBg-border pb-4">
+      <div className="flex items-center gap-2 border-b border-stone-200/70 dark:border-darkBg-border pb-4 overflow-x-auto scrollbar-none">
         {[
           {
             id: 'bookmarks',
@@ -114,7 +114,7 @@ export const Dashboard = () => {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 ${
+              className={`whitespace-nowrap shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 ${
                 activeTab === tab.id
                   ? 'bg-forest text-gold-light dark:bg-forest-light dark:text-ivory shadow-soft font-bold'
                   : 'bg-white dark:bg-darkBg text-vachanText-body dark:text-gray-300 hover:bg-slate-100 border border-stone-200/70 dark:border-darkBg-border'
@@ -343,7 +343,7 @@ export const Dashboard = () => {
             </div>
 
             {/* Reading theme setting */}
-            <div className="flex items-center justify-between pb-4 border-b border-stone-200/70 dark:border-darkBg-border">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-stone-200/70 dark:border-darkBg-border">
               <div>
                 <h4 className="text-sm font-bold text-vachanText-main dark:text-gray-200">
                   {isEnglish ? 'Reading Theme' : 'થીમ (Theme)'}
@@ -354,7 +354,7 @@ export const Dashboard = () => {
               </div>
               <button
                 onClick={toggleTheme}
-                className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-darkBg text-xs font-bold text-forest-deep dark:text-gold border border-stone-200/70 dark:border-darkBg-border"
+                className="self-start sm:self-auto px-4 py-2 rounded-xl bg-slate-100 dark:bg-darkBg text-xs font-bold text-forest-deep dark:text-gold border border-stone-200/70 dark:border-darkBg-border shrink-0"
               >
                 {theme === 'dark'
                   ? (isEnglish ? 'Dark Mode' : 'અંધકાર મોડ (Dark)')
@@ -363,7 +363,7 @@ export const Dashboard = () => {
             </div>
 
             {/* Font size */}
-            <div className="flex items-center justify-between pb-4 border-b border-stone-200/70 dark:border-darkBg-border">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-stone-200/70 dark:border-darkBg-border">
               <div>
                 <h4 className="text-sm font-bold text-vachanText-main dark:text-gray-200">
                   {isEnglish ? 'Default Font Size' : 'ડિફોલ્ટ અક્ષર કદ (Font Size)'}
@@ -375,7 +375,7 @@ export const Dashboard = () => {
               <select
                 value={fontSize}
                 onChange={(e) => setFontSize(e.target.value)}
-                className="px-3 py-1.5 rounded-xl border border-stone-200/70 dark:border-darkBg-border bg-white dark:bg-darkBg text-xs font-bold"
+                className="self-start sm:self-auto px-3 py-2 sm:py-1.5 rounded-xl border border-stone-200/70 dark:border-darkBg-border bg-white dark:bg-darkBg text-sm sm:text-xs font-bold shrink-0"
               >
                 <option value="sm">{isEnglish ? 'Small' : 'નાના (Small)'}</option>
                 <option value="base">{isEnglish ? 'Medium' : 'સામાન્ય (Medium)'}</option>
@@ -398,7 +398,7 @@ export const Dashboard = () => {
             </div>
 
             {/* Clear All Data */}
-            <div className="pt-4 border-t border-stone-200/70 dark:border-darkBg-border flex items-center justify-between">
+            <div className="pt-4 border-t border-stone-200/70 dark:border-darkBg-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <h4 className="text-sm font-bold text-red-600 dark:text-red-400">
                   {isEnglish ? 'Clear All Data' : 'તમામ ડેટા સાફ કરો (Clear All Data)'}
@@ -411,7 +411,7 @@ export const Dashboard = () => {
               </div>
               <button
                 onClick={() => setIsConfirmClearOpen(true)}
-                className="px-4 py-2 rounded-xl bg-red-50 dark:bg-red-950/60 text-red-700 dark:text-red-300 hover:bg-red-100 text-xs font-bold transition-colors flex items-center gap-1.5 border border-red-200 dark:border-red-900"
+                className="self-start sm:self-auto px-4 py-2.5 sm:py-2 rounded-xl bg-red-50 dark:bg-red-950/60 text-red-700 dark:text-red-300 hover:bg-red-100 text-xs font-bold transition-colors flex items-center gap-1.5 border border-red-200 dark:border-red-900 shrink-0"
               >
                 <Trash2 className="w-4 h-4" />
                 <span>{isEnglish ? 'Clear Data' : 'ડેટા સાફ કરો'}</span>

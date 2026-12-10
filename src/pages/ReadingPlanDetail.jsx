@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -14,14 +14,17 @@ import confetti from 'canvas-confetti';
 import { READING_PLANS } from '../data/readingPlans';
 import { useBible } from '../context/BibleContext';
 import { useLanguage } from '../context/LanguageContext';
+import { ConfirmationModal } from '../components/common/ConfirmationModal';
 
 export const ReadingPlanDetail = () => {
   const { planId } = useParams();
   const navigate = useNavigate();
   const { planProgress, togglePlanDay, resetPlan } = useBible();
   const { isEnglish } = useLanguage();
+  const [confirmResetOpen, setConfirmResetOpen] = useState(false);
 
   const plan = READING_PLANS.find((p) => p.id === planId) || READING_PLANS[0];
+  const scheduleDays = plan.days || plan.schedule || [];
   const completedDays = planProgress[plan.id] || [];
   const progressPercent = Math.round((completedDays.length / plan.duration) * 100);
   const isCompleted = progressPercent >= 100;
@@ -63,11 +66,8 @@ export const ReadingPlanDetail = () => {
           </div>
 
           <button
-            onClick={() => {
-              if (window.confirm(isEnglish ? 'Reset progress for this plan?' : 'શું તમે આ યોજનાની પ્રગતિ ફરીથી શરૂ કરવા માંગો છો?')) {
-                resetPlan(plan.id);
-              }
-            }}
+            type="button"
+            onClick={() => setConfirmResetOpen(true)}
             className="text-xs text-vachanText-muted hover:text-red-500 flex items-center gap-1 font-semibold transition-colors"
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -125,33 +125,36 @@ export const ReadingPlanDetail = () => {
         </h2>
 
         <div className="space-y-3">
-          {plan.schedule.map((dayItem) => {
+          {scheduleDays.map((dayItem) => {
             const isDone = completedDays.includes(dayItem.day);
+            const passageRef = dayItem.reference || dayItem.passage;
             return (
               <div
                 key={dayItem.day}
-                className={`p-4 sm:p-5 rounded-2xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-card ${
+                className={`p-4 sm:p-5 rounded-2xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 shadow-card ${
                   isDone
                     ? 'bg-slate-50 dark:bg-darkBg/60 border-stone-200/70 dark:border-darkBg-border opacity-90'
                     : 'bg-white dark:bg-darkBg-card border-stone-200/80 dark:border-darkBg-border hover:border-gold'
                 }`}
               >
-                <div className="flex items-start sm:items-center gap-3.5">
+                <div className="flex items-start gap-3.5 min-w-0">
                   <button
+                    type="button"
                     onClick={() => togglePlanDay(plan.id, dayItem.day)}
-                    className={`w-7 h-7 rounded-xl flex items-center justify-center transition-all flex-shrink-0 mt-0.5 sm:mt-0 ${
+                    className={`w-7 h-7 rounded-xl flex items-center justify-center transition-all flex-shrink-0 mt-0.5 ${
                       isDone
                         ? 'bg-emerald-600 text-white shadow-xs'
                         : 'border-2 border-slate-300 dark:border-darkBg-border hover:border-gold'
                     }`}
                     title={isDone ? (isEnglish ? 'Mark as incomplete' : 'અપૂર્ણ ચિહ્નિત કરો') : (isEnglish ? 'Mark as completed' : 'પૂર્ણ ચિહ્નિત કરો')}
+                    aria-label={isDone ? 'Mark day incomplete' : 'Mark day completed'}
                   >
                     {isDone && <CheckCircle2 className="w-4 h-4" />}
                   </button>
 
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs font-sans font-bold text-gold">
+                  <div className="min-w-0 space-y-1">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                      <span className="text-xs font-sans font-bold text-gold shrink-0">
                         {isEnglish ? `Day ${dayItem.day}` : `દિવસ ${dayItem.day}`}
                       </span>
                       <h4
@@ -164,16 +167,23 @@ export const ReadingPlanDetail = () => {
                         {dayItem.title}
                       </h4>
                     </div>
-                    <span className="text-xs text-vachanText-secondary dark:text-gray-400 font-sans font-semibold">
-                      {dayItem.passage}
-                    </span>
+                    {passageRef && (
+                      <span className="block text-xs text-vachanText-secondary dark:text-gray-400 font-sans font-semibold">
+                        {passageRef}
+                      </span>
+                    )}
+                    {dayItem.thought && (
+                      <p className="text-xs text-vachanText-body dark:text-gray-400 leading-relaxed">
+                        {dayItem.thought}
+                      </p>
+                    )}
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 self-end sm:self-center">
+                <div className="flex items-center gap-2 self-stretch sm:self-center shrink-0">
                   <Link
                     to={`/read/${dayItem.bookId}/${dayItem.chapter}`}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-forest/10 dark:bg-darkBg text-forest dark:text-gold hover:bg-forest hover:text-ivory dark:hover:bg-forest-light text-xs font-bold transition-all"
+                    className="w-full sm:w-auto justify-center inline-flex items-center gap-1.5 px-4 py-2 sm:py-1.5 rounded-xl bg-forest/10 dark:bg-darkBg text-forest dark:text-gold hover:bg-forest hover:text-ivory dark:hover:bg-forest-light text-xs font-bold transition-all whitespace-nowrap"
                   >
                     <BookOpen className="w-3.5 h-3.5" />
                     <span>{isEnglish ? 'Read Chapter' : 'અધ્યાય વાંચો'}</span>
@@ -184,6 +194,23 @@ export const ReadingPlanDetail = () => {
           })}
         </div>
       </div>
+      <ConfirmationModal
+        isOpen={confirmResetOpen}
+        title={isEnglish ? 'Reset reading plan progress?' : 'યોજના પ્રગતિ રીસેટ કરવી છે?'}
+        message={
+          isEnglish
+            ? 'Are you sure you want to reset completed days for this reading plan?'
+            : 'શું તમે આ યોજનાની પૂર્ણ કરેલી પ્રગતિ ફરીથી શરૂ કરવા માંગો છો?'
+        }
+        confirmText={isEnglish ? 'Yes, Reset' : 'હા, રીસેટ કરો'}
+        cancelText={isEnglish ? 'Cancel' : 'રદ કરો'}
+        isDangerous={true}
+        onConfirm={() => {
+          resetPlan(plan.id);
+          setConfirmResetOpen(false);
+        }}
+        onCancel={() => setConfirmResetOpen(false)}
+      />
     </div>
   );
 };

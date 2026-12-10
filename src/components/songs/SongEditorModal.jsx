@@ -386,7 +386,7 @@ export const SongEditorModal = ({ isOpen, onClose, editingSong }) => {
               rows={8}
               value={lyrics}
               onChange={(e) => setLyrics(e.target.value)}
-              placeholder={`દરેક અંતરા વચ્ચે એક ખાલી લાઇન છોડો જેથી વાંચન અને ઓડિયો પઠન સ્પષ્ટ દેખાય.\n\nપલ્લવી:\n...\n\n૧.\n...`}
+              placeholder={`દરેક અંતરા વચ્ચે એક ખાલી લાઇન છોડો જેથી ગીતનું વાંચન સ્પષ્ટ દેખાય.\n\nપલ્લવી:\n...\n\n૧.\n...`}
               className="w-full p-4 rounded-2xl border border-stone-200/80 dark:border-darkBg-border bg-ivory/40 dark:bg-darkBg text-forest-deep dark:text-white text-base leading-relaxed font-gujarati focus:outline-none focus:ring-2 focus:ring-gold/60"
             />
           </div>

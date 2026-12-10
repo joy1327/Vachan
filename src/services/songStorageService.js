@@ -10,7 +10,8 @@ import { SONG_CATEGORIES } from '../data/songsData';
 
 const KEYS = {
   LEGACY_SONGS_V1: 'vachan_songs_catalog_v1',
-  OVERRIDES: 'vachan_songs_overrides_v2',
+  LEGACY_OVERRIDES_V2: 'vachan_songs_overrides_v2',
+  OVERRIDES: 'vachan_songs_overrides_v3',
   CATEGORIES: 'vachan_song_categories_v1',
   FAVORITES: 'vachan_song_favorites_v1',
   FONT_SIZE: 'vachan_song_font_size_v1',
@@ -47,10 +48,15 @@ const safeSet = (key, value) => {
   }
 };
 
-// Remove old v1 seed song catalog if present
+// Remove legacy v1/v2 catalog overrides if present
 try {
-  if (typeof localStorage !== 'undefined' && localStorage.getItem(KEYS.LEGACY_SONGS_V1)) {
-    localStorage.removeItem(KEYS.LEGACY_SONGS_V1);
+  if (typeof localStorage !== 'undefined') {
+    if (localStorage.getItem(KEYS.LEGACY_SONGS_V1)) {
+      localStorage.removeItem(KEYS.LEGACY_SONGS_V1);
+    }
+    if (localStorage.getItem(KEYS.LEGACY_OVERRIDES_V2)) {
+      localStorage.removeItem(KEYS.LEGACY_OVERRIDES_V2);
+    }
   }
 } catch {}
 

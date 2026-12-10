@@ -219,7 +219,7 @@ export const About = () => {
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder={isEnglish ? 'Enter your name' : 'નામ લખો'}
-                  className="w-full px-4 py-2.5 rounded-xl border border-stone-200/70 dark:border-darkBg-border bg-slate-50 dark:bg-darkBg text-sm focus:outline-none focus:ring-2 focus:ring-gold"
+                  className="w-full px-4 py-2.5 rounded-xl border border-stone-200/70 dark:border-darkBg-border bg-slate-50 dark:bg-darkBg text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-gold"
                 />
               </div>
               <div>
@@ -232,7 +232,7 @@ export const About = () => {
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   placeholder="your.email@example.com"
-                  className="w-full px-4 py-2.5 rounded-xl border border-stone-200/70 dark:border-darkBg-border bg-slate-50 dark:bg-darkBg text-sm focus:outline-none focus:ring-2 focus:ring-gold"
+                  className="w-full px-4 py-2.5 rounded-xl border border-stone-200/70 dark:border-darkBg-border bg-slate-50 dark:bg-darkBg text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-gold"
                 />
               </div>
             </div>
@@ -247,13 +247,13 @@ export const About = () => {
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                 placeholder={isEnglish ? 'Write your message or prayer note here...' : 'તમારો સંદેશ અહીં લખો...'}
-                className="w-full p-4 rounded-xl border border-stone-200/70 dark:border-darkBg-border bg-slate-50 dark:bg-darkBg text-sm focus:outline-none focus:ring-2 focus:ring-gold"
+                className="w-full p-4 rounded-xl border border-stone-200/70 dark:border-darkBg-border bg-slate-50 dark:bg-darkBg text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-gold"
               />
             </div>
 
             <button
               type="submit"
-              className="px-6 py-3 rounded-xl bg-forest dark:bg-forest-light text-ivory text-xs sm:text-sm font-bold hover:brightness-110 transition-all shadow-sm flex items-center gap-2 border border-gold/30"
+              className="w-full sm:w-auto justify-center px-6 py-3 rounded-xl bg-forest dark:bg-forest-light text-ivory text-xs sm:text-sm font-bold hover:brightness-110 transition-all shadow-sm flex items-center gap-2 border border-gold/30"
             >
               <Send className="w-4 h-4 text-gold" />
               <span>{isEnglish ? 'Send Message' : 'સંદેશ મોકલો'}</span>

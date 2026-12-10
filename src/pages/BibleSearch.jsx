@@ -94,11 +94,12 @@ export const BibleSearch = () => {
     performSearch(suggestedQ);
   };
 
-  // Helper to highlight matching terms
+  // Helper to highlight matching terms safely
   const highlightMatches = (text, keyword) => {
     if (!keyword || !keyword.trim()) return text;
     const cleanWord = keyword.trim();
-    const parts = text.split(new RegExp(`(${cleanWord})`, 'gi'));
+    const escaped = cleanWord.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const parts = text.split(new RegExp(`(${escaped})`, 'gi'));
     return parts.map((part, i) =>
       part.toLowerCase() === cleanWord.toLowerCase() ? (
         <mark key={i} className="bg-gold/30 text-forest-deep dark:text-gold dark:bg-gold/20 font-bold px-1 rounded">
@@ -159,9 +160,9 @@ export const BibleSearch = () => {
         </div>
 
         {/* Filters Row */}
-        <div className="flex flex-wrap items-center justify-between gap-3 text-xs bg-slate-50 dark:bg-darkBg p-3 rounded-2xl border border-stone-200/70 dark:border-darkBg-border">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs bg-slate-50 dark:bg-darkBg p-3 rounded-2xl border border-stone-200/70 dark:border-darkBg-border">
           {/* Testament Filter */}
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
             <span className="text-vachanText-secondary dark:text-gray-400 font-bold">
               {isEnglish ? 'Testament:' : 'કરાર:'}
             </span>
@@ -189,8 +190,8 @@ export const BibleSearch = () => {
           </div>
 
           {/* Book Filter */}
-          <div className="flex items-center gap-2">
-            <span className="text-vachanText-secondary dark:text-gray-400 font-bold">
+          <div className="flex items-center gap-2 w-full sm:w-auto min-w-0">
+            <span className="text-vachanText-secondary dark:text-gray-400 font-bold shrink-0">
               {isEnglish ? 'Book:' : 'પુસ્તક:'}
             </span>
             <select
@@ -199,7 +200,7 @@ export const BibleSearch = () => {
                 setBookFilter(e.target.value);
                 if (query) performSearch(query, testamentFilter, e.target.value);
               }}
-              className="px-3 py-1.5 rounded-xl border border-stone-200/70 dark:border-darkBg-border bg-white dark:bg-darkBg-card text-vachanText-main dark:text-gray-200 text-xs font-bold focus:outline-none"
+              className="flex-1 sm:flex-initial min-w-0 max-w-full px-3 py-2 sm:py-1.5 rounded-xl border border-stone-200/70 dark:border-darkBg-border bg-white dark:bg-darkBg-card text-vachanText-main dark:text-gray-200 text-sm sm:text-xs font-bold focus:outline-none"
             >
               <option value="ALL">{isEnglish ? 'All Books (66)' : 'સર્વ પુસ્તકો (All)'}</option>
               {BIBLE_BOOKS.map((b) => (

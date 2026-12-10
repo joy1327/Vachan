@@ -100,7 +100,7 @@ export const BookSelectorModal = ({
 
   const modalContent = (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/75 backdrop-blur-sm animate-fade-in font-gujarati"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6 bg-slate-950/75 backdrop-blur-sm animate-fade-in font-gujarati"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -108,7 +108,7 @@ export const BookSelectorModal = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-white dark:bg-darkBg-card w-full max-w-4xl h-[min(86vh,680px)] rounded-2xl sm:rounded-3xl shadow-2xl border border-stone-200/80 dark:border-darkBg-border flex flex-col overflow-hidden animate-scale-up"
+        className="bg-white dark:bg-darkBg-card w-full max-w-4xl h-[90dvh] sm:h-[min(86dvh,680px)] rounded-t-3xl sm:rounded-3xl shadow-2xl border border-stone-200/80 dark:border-darkBg-border flex flex-col overflow-hidden animate-slide-up sm:animate-scale-up pb-safe"
       >
         {/* Top Modal Header */}
         <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-stone-200/80 dark:border-darkBg-border flex items-center justify-between gap-3 bg-ivory/70 dark:bg-darkBg-surface shrink-0">
@@ -167,7 +167,7 @@ export const BookSelectorModal = ({
                 setSearchQuery(e.target.value);
                 setMobileStep('books');
               }}
-              className="w-full pl-9 pr-9 py-2 rounded-xl border border-stone-200/80 dark:border-darkBg-border bg-stone-50 dark:bg-darkBg text-vachanText-main dark:text-white placeholder:text-vachanText-muted text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-gold/60 focus:border-gold transition-all"
+              className="w-full pl-9 pr-9 py-2.5 sm:py-2 rounded-xl border border-stone-200/80 dark:border-darkBg-border bg-stone-50 dark:bg-darkBg text-vachanText-main dark:text-white placeholder:text-vachanText-muted text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-gold/60 focus:border-gold transition-all"
             />
             {searchQuery && (
               <button

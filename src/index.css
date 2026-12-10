@@ -37,10 +37,21 @@
   html {
     scroll-behavior: smooth;
     font-family: 'Noto Sans Gujarati', system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
   }
 
   body {
-    @apply bg-ivory text-vachanText-body transition-colors duration-200 min-h-screen flex flex-col antialiased selection:bg-gold/25 selection:text-forest-deep;
+    @apply bg-ivory text-vachanText-body transition-colors duration-200 min-h-[100dvh] flex flex-col antialiased selection:bg-gold/25 selection:text-forest-deep;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    touch-action: manipulation;
   }
 
   /* Dark mode root styles */
@@ -106,25 +117,25 @@
   border-radius: 4px;
 }
 
-/* Reader font size classes */
+/* Reader font size classes (responsive mobile -> desktop) */
 .reader-size-sm {
-  font-size: 1.05rem;
-  line-height: 1.95rem;
+  font-size: clamp(0.95rem, 2.6vw, 1.05rem);
+  line-height: 1.85;
 }
 
 .reader-size-base {
-  font-size: 1.25rem;
-  line-height: 2.3rem;
+  font-size: clamp(1.08rem, 3.2vw, 1.25rem);
+  line-height: 1.95;
 }
 
 .reader-size-lg {
-  font-size: 1.45rem;
-  line-height: 2.6rem;
+  font-size: clamp(1.22rem, 3.8vw, 1.45rem);
+  line-height: 2.05;
 }
 
 .reader-size-xl {
-  font-size: 1.7rem;
-  line-height: 3.0rem;
+  font-size: clamp(1.38rem, 4.4vw, 1.7rem);
+  line-height: 2.15;
 }
 
 /* Animation helpers */
@@ -135,6 +146,28 @@
 
 .animate-fade-in {
   animation: fadeIn 0.22s ease-out;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Safe-area & scrollbar helpers */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
 }
 
 @keyframes scaleUp {

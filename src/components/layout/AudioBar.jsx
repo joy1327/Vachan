@@ -6,10 +6,10 @@ import {
   SkipBack,
   SkipForward,
   X,
-  Gauge,
   ChevronLeft,
   ChevronRight,
-  Sparkles,
+  AlertCircle,
+  Mic,
 } from 'lucide-react';
 import { useBible } from '../../context/BibleContext';
 
@@ -24,25 +24,34 @@ export const AudioBar = () => {
     prevChapterAudio,
     closeAudioBar,
     setAudioSpeed,
+    setAudioVoice,
   } = useBible();
 
   if (!audioState.isAudioBarVisible) return null;
 
-  const speeds = [0.75, 1, 1.25, 1.5];
-  const progressPercent =
-    audioState.totalVerses > 0
-      ? Math.round(((audioState.currentVerseIndex + 1) / audioState.totalVerses) * 100)
-      : 0;
-
+  const speeds = [0.75, 0.9, 1, 1.25, 1.5];
   const isActuallyPlaying = audioState.isPlaying && !audioState.isPaused;
   const isEng = audioState.currentLang === 'eng';
+  const showFallbackNotice =
+    !isEng && (audioState.voiceMode === 'hindi-phonetic' || audioState.voiceMode === 'unavailable');
 
   return (
     <div className="fixed bottom-16 lg:bottom-0 left-0 right-0 z-40 bg-[#102A43]/95 dark:bg-[#070F1E]/95 backdrop-blur-xl text-ivory border-t-2 border-gold/70 shadow-2xl transition-all animate-fade-in font-gujarati">
+      {showFallbackNotice && (
+        <div className="bg-amber-900/50 border-b border-gold/30 px-4 py-1.5 text-[11px] text-amber-100 flex items-center justify-center gap-2 text-center">
+          <AlertCircle className="w-3.5 h-3.5 text-gold flex-shrink-0" />
+          <span>
+            {audioState.voiceMode === 'unavailable'
+              ? 'આ બ્રાઉઝરમાં ગુજરાતી અવાજ (gu-IN) ઉપલબ્ધ નથી. સ્પષ્ટ ગુજરાતી ઓડિયો માટે Microsoft Edge (Dhwani Natural Voice) અથવા Android Chrome વાપરો.'
+              : 'બ્રાઉઝરમાં સીધો ગુજરાતી અવાજ ન હોવાથી ફોનેટિક અવાજ ચાલુ છે — સૌથી સ્પષ્ટ ગુજરાતી ઉચ્ચાર માટે Microsoft Edge (Dhwani Natural Voice) વાપરો.'}
+          </span>
+        </div>
+      )}
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3">
         <div className="flex flex-col md:flex-row items-center justify-between gap-3">
           {/* Chapter & Current Verse Info */}
-          <div className="flex items-center gap-3 w-full md:w-auto">
+          <div className="flex items-center gap-3 w-full md:w-auto min-w-0">
             <div
               className={`w-10 h-10 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center flex-shrink-0 transition-transform ${
                 isActuallyPlaying
@@ -54,7 +63,7 @@ export const AudioBar = () => {
             </div>
 
             <div className="min-w-0 flex-1 md:flex-none">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 flex-wrap">
                 <h4 className="font-gujarati text-xs sm:text-sm font-bold text-ivory truncate">
                   {audioState.bookName} — {isEng ? 'Chapter' : 'અધ્યાય'} {audioState.chapter}
                 </h4>
@@ -69,6 +78,7 @@ export const AudioBar = () => {
 
             {/* Mobile Close Button */}
             <button
+              type="button"
               onClick={closeAudioBar}
               className="md:hidden p-1.5 text-ivory/60 hover:text-white rounded-lg"
               aria-label="Close Audio Player"
@@ -78,10 +88,11 @@ export const AudioBar = () => {
           </div>
 
           {/* Central Playback Controls & Progress Bar */}
-          <div className="flex flex-col items-center gap-1.5 w-full md:max-w-lg">
+          <div className="flex flex-col items-center gap-1.5 w-full md:max-w-md lg:max-w-lg">
             <div className="flex items-center gap-3 sm:gap-4">
               {/* Prev Chapter */}
               <button
+                type="button"
                 onClick={prevChapterAudio}
                 className="p-1.5 text-ivory/60 hover:text-gold transition-colors"
                 title={isEng ? 'Previous Chapter' : 'પાછલો અધ્યાય'}
@@ -92,6 +103,7 @@ export const AudioBar = () => {
 
               {/* Prev Verse */}
               <button
+                type="button"
                 onClick={prevVerse}
                 className="p-1.5 text-ivory/80 hover:text-gold transition-colors"
                 title={isEng ? 'Previous Verse' : 'પાછલી કલમ'}
@@ -102,6 +114,7 @@ export const AudioBar = () => {
 
               {/* Play / Pause Primary Button */}
               <button
+                type="button"
                 onClick={toggleAudioPlay}
                 className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-gradient-to-br from-gold to-gold-dark text-forest-deep hover:brightness-110 flex items-center justify-center shadow-lg transition-transform active:scale-95"
                 title={isActuallyPlaying ? (isEng ? 'Pause' : 'વિરામ (Pause)') : (isEng ? 'Play' : 'ચાલુ કરો (Play)')}
@@ -116,6 +129,7 @@ export const AudioBar = () => {
 
               {/* Next Verse */}
               <button
+                type="button"
                 onClick={nextVerse}
                 className="p-1.5 text-ivory/80 hover:text-gold transition-colors"
                 title={isEng ? 'Next Verse' : 'આગલી કલમ'}
@@ -126,6 +140,7 @@ export const AudioBar = () => {
 
               {/* Next Chapter */}
               <button
+                type="button"
                 onClick={nextChapterAudio}
                 className="p-1.5 text-ivory/60 hover:text-gold transition-colors"
                 title={isEng ? 'Next Chapter' : 'આગલો અધ્યાય'}
@@ -155,12 +170,32 @@ export const AudioBar = () => {
             </div>
           </div>
 
-          {/* Right Tools: Speed Selector & Desktop Close */}
-          <div className="hidden md:flex items-center gap-3">
+          {/* Right Tools (Desktop & Mobile compact row): Voice Selector, Speed Selector & Desktop Close */}
+          <div className="flex flex-wrap items-center justify-center md:justify-end gap-2 w-full md:w-auto flex-shrink-0 pt-1 md:pt-0 border-t border-white/10 md:border-t-0">
+            {audioState.selectableVoices?.length > 1 && (
+              <div className="flex items-center gap-1.5 bg-forest-light/60 px-2 py-1 rounded-xl border border-gold/30 max-w-[165px]">
+                <Mic className="w-3.5 h-3.5 text-gold flex-shrink-0" />
+                <select
+                  value={audioState.selectedVoiceURI || ''}
+                  onChange={(e) => setAudioVoice(e.target.value)}
+                  className="bg-transparent text-[11px] text-ivory font-sans focus:outline-none truncate cursor-pointer min-w-0"
+                  aria-label="Select Speech Voice"
+                  title={audioState.voiceName || 'Select Voice'}
+                >
+                  {audioState.selectableVoices.map((v) => (
+                    <option key={v.voiceURI} value={v.voiceURI} className="bg-forest-deep text-ivory">
+                      {v.name} ({v.lang})
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+
             {/* Speed Pills */}
             <div className="flex items-center bg-forest-light/60 p-0.5 rounded-xl border border-gold/30">
               {speeds.map((s) => (
                 <button
+                  type="button"
                   key={s}
                   onClick={() => setAudioSpeed(s)}
                   className={`px-2 py-1 rounded-lg text-[11px] font-sans font-bold transition-all ${
@@ -174,10 +209,11 @@ export const AudioBar = () => {
               ))}
             </div>
 
-            {/* Close Audio Bar */}
+            {/* Close Audio Bar (Desktop) */}
             <button
+              type="button"
               onClick={closeAudioBar}
-              className="p-2 rounded-xl text-ivory/60 hover:text-white hover:bg-forest transition-colors"
+              className="hidden md:flex p-2 rounded-xl text-ivory/60 hover:text-white hover:bg-forest transition-colors"
               title={isEng ? 'Close Player' : 'પ્લેયર બંધ કરો'}
               aria-label="Close Audio Player"
             >

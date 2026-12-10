@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { NavLink, useNavigate, useLocation } from 'react-router-dom';
 import {
   Home,
@@ -29,6 +29,20 @@ export const MobileBottomNav = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
+  useEffect(() => {
+    if (!drawerOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setDrawerOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [drawerOpen]);
+
   const mainTabs = [
     {
       to: '/',
@@ -42,7 +56,7 @@ export const MobileBottomNav = () => {
     },
     {
       to: '/songs',
-      label: isEnglish ? 'Songs' : 'ગીતો',
+      label: isEnglish ? 'Bhajans' : 'ભજન',
       icon: Music,
     },
     {
@@ -53,8 +67,7 @@ export const MobileBottomNav = () => {
   ];
 
   const secondaryLinks = [
-    { to: '/songs', label: 'ગુજરાતી ખ્રિસ્તી ગીત સંગ્રહ', icon: Music },
-    { to: '/songs/admin', label: 'ગીત સંચાલક પેનલ (Admin)', icon: Settings },
+    { to: '/songs', label: isEnglish ? 'Bhajan Sangrah' : 'ભજન સંગ્રહ (Bhajan Sangrah)', icon: Music },
     { to: '/plans', label: isEnglish ? 'Reading Plans' : 'વાંચન યોજના (Plans)', icon: Calendar },
     { to: '/study', label: isEnglish ? 'Bible Study' : 'અભ્યાસ (Bible Study)', icon: Compass },
     { to: '/prayer', label: isEnglish ? 'Prayer' : 'પ્રાર્થના (Prayer)', icon: Heart },
@@ -73,7 +86,7 @@ export const MobileBottomNav = () => {
           onClick={() => setDrawerOpen(false)}
         >
           <div
-            className="bg-white dark:bg-darkBg-card border-t border-slate-200/90 dark:border-darkBg-border rounded-t-3xl max-h-[82vh] overflow-y-auto p-5 pb-24 shadow-2xl space-y-4 animate-slide-up"
+            className="bg-white dark:bg-darkBg-card border-t border-slate-200/90 dark:border-darkBg-border rounded-t-3xl max-h-[85dvh] overflow-y-auto p-5 pb-24 pb-safe shadow-2xl space-y-4 animate-slide-up"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Drawer Header */}
@@ -161,7 +174,7 @@ export const MobileBottomNav = () => {
 
       {/* Persistent Bottom Bar on Mobile/Tablet */}
       <nav
-        className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-darkBg-card/95 backdrop-blur-xl border-t border-slate-200/90 dark:border-darkBg-border shadow-[0_-4px_20px_rgba(0,0,0,0.06)] font-gujarati"
+        className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-darkBg-card/95 backdrop-blur-xl border-t border-slate-200/90 dark:border-darkBg-border shadow-[0_-4px_20px_rgba(0,0,0,0.06)] font-gujarati pb-safe"
         aria-label="Mobile Bottom Navigation"
       >
         <div className="max-w-md mx-auto grid grid-cols-5 h-16 px-1">

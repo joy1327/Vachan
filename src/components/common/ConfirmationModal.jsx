@@ -14,25 +14,30 @@ export const ConfirmationModal = ({
 }) => {
   useEffect(() => {
     if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKeyDown = (e) => {
       if (e.key === 'Escape') onCancel();
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [isOpen, onCancel]);
 
   if (!isOpen) return null;
 
   return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fade-in font-gujarati"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/70 backdrop-blur-sm animate-fade-in font-gujarati"
       onClick={onCancel}
       role="dialog"
       aria-modal="true"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-white dark:bg-darkBg-card max-w-md w-full rounded-3xl shadow-soft-lg border border-sage/60 dark:border-darkBg-border p-6 space-y-5 animate-scale-up"
+        className="bg-white dark:bg-darkBg-card max-w-md w-full rounded-t-3xl sm:rounded-3xl shadow-soft-lg border border-sage/60 dark:border-darkBg-border p-5 sm:p-6 space-y-5 animate-slide-up sm:animate-scale-up pb-safe"
       >
         <div className="flex items-start gap-3.5">
           <div

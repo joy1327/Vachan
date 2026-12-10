@@ -116,7 +116,7 @@ export const SongAdmin = () => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'vachan-gujarati-christian-songs.json';
+    a.download = 'bhajan-sangrah-gujarati-christian-songs.json';
     a.click();
     URL.revokeObjectURL(url);
     addToast('ગીત સંગ્રહ JSON ફાઇલ તરીકે ડાઉનલોડ થયો', 'success');

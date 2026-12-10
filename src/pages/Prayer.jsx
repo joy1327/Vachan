@@ -20,6 +20,7 @@ import { PrayerJournalModal } from '../components/prayer/PrayerJournalModal';
 import { PrayerRequestModal } from '../components/prayer/PrayerRequestModal';
 import { useToast } from '../context/ToastContext';
 import { useLanguage } from '../context/LanguageContext';
+import { copyToClipboard } from '../utils/shareUtils';
 
 export const Prayer = () => {
   const { addToast } = useToast();
@@ -59,10 +60,10 @@ export const Prayer = () => {
   };
 
   const handleCopyPrayer = async (text) => {
-    try {
-      await navigator.clipboard.writeText(text);
+    const copied = await copyToClipboard(text);
+    if (copied) {
       addToast(isEnglish ? 'Prayer copied to clipboard!' : 'પ્રાર્થના કોપી કરવામાં આવી', 'success');
-    } catch {
+    } else {
       addToast(isEnglish ? 'Unable to copy' : 'કોપી કરવામાં અસમર્થ', 'error');
     }
   };
@@ -86,7 +87,7 @@ export const Prayer = () => {
       </div>
 
       {/* Navigation Tabs */}
-      <div className="flex flex-wrap items-center justify-center gap-2 border-b border-stone-200/70 dark:border-darkBg-border pb-4">
+      <div className="flex items-center sm:justify-center gap-2 border-b border-stone-200/70 dark:border-darkBg-border pb-4 overflow-x-auto scrollbar-none">
         {[
           { id: 'guided', label: isEnglish ? 'Guided Prayers' : 'માર્ગદર્શિત પ્રાર્થનાઓ (Guided)' },
           { id: 'journal', label: isEnglish ? 'Private Journal' : 'મારી અંગત જર્નલ (Private Journal)' },
@@ -95,7 +96,7 @@ export const Prayer = () => {
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
-            className={`px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+            className={`whitespace-nowrap shrink-0 px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${
               activeTab === tab.id
                 ? 'bg-forest text-gold-light dark:bg-forest-light dark:text-ivory shadow-soft'
                 : 'bg-white dark:bg-darkBg text-vachanText-body dark:text-gray-300 hover:bg-slate-100 border border-stone-200/70 dark:border-darkBg-border'

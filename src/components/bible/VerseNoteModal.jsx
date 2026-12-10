@@ -59,17 +59,17 @@ export const VerseNoteModal = ({ isOpen, onClose, verse, book, chapter }) => {
 
   return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm animate-fade-in font-gujarati"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/75 backdrop-blur-sm animate-fade-in font-gujarati"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-white dark:bg-darkBg-card max-w-lg w-full rounded-3xl shadow-2xl border border-stone-200/80 dark:border-darkBg-border overflow-hidden animate-scale-up"
+        className="bg-white dark:bg-darkBg-card max-w-lg w-full max-h-[92dvh] rounded-t-3xl sm:rounded-3xl shadow-2xl border border-stone-200/80 dark:border-darkBg-border flex flex-col overflow-hidden animate-slide-up sm:animate-scale-up pb-safe"
       >
         {/* Header */}
-        <div className="p-5 border-b border-stone-200/80 dark:border-darkBg-border flex items-center justify-between bg-ivory/70 dark:bg-darkBg-surface">
+        <div className="p-4 sm:p-5 border-b border-stone-200/80 dark:border-darkBg-border flex items-center justify-between bg-ivory/70 dark:bg-darkBg-surface shrink-0">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-forest dark:bg-forest-light text-gold flex items-center justify-center shadow-xs border border-gold/30">
               <FileText className="w-5 h-5" />
@@ -93,7 +93,7 @@ export const VerseNoteModal = ({ isOpen, onClose, verse, book, chapter }) => {
         </div>
 
         {/* Verse preview box */}
-        <div className="p-5 space-y-4">
+        <div className="p-4 sm:p-5 space-y-4 overflow-y-auto flex-1 min-h-0">
           <div className="p-4 rounded-2xl bg-ivory dark:bg-darkBg border border-stone-200/80 dark:border-darkBg-border shadow-2xs">
             <span className="text-xs font-bold text-gold font-sans block mb-1">
               {displayName} {chapter}:{verse.verse}
@@ -117,7 +117,7 @@ export const VerseNoteModal = ({ isOpen, onClose, verse, book, chapter }) => {
                   ? 'What did the Lord speak to you through this scripture? Write your prayer or insight here...'
                   : 'આ કલમમાંથી ઈશ્વરે તમને શું શીખવ્યું? તમારી પ્રાર્થના કે વિચાર અહીં લખો...'
               }
-              className="w-full p-3.5 rounded-2xl border border-stone-200/80 dark:border-darkBg-border bg-stone-50 dark:bg-darkBg text-vachanText-main dark:text-white placeholder:text-vachanText-muted text-sm focus:outline-none focus:ring-2 focus:ring-gold"
+              className="w-full p-3.5 rounded-2xl border border-stone-200/80 dark:border-darkBg-border bg-stone-50 dark:bg-darkBg text-vachanText-main dark:text-white placeholder:text-vachanText-muted text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-gold"
             />
           </div>
 
@@ -127,7 +127,7 @@ export const VerseNoteModal = ({ isOpen, onClose, verse, book, chapter }) => {
         </div>
 
         {/* Footer actions */}
-        <div className="p-4 border-t border-stone-200/80 dark:border-darkBg-border bg-stone-50 dark:bg-darkBg-surface flex items-center justify-between">
+        <div className="p-4 border-t border-stone-200/80 dark:border-darkBg-border bg-stone-50 dark:bg-darkBg-surface flex items-center justify-between shrink-0">
           {currentExistingNote ? (
             <button
               onClick={handleDelete}

@@ -205,7 +205,7 @@ export const BibleReader = () => {
   const displayName = isEnglish ? currentBook?.englishName : currentBook?.name;
 
   return (
-    <div className={`max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8 font-gujarati animate-fade-in pb-32 space-y-5 transition-all ${isFocusMode ? 'pt-2' : ''}`}>
+    <div className={`max-w-3xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 font-gujarati animate-fade-in pb-36 lg:pb-16 space-y-5 transition-all ${isFocusMode ? 'pt-2' : ''}`}>
       {/* Top Breadcrumb & Last Read Bar (Hidden in Focus Mode) */}
       {!isFocusMode && (
         <div className="flex flex-wrap items-center justify-between gap-3 text-xs border-b border-stone-200/70 dark:border-darkBg-border pb-2.5">
@@ -277,7 +277,7 @@ export const BibleReader = () => {
       )}
 
       {/* Verses Container (Editorial Paper Layout) */}
-      <div className="bg-white dark:bg-darkBg-card rounded-3xl border border-stone-200/80 dark:border-darkBg-border p-5 sm:p-9 shadow-sm">
+      <div className="bg-white dark:bg-darkBg-card rounded-3xl border border-stone-200/80 dark:border-darkBg-border p-4 sm:p-9 shadow-sm">
         {chapterData.loading ? (
           <SkeletonLoader count={7} />
         ) : chapterData.error ? (

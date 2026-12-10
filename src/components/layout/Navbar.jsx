@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { BookOpen, Search, Moon, Sun, Menu, X, User, Sparkles } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
@@ -11,10 +11,24 @@ export const Navbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const navigate = useNavigate();
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [mobileMenuOpen]);
+
   const navLinks = [
     { to: '/', label: isEnglish ? 'Home' : 'મુખ્ય પૃષ્ઠ' },
     { to: '/read', label: isEnglish ? 'Bible' : 'બાઇબલ' },
-    { to: '/songs', label: isEnglish ? 'Songs' : 'ગીત સંગ્રહ' },
+    { to: '/songs', label: isEnglish ? 'Bhajan Sangrah' : 'ભજન સંગ્રહ' },
     { to: '/daily-verse', label: isEnglish ? 'Daily Verse' : 'આજનું વચન' },
     { to: '/study', label: isEnglish ? 'Study' : 'અભ્યાસ' },
     { to: '/plans', label: isEnglish ? 'Plans' : 'યોજના' },
@@ -123,7 +137,7 @@ export const Navbar = () => {
 
       {/* Mobile Drawer Dropdown */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-stone-200/80 dark:border-darkBg-border bg-white/95 dark:bg-darkBg-surface/95 backdrop-blur-xl px-4 pt-3 pb-6 space-y-2 shadow-xl animate-fade-in font-gujarati">
+        <div className="lg:hidden border-t border-stone-200/80 dark:border-darkBg-border bg-white/98 dark:bg-darkBg-surface/98 backdrop-blur-xl px-4 pt-3 pb-24 max-h-[calc(100dvh-4rem)] overflow-y-auto space-y-2.5 shadow-2xl animate-fade-in font-gujarati">
           {/* Mobile Language Selector Row */}
           <div className="flex items-center justify-between p-3 mb-2 bg-ivory dark:bg-darkBg rounded-2xl border border-stone-200/70 dark:border-darkBg-border shadow-xs">
             <div className="flex items-center gap-2">

@@ -251,6 +251,60 @@ export const bibleService = {
   },
 
   /**
+   * Localize a single Daily Verse entry cleanly in English or Gujarati
+   */
+  localizeDailyVerse(entry, lang = 'guj') {
+    if (!entry || lang !== 'eng') return entry;
+
+    const engBook = BIBLE_BOOKS.find((b) => b.id === entry.bookId);
+    const engCopyById = {
+      'dv-1': {
+        text: 'For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.',
+        devotional: 'God’s love is unconditional and immeasurable. He gave His only begotten Son so that through faith in Him we might receive forgiveness and eternal life.',
+        lesson: 'Trust in God’s unfailing love today and lay aside doubt and fear.',
+        prayer: 'Heavenly Father, thank You for Your boundless love. Grant me grace to walk in Your Word each day. Amen.',
+        questions: ['How have you experienced God’s love in your life today?'],
+      },
+      'dv-2': {
+        text: 'The LORD is my shepherd; I shall not want.',
+        devotional: 'Just as a faithful shepherd watches over and protects his flock, the Lord cares for every area of our lives and provides what we need.',
+        lesson: 'Let go of anxiety and place your day into the hands of the Good Shepherd.',
+        prayer: 'Lord Jesus, You are my Good Shepherd. Lead me along Your paths of peace today. Amen.',
+        questions: ['In what area of your life do you need the Shepherd’s guidance today?'],
+      },
+      'dv-3': {
+        text: 'Thy word is a lamp unto my feet, and a light unto my path.',
+        devotional: 'In a dark and uncertain world, God’s Holy Word gives us clear wisdom and illuminates every step ahead.',
+        lesson: 'Seek guidance from Scripture before making today’s important decisions.',
+        prayer: 'Lord, let Your Word be the light and compass for my path today. Amen.',
+        questions: ['Have you sought the Bible’s wisdom for a decision you face today?'],
+      },
+      'dv-4': {
+        text: 'I can do all things through Christ which strengtheneth me.',
+        devotional: 'Christ equips believers with spiritual endurance and peace beyond human ability. Rest in His strength rather than your own.',
+        lesson: 'Lean on the Lord’s strength whenever challenges feel overwhelming.',
+        prayer: 'Lord, grant me Your strength and courage in every trial I face today. Amen.',
+        questions: ['What challenge feels heavy today that you can entrust to Christ?'],
+      },
+    };
+
+    const localized = engCopyById[entry.id] || {
+      text: entry.text,
+      devotional: 'God’s love is unconditional and eternal. Trust in His Word today and let His presence fill your heart with peace.',
+      lesson: 'Rely on the Lord in all circumstances and do not lean on your own understanding.',
+      prayer: 'Heavenly Father, thank You for Your love and truth. Guide my steps today. Amen.',
+      questions: ['How can you apply this Scripture verse in your life today?'],
+    };
+
+    return {
+      ...entry,
+      bookName: engBook?.englishName || entry.bookName,
+      reference: `${engBook?.englishName || entry.bookName} ${entry.chapter}:${entry.verse}`,
+      ...localized,
+    };
+  },
+
+  /**
    * Get Verse of the Day (supports English and Gujarati)
    */
   getDailyVerse(date, lang = 'guj') {
@@ -261,32 +315,11 @@ export const bibleService = {
     );
     const index = dayOfYear % DAILY_VERSES.length;
     const entry = DAILY_VERSES[index] || DAILY_VERSES[0];
-
-    if (lang === 'eng') {
-      const engBook = BIBLE_BOOKS.find((b) => b.id === entry.bookId);
-      const engTexts = {
-        'JHN_3_16': 'For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.',
-        'PSA_23_1': 'The LORD is my shepherd; I shall not want.',
-        'PSA_119_105': 'Thy word is a lamp unto my feet, and a light unto my path.',
-        'PHP_4_13': 'I can do all things through Christ which strengtheneth me.',
-      };
-      const key = `${entry.bookId}_${entry.chapter}_${entry.verse}`;
-      return {
-        ...entry,
-        bookName: engBook?.englishName || entry.bookName,
-        reference: `${engBook?.englishName || entry.bookName} ${entry.chapter}:${entry.verse}`,
-        text: engTexts[key] || entry.text,
-        devotional: 'God’s love is unconditional and eternal. Trust in His Word today and let His presence fill your heart with peace.',
-        lesson: 'Rely on the Lord in all circumstances and do not lean on your own understanding.',
-        prayer: 'Heavenly Father, thank You for Your love and truth. Guide my steps today. Amen.',
-      };
-    }
-
-    return entry;
+    return this.localizeDailyVerse(entry, lang);
   },
 
   getAllDailyVerses(lang = 'guj') {
-    return DAILY_VERSES.map((d) => this.getDailyVerse(d.date, lang));
+    return DAILY_VERSES.map((d) => this.localizeDailyVerse(d, lang));
   },
 
   getPopularPassages() {

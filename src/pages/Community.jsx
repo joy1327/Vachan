@@ -19,6 +19,7 @@ import {
 } from '../data/communityData';
 import { useToast } from '../context/ToastContext';
 import { useLanguage } from '../context/LanguageContext';
+import { shareContent } from '../utils/shareUtils';
 
 export const Community = () => {
   const { addToast } = useToast();
@@ -36,17 +37,16 @@ export const Community = () => {
   };
 
   const handleShare = async (title, content) => {
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title,
-          text: `${title}\n\n${content}\n\n— ${isEnglish ? 'Vachan Christian Community' : 'વચન ખ્રિસ્તી સંગત'}`,
-          url: window.location.href,
-        });
-      } catch {}
-    } else {
-      await navigator.clipboard.writeText(`${title}\n\n${content}`);
-      addToast(isEnglish ? 'Testimony copied to clipboard!' : 'સાક્ષી કોપી થઈ ગઈ!', 'success');
+    const shareText = `${title}\n\n${content}\n\n— ${isEnglish ? 'Vachan Christian Community' : 'વચન ખ્રિસ્તી સંગત'}`;
+    const result = await shareContent({
+      title,
+      text: shareText,
+      url: window.location.href,
+    });
+    if (result === 'copied') {
+      addToast(isEnglish ? 'Testimony copied to clipboard!' : 'સાક્ષી શેર કરવા માટે કોપી થઈ ગઈ!', 'success');
+    } else if (result === 'failed') {
+      addToast(isEnglish ? 'Unable to share or copy' : 'શેર અથવા કોપી કરવામાં અસમર્થ', 'error');
     }
   };
 
@@ -89,7 +89,7 @@ export const Community = () => {
       </div>
 
       {/* Tab Navigation */}
-      <div className="flex flex-wrap items-center justify-center gap-2 border-b border-stone-200/70 dark:border-darkBg-border pb-4">
+      <div className="flex items-center sm:justify-center gap-2 border-b border-stone-200/70 dark:border-darkBg-border pb-4 overflow-x-auto scrollbar-none">
         {[
           { id: 'testimonies', label: isEnglish ? 'Testimonies of Faith' : 'વિશ્વાસની સાક્ષીઓ (Testimonies)' },
           { id: 'discussions', label: isEnglish ? 'Scripture Discussions' : 'શાસ્ત્ર મંથન (Discussions)' },
@@ -98,7 +98,7 @@ export const Community = () => {
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
-            className={`px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+            className={`whitespace-nowrap shrink-0 px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${
               activeTab === tab.id
                 ? 'bg-forest text-gold-light dark:bg-forest-light dark:text-ivory shadow-soft font-bold'
                 : 'bg-white dark:bg-darkBg text-vachanText-body dark:text-gray-300 hover:bg-slate-100 border border-stone-200/70 dark:border-darkBg-border'
@@ -258,11 +258,11 @@ export const Community = () => {
                         ? 'Share scriptural insight or encouragement...'
                         : 'શાસ્ત્રમાંથી ઉત્તેજન આપતો શબ્દ લખો...'
                     }
-                    className="flex-1 px-4 py-2.5 rounded-xl border border-stone-200/70 dark:border-darkBg-border bg-slate-50 dark:bg-darkBg text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-gold"
+                    className="flex-1 min-w-0 px-3.5 sm:px-4 py-2.5 rounded-xl border border-stone-200/70 dark:border-darkBg-border bg-slate-50 dark:bg-darkBg text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-gold"
                   />
                   <button
                     type="submit"
-                    className="px-5 py-2.5 rounded-xl bg-forest dark:bg-forest-light text-ivory text-xs font-bold flex items-center gap-1.5 shadow-sm border border-gold/30"
+                    className="px-4 sm:px-5 py-2.5 rounded-xl bg-forest dark:bg-forest-light text-ivory text-xs font-bold flex items-center gap-1.5 shadow-sm border border-gold/30 shrink-0"
                   >
                     <Send className="w-3.5 h-3.5 text-gold" />
                     <span>{isEnglish ? 'Reply' : 'મોકલો'}</span>

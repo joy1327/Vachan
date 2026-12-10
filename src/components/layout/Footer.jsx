@@ -59,7 +59,7 @@ export const Footer = () => {
               <li>
                 <Link to="/songs" className="hover:text-gold transition-colors flex items-center gap-1.5">
                   <span>•</span>
-                  <span>{isEnglish ? 'Gujarati Song Sangrah' : 'ગુજરાતી ખ્રિસ્તી ગીત સંગ્રહ'}</span>
+                  <span>{isEnglish ? 'Bhajan Sangrah' : 'ભજન સંગ્રહ'}</span>
                 </Link>
               </li>
               <li>

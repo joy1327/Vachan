@@ -53,16 +53,16 @@ export const PrayerRequestModal = ({ isOpen, onClose, onAdded }) => {
 
   return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fade-in font-gujarati"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/70 backdrop-blur-sm animate-fade-in font-gujarati"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-white dark:bg-darkBg-card max-w-lg w-full rounded-3xl border border-sage/60 dark:border-darkBg-border shadow-soft-lg overflow-hidden animate-scale-up"
+        className="bg-white dark:bg-darkBg-card max-w-lg w-full max-h-[92dvh] rounded-t-3xl sm:rounded-3xl border border-sage/60 dark:border-darkBg-border shadow-soft-lg flex flex-col overflow-hidden animate-slide-up sm:animate-scale-up pb-safe"
       >
-        <div className="p-5 border-b border-sage/40 dark:border-darkBg-border flex items-center justify-between bg-ivory dark:bg-darkBg">
+        <div className="p-4 sm:p-5 border-b border-sage/40 dark:border-darkBg-border flex items-center justify-between bg-ivory dark:bg-darkBg shrink-0">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-forest-deep text-gold flex items-center justify-center shadow-sm">
               <Users className="w-5 h-5" />
@@ -85,7 +85,7 @@ export const PrayerRequestModal = ({ isOpen, onClose, onAdded }) => {
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6 space-y-4">
+        <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1 min-h-0">
           <div>
             <label className="block text-xs font-bold text-forest-deep dark:text-gray-200 mb-1.5">
               વિષય / શીર્ષક:
@@ -96,7 +96,7 @@ export const PrayerRequestModal = ({ isOpen, onClose, onAdded }) => {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="દા.ત. શારીરિક સાજાપણા માટે, શાંતિ માટે..."
-              className="w-full px-4 py-2.5 rounded-2xl border border-sage/80 dark:border-darkBg-border bg-ivory/50 dark:bg-darkBg text-forest-deep dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold transition-all"
+              className="w-full px-4 py-2.5 rounded-2xl border border-sage/80 dark:border-darkBg-border bg-ivory/50 dark:bg-darkBg text-forest-deep dark:text-white text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold transition-all"
             />
           </div>
 
@@ -110,7 +110,7 @@ export const PrayerRequestModal = ({ isOpen, onClose, onAdded }) => {
                 value={author}
                 onChange={(e) => setAuthor(e.target.value)}
                 placeholder="અનામી અથવા નામ"
-                className="w-full px-4 py-2 rounded-2xl border border-sage/80 dark:border-darkBg-border bg-ivory/50 dark:bg-darkBg text-forest-deep dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold transition-all"
+                className="w-full px-4 py-2.5 sm:py-2 rounded-2xl border border-sage/80 dark:border-darkBg-border bg-ivory/50 dark:bg-darkBg text-forest-deep dark:text-white text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold transition-all"
               />
             </div>
             <div>
@@ -122,7 +122,7 @@ export const PrayerRequestModal = ({ isOpen, onClose, onAdded }) => {
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
                 placeholder="દા.ત. સુરત, આણંદ"
-                className="w-full px-4 py-2 rounded-2xl border border-sage/80 dark:border-darkBg-border bg-ivory/50 dark:bg-darkBg text-forest-deep dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold transition-all"
+                className="w-full px-4 py-2.5 sm:py-2 rounded-2xl border border-sage/80 dark:border-darkBg-border bg-ivory/50 dark:bg-darkBg text-forest-deep dark:text-white text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold transition-all"
               />
             </div>
           </div>
@@ -137,7 +137,7 @@ export const PrayerRequestModal = ({ isOpen, onClose, onAdded }) => {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="વિશ્વાસી ભાઈ-બહેનો તમારી કઈ બાબત માટે પ્રાર્થના કરે?"
-              className="w-full p-4 rounded-2xl border border-sage/80 dark:border-darkBg-border bg-ivory/50 dark:bg-darkBg text-forest-deep dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold transition-all"
+              className="w-full p-4 rounded-2xl border border-sage/80 dark:border-darkBg-border bg-ivory/50 dark:bg-darkBg text-forest-deep dark:text-white text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold transition-all"
             />
           </div>
 

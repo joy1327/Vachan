@@ -1,4 +1,5 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -11,7 +12,9 @@ import {
   Music,
   Maximize2,
   Minimize2,
-  Edit3,
+  ZoomIn,
+  X,
+  FileImage,
 } from 'lucide-react';
 import { useSongs } from '../context/SongContext';
 import { useToast } from '../context/ToastContext';
@@ -19,6 +22,7 @@ import { SongArtwork } from '../components/songs/SongArtwork';
 import { SongAudioPlayer } from '../components/songs/SongAudioPlayer';
 
 import { SkeletonLoader } from '../components/common/SkeletonLoader';
+import { copyToClipboard, shareContent } from '../utils/shareUtils';
 
 export const SongDetail = () => {
   const { songId } = useParams();
@@ -28,14 +32,28 @@ export const SongDetail = () => {
     songs,
     isLoadingSongs,
     getCategoryById,
+    getThumbnailSrc,
     isFavorite,
     toggleFavorite,
     songFontSize,
     setSongFontSize,
   } = useSongs();
 
-  const [activeStanzaIdx, setActiveStanzaIdx] = useState(-1);
   const [worshipFocusMode, setWorshipFocusMode] = useState(false);
+  const [sheetZoomSrc, setSheetZoomSrc] = useState(null);
+
+  useEffect(() => {
+    setSheetZoomSrc(null);
+  }, [songId]);
+
+  useEffect(() => {
+    if (!sheetZoomSrc) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setSheetZoomSrc(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [sheetZoomSrc]);
 
   const sortedSongs = useMemo(
     () => [...songs].sort((a, b) => (Number(a.songNumber) || 999) - (Number(b.songNumber) || 999)),
@@ -78,41 +96,39 @@ export const SongDetail = () => {
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-forest text-ivory text-xs font-bold hover:bg-forest-light transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>ગીત સંગ્રહ પર પાછા જાઓ</span>
+          <span>ભજન સંગ્રહ પર પાછા જાઓ</span>
         </Link>
       </div>
     );
   }
 
   const category = getCategoryById(song.category);
+  const thumbnailSrc = getThumbnailSrc(song);
   const fav = isFavorite(song.id);
   const prevSong = currentIdx > 0 ? sortedSongs[currentIdx - 1] : null;
   const nextSong = currentIdx < sortedSongs.length - 1 ? sortedSongs[currentIdx + 1] : null;
 
-  const shareText = `✝️ ${song.title}${song.englishTitle ? ` (${song.englishTitle})` : ''}\n\n${song.lyrics}\n\n— ગુજરાતી ખ્રિસ્તી ગીતોનો સંગ્રહ (વચન)\n${window.location.href}`;
+  const shareText = `✝️ #${song.songNumber} ${song.title}${song.englishTitle ? ` (${song.englishTitle})` : ''}\n\n${song.lyrics}\n\n— વચન • ભજન સંગ્રહ (Bhajan Sangrah)\n${window.location.href}`;
 
   const handleCopyLyrics = async () => {
-    try {
-      await navigator.clipboard.writeText(shareText);
+    const copied = await copyToClipboard(shareText);
+    if (copied) {
       addToast('સંપૂર્ણ ગુજરાતી ગીત ક્લિપબોર્ડ પર કોપી થયું!', 'success');
-    } catch {
+    } else {
       addToast('કોપી કરવામાં અસમર્થ', 'error');
     }
   };
 
   const handleShare = async () => {
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: `${song.title} — ગુજરાતી ખ્રિસ્તી ગીત`,
-          text: shareText,
-          url: window.location.href,
-        });
-      } catch {
-        // user cancelled
-      }
-    } else {
-      handleCopyLyrics();
+    const result = await shareContent({
+      title: `${song.title} — ભજન સંગ્રહ #${song.songNumber}`,
+      text: shareText,
+      url: window.location.href,
+    });
+    if (result === 'copied') {
+      addToast('સંપૂર્ણ ગુજરાતી ગીત શેર કરવા માટે કોપી થયું!', 'success');
+    } else if (result === 'failed') {
+      addToast('શેર અથવા કોપી કરવામાં અસમર્થ', 'error');
     }
   };
 
@@ -141,7 +157,7 @@ export const SongDetail = () => {
               className="inline-flex items-center gap-1.5 font-bold text-forest-deep dark:text-gold hover:underline"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>ગીત સંગ્રહ</span>
+              <span>ભજન સંગ્રહ</span>
             </Link>
             <span>›</span>
             <span className="font-semibold">{category?.name}</span>
@@ -154,14 +170,6 @@ export const SongDetail = () => {
               </>
             )}
           </div>
-
-          <Link
-            to="/songs/admin"
-            className="inline-flex items-center gap-1 text-vachanText-muted hover:text-forest-deep dark:hover:text-gold transition-colors"
-          >
-            <Edit3 className="w-3.5 h-3.5" />
-            <span>સંચાલક સંપાદન</span>
-          </Link>
         </div>
       )}
 
@@ -169,8 +177,25 @@ export const SongDetail = () => {
       <div className="rounded-3xl bg-white dark:bg-darkBg-card border border-stone-200/80 dark:border-darkBg-border shadow-soft overflow-hidden">
         <div className="grid grid-cols-1 sm:grid-cols-12">
           {/* Artwork Thumbnail */}
-          <div className="sm:col-span-4 h-44 sm:h-auto min-h-[180px]">
-            <SongArtwork song={song} size="lg" className="w-full h-full" />
+          <div
+            onClick={() => thumbnailSrc && setSheetZoomOpen(true)}
+            className={`sm:col-span-4 h-52 sm:h-auto min-h-[200px] relative bg-white border-b sm:border-b-0 sm:border-r border-stone-200/80 dark:border-darkBg-border ${
+              thumbnailSrc ? 'cursor-zoom-in group' : ''
+            }`}
+          >
+            <SongArtwork
+              song={song}
+              size="lg"
+              fit="contain"
+              showOverlay={false}
+              className="w-full h-full"
+            />
+            {thumbnailSrc && (
+              <span className="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-xl bg-forest/90 text-ivory text-[11px] font-bold flex items-center gap-1 shadow-xs group-hover:bg-forest transition-colors">
+                <ZoomIn className="w-3.5 h-3.5 text-gold" />
+                <span>મોટું જુઓ</span>
+              </span>
+            )}
           </div>
 
           {/* Info & Action Controls */}
@@ -208,8 +233,9 @@ export const SongDetail = () => {
             {/* Action Buttons: Favorite, Share, Copy */}
             <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-stone-100 dark:border-darkBg-border">
               <button
+                type="button"
                 onClick={() => toggleFavorite(song.id)}
-                className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all border ${
+                className={`flex-1 sm:flex-initial justify-center px-3.5 sm:px-4 py-2.5 sm:py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all border whitespace-nowrap ${
                   fav
                     ? 'bg-rose-500 text-white border-rose-500 shadow-sm'
                     : 'bg-stone-50 dark:bg-darkBg text-forest-deep dark:text-gray-200 border-stone-200/80 dark:border-darkBg-border hover:border-rose-400'
@@ -220,16 +246,18 @@ export const SongDetail = () => {
               </button>
 
               <button
+                type="button"
                 onClick={handleCopyLyrics}
-                className="px-4 py-2 rounded-xl bg-stone-50 dark:bg-darkBg hover:bg-stone-100 dark:hover:bg-darkBg-surface text-forest-deep dark:text-gray-200 text-xs font-bold border border-stone-200/80 dark:border-darkBg-border flex items-center gap-1.5 transition-all"
+                className="flex-1 sm:flex-initial justify-center px-3.5 sm:px-4 py-2.5 sm:py-2 rounded-xl bg-stone-50 dark:bg-darkBg hover:bg-stone-100 dark:hover:bg-darkBg-surface text-forest-deep dark:text-gray-200 text-xs font-bold border border-stone-200/80 dark:border-darkBg-border flex items-center gap-1.5 transition-all whitespace-nowrap"
               >
                 <Copy className="w-3.5 h-3.5 text-gold" />
                 <span>ગીત કોપી કરો</span>
               </button>
 
               <button
+                type="button"
                 onClick={handleShare}
-                className="px-4 py-2 rounded-xl bg-forest hover:bg-forest-light text-ivory text-xs font-bold flex items-center gap-1.5 shadow-xs transition-all"
+                className="flex-1 sm:flex-initial justify-center px-3.5 sm:px-4 py-2.5 sm:py-2 rounded-xl bg-forest hover:bg-forest-light text-ivory text-xs font-bold flex items-center gap-1.5 shadow-xs transition-all whitespace-nowrap"
               >
                 <Share2 className="w-3.5 h-3.5 text-gold" />
                 <span>શેર કરો</span>
@@ -240,7 +268,7 @@ export const SongDetail = () => {
       </div>
 
       {/* Audio Player Component */}
-      <SongAudioPlayer song={song} onActiveStanzaChange={setActiveStanzaIdx} />
+      <SongAudioPlayer song={song} />
 
       {/* Lyrics Presentation Container */}
       <div className="bg-white dark:bg-darkBg-card rounded-3xl border border-stone-200/80 dark:border-darkBg-border p-5 sm:p-9 shadow-soft space-y-6">
@@ -288,8 +316,7 @@ export const SongDetail = () => {
         {/* Rendered Stanzas */}
         <div className="space-y-6 max-w-2xl mx-auto py-2">
           {stanzas.map((stanza, idx) => {
-            const isActive = activeStanzaIdx === idx;
-            const isChorus = stanza.startsWith('પલ્લવી');
+            const isChorus = stanza.startsWith('પલ્લવી') || stanza.startsWith('ટેક') || /^Tek\s*:/i.test(stanza);
 
             return (
               <div
@@ -297,9 +324,7 @@ export const SongDetail = () => {
                 className={`p-4 sm:p-5 rounded-2xl transition-all whitespace-pre-line font-gujarati ${
                   fontSizeClasses[songFontSize] || fontSizeClasses.base
                 } ${
-                  isActive
-                    ? 'bg-gold/15 dark:bg-forest/40 border border-gold shadow-sm ring-1 ring-gold/60 text-forest-deep dark:text-ivory'
-                    : isChorus
+                  isChorus
                     ? 'bg-ivory/90 dark:bg-darkBg/80 border border-stone-200/70 dark:border-darkBg-border border-l-4 border-l-gold text-forest-deep dark:text-ivory font-medium'
                     : 'text-vachanText-main dark:text-gray-100'
                 }`}
@@ -310,6 +335,106 @@ export const SongDetail = () => {
           })}
         </div>
       </div>
+
+      {/* Song Sheet Image Viewer */}
+      {thumbnailSrc && !worshipFocusMode && (
+        <div className="bg-white dark:bg-darkBg-card rounded-3xl border border-stone-200/80 dark:border-darkBg-border p-5 sm:p-8 shadow-soft space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-stone-100 dark:border-darkBg-border">
+            <div className="flex items-center gap-2">
+              <FileImage className="w-4 h-4 text-gold" />
+              <h2 className="text-sm sm:text-base font-bold text-forest-deep dark:text-ivory">
+                ગીત પૃષ્ઠ છબી (Original Song Sheet)
+              </h2>
+            </div>
+            <button
+              onClick={() => setSheetZoomSrc(thumbnailSrc)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-stone-50 dark:bg-darkBg hover:bg-stone-100 dark:hover:bg-darkBg-surface text-forest-deep dark:text-ivory text-xs font-bold border border-stone-200/80 dark:border-darkBg-border transition-colors"
+            >
+              <ZoomIn className="w-3.5 h-3.5 text-gold" />
+              <span>પૂર્ણ સ્ક્રીનમાં જુઓ</span>
+            </button>
+          </div>
+
+          <div className="space-y-4">
+            <div
+              onClick={() => setSheetZoomSrc(thumbnailSrc)}
+              className="bg-white rounded-2xl border border-stone-200/90 p-3 sm:p-5 flex justify-center cursor-zoom-in hover:border-gold/70 transition-colors"
+            >
+              <img
+                src={thumbnailSrc}
+                alt={`${song.title} — Song Sheet`}
+                className="max-w-full max-h-[680px] w-auto object-contain rounded-lg"
+              />
+            </div>
+
+            {(() => {
+              const extraSheets = [
+                ...(song.secondaryThumbnailUrl ? [song.secondaryThumbnailUrl] : []),
+                ...(Array.isArray(song.extraThumbnailUrls) ? song.extraThumbnailUrls : []),
+              ];
+              return extraSheets.map((extraUrl, idx) => (
+                <div
+                  key={extraUrl}
+                  onClick={() => setSheetZoomSrc(extraUrl)}
+                  className="bg-white rounded-2xl border border-stone-200/90 p-3 sm:p-5 flex flex-col items-center gap-2 cursor-zoom-in hover:border-gold/70 transition-colors"
+                >
+                  <span className="text-xs font-bold text-vachanText-secondary self-start">
+                    પૃષ્ઠ {idx + 2} (Page {idx + 2})
+                  </span>
+                  <img
+                    src={extraUrl}
+                    alt={`${song.title} — Song Sheet Page ${idx + 2}`}
+                    className="max-w-full max-h-[680px] w-auto object-contain rounded-lg"
+                  />
+                </div>
+              ));
+            })()}
+          </div>
+        </div>
+      )}
+
+      {/* Lightbox Zoom Modal via Portal */}
+      {sheetZoomSrc &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6"
+            onClick={() => setSheetZoomSrc(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${song.title} Song Sheet`}
+          >
+            <div
+              className="relative w-full max-w-4xl max-h-[92dvh] bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-3 bg-forest-deep text-ivory border-b border-forest-light/30">
+                <div className="min-w-0">
+                  <span className="text-xs font-sans font-bold text-gold mr-2">
+                    #{song.songNumber}
+                  </span>
+                  <span className="font-gujarati font-bold text-sm sm:text-base truncate">
+                    {song.title}
+                  </span>
+                </div>
+                <button
+                  onClick={() => setSheetZoomSrc(null)}
+                  className="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-ivory flex items-center justify-center transition-colors shrink-0"
+                  aria-label="Close Zoom View"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+              <div className="flex-1 overflow-auto p-3 sm:p-6 bg-white flex items-start justify-center">
+                <img
+                  src={sheetZoomSrc}
+                  alt={`${song.title} — Full Song Sheet`}
+                  className="max-w-full h-auto object-contain"
+                />
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
 
       {/* Bottom Prev / Next Song Navigation */}
       <div className="flex items-center justify-between gap-3 pt-2">

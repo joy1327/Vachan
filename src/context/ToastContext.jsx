@@ -1,14 +1,21 @@
-import React, { createContext, useContext, useState, useCallback } from 'react';
+import React, { createContext, useContext, useState, useCallback, useRef } from 'react';
 import { CheckCircle2, AlertCircle, Info, X } from 'lucide-react';
 
 const ToastContext = createContext();
 
 export const ToastProvider = ({ children }) => {
   const [toasts, setToasts] = useState([]);
+  const lastToastRef = useRef({ message: '', time: 0 });
 
   const addToast = useCallback((message, type = 'success', duration = 3000) => {
-    const id = Date.now() + Math.random().toString(36).substr(2, 4);
-    setToasts((prev) => [...prev, { id, message, type }]);
+    const now = Date.now();
+    if (lastToastRef.current.message === message && now - lastToastRef.current.time < 350) {
+      return;
+    }
+    lastToastRef.current = { message, time: now };
+
+    const id = `${now}_${Math.random().toString(36).slice(2, 6)}`;
+    setToasts((prev) => [...prev.slice(-3), { id, message, type }]);
 
     if (duration > 0) {
       setTimeout(() => {
@@ -24,8 +31,8 @@ export const ToastProvider = ({ children }) => {
   return (
     <ToastContext.Provider value={{ addToast, removeToast }}>
       {children}
-      {/* Toast container floating at bottom right */}
-      <div className="fixed bottom-6 right-6 z-50 flex flex-col gap-2 max-w-sm w-full px-4 pointer-events-none">
+      {/* Toast container floating cleanly below header so it never overlaps AudioBar or MobileBottomNav */}
+      <div className="fixed top-20 right-4 sm:right-6 z-50 flex flex-col gap-2 max-w-sm w-full px-2 sm:px-0 pointer-events-none">
         {toasts.map((toast) => (
           <div
             key={toast.id}
