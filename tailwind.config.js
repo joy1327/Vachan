@@ -7,6 +7,9 @@ export default {
   darkMode: 'class',
   theme: {
     extend: {
+      screens: {
+        xs: '400px',
+      },
       colors: {
         // Deep Scripture Blue (from design system & user image)
         scripture: {
