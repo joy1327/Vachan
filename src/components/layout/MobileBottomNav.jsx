@@ -16,14 +16,17 @@ import {
   Moon,
   Sparkles,
   Music,
+  Download,
 } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { useTheme } from '../../context/ThemeContext';
+import { usePWA } from '../../context/PWAContext';
 import { LanguageSelector } from '../common/LanguageSelector';
 
 export const MobileBottomNav = () => {
   const { t } = useLanguage();
   const { theme, toggleTheme } = useTheme();
+  const { canInstall, isInstalled, promptInstall } = usePWA();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
@@ -151,7 +154,21 @@ export const MobileBottomNav = () => {
             </div>
 
             {/* Quick Actions Footer */}
-            <div className="pt-2 border-t border-slate-100 dark:border-darkBg-border flex items-center justify-between gap-2">
+            <div className="pt-2 border-t border-slate-100 dark:border-darkBg-border space-y-2">
+              {canInstall && !isInstalled && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDrawerOpen(false);
+                    promptInstall();
+                  }}
+                  className="w-full flex items-center justify-center gap-2 px-4 py-3 min-h-[44px] rounded-xl text-xs sm:text-sm font-bold text-ivory bg-forest-deep hover:bg-forest border border-gold/40 shadow-xs transition-colors"
+                >
+                  <Download className="w-4 h-4 text-gold" aria-hidden="true" />
+                  <span>{t('pwa.installApp')}</span>
+                </button>
+              )}
+              <div className="flex items-center justify-between gap-2">
               <button
                 type="button"
                 onClick={toggleTheme}
@@ -179,6 +196,7 @@ export const MobileBottomNav = () => {
                 <Search className="w-4 h-4 text-gold" aria-hidden="true" />
                 <span>{t('common.search')}</span>
               </button>
+              </div>
             </div>
           </div>
         </div>

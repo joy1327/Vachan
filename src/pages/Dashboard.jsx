@@ -13,10 +13,15 @@ import {
   Settings,
   Sparkles,
   ExternalLink,
+  Download,
+  Wifi,
+  WifiOff,
+  CheckCircle2,
 } from 'lucide-react';
 import { useBible } from '../context/BibleContext';
 import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
+import { usePWA } from '../context/PWAContext';
 import { LanguageSelector } from '../components/common/LanguageSelector';
 import { ConfirmationModal } from '../components/common/ConfirmationModal';
 import { EmptyState } from '../components/common/EmptyState';
@@ -38,6 +43,14 @@ export const Dashboard = () => {
 
   const { theme, toggleTheme, fontSize, setFontSize } = useTheme();
   const { isEnglish, t, formatDate, formatNumber } = useLanguage();
+  const {
+    isOnline,
+    isInstalled,
+    canInstall,
+    promptInstall,
+    cacheOfflinePack,
+    isCachingOffline,
+  } = usePWA();
 
   const resolveBookName = (bookId, fallbackName) => {
     const found = bookId ? bibleService.getBookById(bookId) : null;
@@ -436,6 +449,62 @@ export const Dashboard = () => {
                 <option value="lg">{t('dashboard.fontLargeOpt')}</option>
                 <option value="xl">{t('dashboard.fontXlOpt')}</option>
               </select>
+            </div>
+
+            {/* App Installation & Offline Access */}
+            <div className="pb-5 border-b border-stone-200/70 dark:border-darkBg-border space-y-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h3 className="text-sm font-bold text-vachanText-main dark:text-gray-200 flex items-center gap-2">
+                    <span>{t('pwa.settingsTitle')}</span>
+                    <span
+                      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold ${
+                        isOnline
+                          ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800'
+                          : 'bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200 dark:border-amber-800'
+                      }`}
+                    >
+                      {isOnline ? <Wifi className="w-3 h-3" aria-hidden="true" /> : <WifiOff className="w-3 h-3" aria-hidden="true" />}
+                      {isOnline ? t('pwa.onlineStatus') : t('pwa.offlineStatus')}
+                    </span>
+                  </h3>
+                  <p className="text-xs text-vachanText-body dark:text-darkBg-muted mt-0.5">
+                    {t('pwa.settingsDesc')}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  {isInstalled ? (
+                    <span className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl bg-forest/10 dark:bg-gold/15 text-forest dark:text-gold text-xs font-bold border border-forest/20 dark:border-gold/30">
+                      <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
+                      <span>{t('pwa.installedBadge')}</span>
+                    </span>
+                  ) : (
+                    canInstall && (
+                      <button
+                        type="button"
+                        onClick={promptInstall}
+                        className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-xl bg-forest-deep hover:bg-forest text-ivory text-xs font-bold transition-colors shadow-xs"
+                      >
+                        <Download className="w-4 h-4 text-gold" aria-hidden="true" />
+                        <span>{t('pwa.installApp')}</span>
+                      </button>
+                    )
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={cacheOfflinePack}
+                    disabled={isCachingOffline}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-xl bg-slate-100 dark:bg-darkBg hover:border-gold text-forest-deep dark:text-gold text-xs font-bold border border-stone-200/70 dark:border-darkBg-border transition-colors disabled:opacity-60"
+                  >
+                    <Download className="w-4 h-4 text-gold" aria-hidden="true" />
+                    <span>
+                      {isCachingOffline ? t('pwa.cacheOfflineWorking') : t('pwa.cacheOfflineBtn')}
+                    </span>
+                  </button>
+                </div>
+              </div>
             </div>
 
             {/* Privacy notice box */}

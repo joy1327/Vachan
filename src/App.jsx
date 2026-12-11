@@ -3,12 +3,14 @@ import { Routes, Route, useLocation } from 'react-router-dom';
 import { LanguageProvider } from './context/LanguageContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { ToastProvider } from './context/ToastContext';
+import { PWAProvider } from './context/PWAContext';
 import { BibleProvider } from './context/BibleContext';
 import { SongProvider } from './context/SongContext';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { AudioBar } from './components/layout/AudioBar';
 import { MobileBottomNav } from './components/layout/MobileBottomNav';
+import { PWABanners } from './components/pwa/PWABanners';
 
 // Pages
 import { Home } from './pages/Home';
@@ -45,11 +47,13 @@ export function App() {
     <LanguageProvider>
       <ThemeProvider>
         <ToastProvider>
-          <BibleProvider>
-            <SongProvider>
-              <div className="flex flex-col min-h-screen bg-ivory dark:bg-darkBg text-vachanText-main dark:text-gray-100 transition-colors pb-16 lg:pb-0">
-                <ScrollToTop />
-                <Navbar />
+          <PWAProvider>
+            <BibleProvider>
+              <SongProvider>
+                <div className="flex flex-col min-h-screen bg-ivory dark:bg-darkBg text-vachanText-main dark:text-gray-100 transition-colors pb-16 lg:pb-0">
+                  <ScrollToTop />
+                  <PWABanners />
+                  <Navbar />
                 <main className="flex-1">
                 <Routes>
                   <Route path="/" element={<Home />} />
@@ -78,6 +82,7 @@ export function App() {
             </div>
             </SongProvider>
           </BibleProvider>
+          </PWAProvider>
         </ToastProvider>
       </ThemeProvider>
     </LanguageProvider>

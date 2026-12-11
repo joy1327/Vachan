@@ -1,13 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { BookOpen, Search, Moon, Sun, Menu, X, User } from 'lucide-react';
+import { BookOpen, Search, Moon, Sun, Menu, X, User, Download } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 import { useLanguage } from '../../context/LanguageContext';
+import { usePWA } from '../../context/PWAContext';
 import { LanguageSelector } from '../common/LanguageSelector';
 
 export const Navbar = () => {
   const { theme, toggleTheme } = useTheme();
   const { t } = useLanguage();
+  const { canInstall, isInstalled, promptInstall } = usePWA();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const navigate = useNavigate();
 
@@ -86,6 +88,19 @@ export const Navbar = () => {
           <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
             {/* Language Selector Dropdown */}
             <LanguageSelector variant="dropdown" className="hidden sm:block" />
+
+            {/* Install App Button (only when installable & not yet installed) */}
+            {canInstall && !isInstalled && (
+              <button
+                type="button"
+                onClick={promptInstall}
+                className="w-10 h-10 rounded-xl text-forest-deep dark:text-gold bg-gold/20 dark:bg-gold/15 border border-gold/50 hover:bg-gold/30 transition-all shadow-xs flex items-center justify-center"
+                title={t('pwa.installTooltip')}
+                aria-label={t('pwa.installApp')}
+              >
+                <Download className="w-4 h-4" aria-hidden="true" />
+              </button>
+            )}
 
             {/* Search Button */}
             <button
@@ -183,7 +198,23 @@ export const Navbar = () => {
               ))}
             </div>
 
-            <div className="pt-2 border-t border-stone-200/70 dark:border-darkBg-border mt-2">
+            <div className="pt-2 border-t border-stone-200/70 dark:border-darkBg-border mt-2 space-y-2">
+              {canInstall && !isInstalled && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    promptInstall();
+                  }}
+                  className="w-full flex items-center justify-between px-4 py-3 min-h-[44px] rounded-xl text-xs sm:text-sm font-bold text-ivory bg-forest-deep hover:bg-forest border border-gold/40 transition-colors shadow-xs"
+                >
+                  <div className="flex items-center gap-2">
+                    <Download className="w-4 h-4 text-gold" aria-hidden="true" />
+                    <span>{t('pwa.installApp')}</span>
+                  </div>
+                  <span className="text-xs text-gold" aria-hidden="true">→</span>
+                </button>
+              )}
               <Link
                 to="/dashboard"
                 onClick={() => setMobileMenuOpen(false)}
