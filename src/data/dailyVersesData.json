@@ -1,0 +1,3296 @@
+[
+  {
+    "id": "dv-1",
+    "bookId": "JHN",
+    "chapter": 3,
+    "verse": 16,
+    "text": "કેમ કે ઈશ્વરે માનવજગત પર એટલો બધો પ્રેમ કર્યો કે તેમણે પોતાનો એકનો એક દીકરો આપ્યો, એ સારુ કે જે કોઈ તેમના પર વિશ્વાસ કરે તેનો નાશ ન થાય પણ તે અનંતજીવન પામે.",
+    "engText": "For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.",
+    "theme": "love"
+  },
+  {
+    "id": "dv-2",
+    "bookId": "PSA",
+    "chapter": 23,
+    "verse": 1,
+    "text": "યહોવાહ મારા પાળક છે; તેથી મને કશી ખોટ પડશે નહિ.",
+    "engText": "The LORD is my shepherd; I shall not want.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-3",
+    "bookId": "PSA",
+    "chapter": 119,
+    "verse": 105,
+    "text": "મારા પગોને માટે તમારાં વચન દીવારૂપ છે અને મારા માર્ગોને માટે અજવાળારૂપ છે.",
+    "engText": "Thy word is a lamp unto my feet, and a light unto my path.",
+    "theme": "guidance"
+  },
+  {
+    "id": "dv-4",
+    "bookId": "PHP",
+    "chapter": 4,
+    "verse": 13,
+    "text": "જે મને સામર્થ્ય આપે છે તેમની સહાયથી હું બધું કરી શકું છું.",
+    "engText": "I can do all things through Christ which strengtheneth me.",
+    "theme": "strength"
+  },
+  {
+    "id": "dv-5",
+    "bookId": "GEN",
+    "chapter": 1,
+    "verse": 1,
+    "text": "પ્રારંભે ઈશ્વરે આકાશ તથા પૃથ્વી ઉત્પન્ન કર્યાં.",
+    "engText": "In the beginning God created the heaven and the earth.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-6",
+    "bookId": "DEU",
+    "chapter": 31,
+    "verse": 6,
+    "text": "બળવાન તથા હિંમતવાન થાઓ, બીહો નહિ, તેઓથી ભયભીત ન થાઓ, કેમ કે, જે તમારી સાથે જાય છે તે તો યહોવાહ તમારા ઈશ્વર છે. તે તમને છોડી દેશે નહિ કે તમને તજી દેશે નહિ.\"",
+    "engText": "Be strong and of a good courage, fear not, nor be afraid of them: for the LORD thy God, he it is that doth go with thee; he will not fail thee, nor forsake thee.",
+    "theme": "strength"
+  },
+  {
+    "id": "dv-7",
+    "bookId": "JOS",
+    "chapter": 1,
+    "verse": 9,
+    "text": "શું મેં તને આજ્ઞા કરી નથી? બળવાન તથા હિંમતવાન થા! ડર નહિ. નિરાશ ન થા.\" જ્યાં કંઈ તું જશે ત્યાં યહોવાહ તારા પ્રભુ તારી સાથે છે.\"",
+    "engText": "Have not I commanded thee? Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest.",
+    "theme": "strength"
+  },
+  {
+    "id": "dv-8",
+    "bookId": "NEH",
+    "chapter": 8,
+    "verse": 10,
+    "text": "પછી નહેમ્યાએ તેઓને કહ્યું કે, \"તમારા માર્ગે જાઓ, સ્વાદિષ્ટ ભોજન ખાઓ, મધુપાન કરો અને જેઓએ કંઈ તૈયાર કરેલું ના હોય તેઓને માટે તમારામાંથી હિસ્સા મોકલી આપો. કારણ, આપણા યહોવાહને સારુ આજનો દિવસ પવિત્ર છે. ઉદાસ થશો નહિ, કારણ, યહોવાહનો આનંદ એ જ તમારું સામર્થ્ય છે.\"",
+    "engText": "Then he said unto them, Go your way, eat the fat, and drink the sweet, and send portions unto them for whom nothing is prepared: for this day is holy unto our LORD: neither be ye sorry; for the joy of the LORD is your strength.",
+    "theme": "strength"
+  },
+  {
+    "id": "dv-9",
+    "bookId": "JOB",
+    "chapter": 19,
+    "verse": 25,
+    "text": "હું જાણું છું કે મારો ઉદ્ધાર કરનાર જીવે છે. અને આખરે તે પૃથ્વી પર ઊભા રહેશે;",
+    "engText": "For I know that my redeemer liveth, and that he shall stand at the latter day upon the earth:",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-10",
+    "bookId": "PSA",
+    "chapter": 1,
+    "verse": 1,
+    "text": "જે માણસ દુષ્ટોની સલાહ પ્રમાણે ચાલતો નથી, જે પાપીઓના માર્ગમાં ઊભો રહેતો નથી, અને જે નિંદાખોરોની સાથે બેસતો નથી, તે આશીર્વાદિત છે.",
+    "engText": "Blessed is the man that walketh not in the counsel of the ungodly, nor standeth in the way of sinners, nor sitteth in the seat of the scornful.",
+    "theme": "wisdom"
+  },
+  {
+    "id": "dv-11",
+    "bookId": "PRO",
+    "chapter": 3,
+    "verse": 5,
+    "text": "તારા પૂર્ણ હૃદયથી યહોવાહ પર ભરોસો રાખ અને તારી પોતાની સમજણ પર આધાર રાખીશ નહિ.",
+    "engText": "Trust in the LORD with all thine heart; and lean not unto thine own understanding.",
+    "theme": "faith"
+  },
+  {
+    "id": "dv-12",
+    "bookId": "ECC",
+    "chapter": 3,
+    "verse": 1,
+    "text": "પૃથ્વી ઉપર પ્રત્યેક વસ્તુને માટે યોગ્ય ઋતુ અને પ્રત્યેક પ્રયોજનો માટે યોગ્ય સમય હોય છે.",
+    "engText": "To every thing there is a season, and a time to every purpose under the heaven:",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-13",
+    "bookId": "ISA",
+    "chapter": 9,
+    "verse": 6,
+    "text": "કેમ કે આપણે સારુ છોકરો જન્મ્યો છે, આપણને પુત્ર આપવામાં આવ્યો છે; અને તેના ખભા પર રાજ્યાધિકાર રહેશે; અને તેને અદ્દભુત સલાહકાર, પરાક્રમી ઈશ્વર, સનાતન પિતા અને શાંતિનો રાજકુમાર એ નામ આપવામાં આવશે.",
+    "engText": "For unto us a child is born, unto us a son is given: and the government shall be upon his shoulder: and his name shall be called Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of Peace.",
+    "theme": "peace"
+  },
+  {
+    "id": "dv-14",
+    "bookId": "JER",
+    "chapter": 29,
+    "verse": 11,
+    "text": "કેમ કે તમારા માટે મારા જે ઇરાદાઓ હું રાખું છું તે હું જાણું છું' એમ યહોવાહ કહે છે. તે ઇરાદાઓ ભવિષ્યમાં તમને આશા આપવા માટે 'વિપત્તિને લગતા નહિ પણ શાંતિને લગતા છે.",
+    "engText": "For I know the thoughts that I think toward you, saith the LORD, thoughts of peace, and not of evil, to give you an expected end.",
+    "theme": "peace"
+  },
+  {
+    "id": "dv-15",
+    "bookId": "LAM",
+    "chapter": 3,
+    "verse": 22,
+    "text": "યહોવાહની કૃપાને લીધે આપણે નાશ પામ્યા નથી, કેમ કે તેમની દયાનો કદી અંત નથી!",
+    "engText": "It is of the LORD’s mercies that we are not consumed, because his compassions fail not.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-16",
+    "bookId": "MIC",
+    "chapter": 6,
+    "verse": 8,
+    "text": "હે મનુષ્ય, તેણે તને જણાવ્યું છે, કે સારું શું છે; ન્યાયથી વર્તવું, દયાભાવ રાખવો, તથા તારા ઈશ્વર સાથે નમ્રતાથી ચાલવું, યહોવાહ તારી પાસે બીજું શું માગે છે.",
+    "engText": "He hath shewed thee, O man, what is good; and what doth the LORD require of thee, but to do justly, and to love mercy, and to walk humbly with thy God?",
+    "theme": "love"
+  },
+  {
+    "id": "dv-17",
+    "bookId": "HAB",
+    "chapter": 3,
+    "verse": 19,
+    "text": "યહોવાહ મારા પ્રભુ તથા મારું બળ છે; તે મારા પગ હરણના પગ જેવા ચપળ કરે છે અને તે જ મને મારાં ઉચ્ચસ્થાનો પર ચલાવશે. મુખ્ય ગાયક માટે તારવાળાં વાજિંત્ર સાથે ગાવાનું ગીત.",
+    "engText": "The LORD God is my strength, and he will make my feet like hinds’ feet, and he will make me to walk upon mine high places. To the chief singer on my stringed instruments.",
+    "theme": "strength"
+  },
+  {
+    "id": "dv-18",
+    "bookId": "ZEP",
+    "chapter": 3,
+    "verse": 17,
+    "text": "યહોવાહ તારા ઈશ્વર તારી મધ્યે છે, શક્તિશાળી ઈશ્વર તને બચાવશે; તે તારા માટે હરખાશે. તે તારા પરના તેમના પ્રેમમાં શાંત રહેશે. તે ગાતાં ગાતાં તારા પર આનંદ કરશે,",
+    "engText": "The LORD thy God in the midst of thee is mighty; he will save, he will rejoice over thee with joy; he will rest in his love, he will joy over thee with singing.",
+    "theme": "love"
+  },
+  {
+    "id": "dv-19",
+    "bookId": "MAT",
+    "chapter": 5,
+    "verse": 14,
+    "text": "તમે માનવજગતનું અજવાળું છો. પહાડ પર વસાવેલું નગર સંતાઈ રહી શકતું નથી.",
+    "engText": "Ye are the light of the world. A city that is set on an hill cannot be hid.",
+    "theme": "guidance"
+  },
+  {
+    "id": "dv-20",
+    "bookId": "MRK",
+    "chapter": 10,
+    "verse": 27,
+    "text": "ઈસુ તેઓની તરફ જોઈને કહે છે કે, ‘માણસોને એ અશક્ય છે, પણ ઈશ્વરને નથી, કેમ કે ઈશ્વરને સર્વ શક્ય છે.’”",
+    "engText": "And Jesus looking upon them saith, With men it is impossible, but not with God: for with God all things are possible.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-21",
+    "bookId": "LUK",
+    "chapter": 1,
+    "verse": 37,
+    "text": "‘કેમ કે ઈશ્વર માટે કશું જ અશક્ય નથી!’",
+    "engText": "For with God nothing shall be impossible.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-22",
+    "bookId": "JHN",
+    "chapter": 1,
+    "verse": 5,
+    "text": "તે અજવાળું અંધારામાં પ્રકાશે છે, પણ અંધારાએ તેને બુજાવ્યું નહિ.",
+    "engText": "And the light shineth in darkness; and the darkness comprehended it not.",
+    "theme": "guidance"
+  },
+  {
+    "id": "dv-23",
+    "bookId": "ACT",
+    "chapter": 1,
+    "verse": 8,
+    "text": "પણ જયારે પવિત્ર આત્મા તમારા પર આવશે ત્યારે તે તમને બળવાન કરશે. ત્યારે તમે યરુશાલેમમાં અને યહૂદિયાના પ્રદેશોમાં, સમરુનમાં અને આખી દુનિયામાં મારા વિષે લોકો ને જણાવશો.”",
+    "engText": "But ye shall receive power, after that the Holy Ghost is come upon you: and ye shall be witnesses unto me both in Jerusalem, and in all Judaea, and in Samaria, and unto the uttermost part of the earth.",
+    "theme": "strength"
+  },
+  {
+    "id": "dv-24",
+    "bookId": "ROM",
+    "chapter": 5,
+    "verse": 8,
+    "text": "પણ આપણે જયારે પાપી હતા ત્યારે ખ્રિસ્ત આપણે સારુ મરણ પામ્યા. એવું કરવામાં ઈશ્વરે આપણા પર પોતાનો પ્રેમ પ્રગટ કર્યો.",
+    "engText": "But God commendeth his love toward us, in that, while we were yet sinners, Christ died for us.",
+    "theme": "love"
+  },
+  {
+    "id": "dv-25",
+    "bookId": "1CO",
+    "chapter": 10,
+    "verse": 13,
+    "text": "માણસ સહન ન કરી શકે એવું કોઈ પરીક્ષણ તમને થયું નથી. વળી ઈશ્વર વિશ્વાસુ છે, તે તમારી શક્તિ ઉપરાંત પરીક્ષણ તમારા પર આવવા દેશે નહિ; પણ તમે તે સહન કરી શકો, માટે પરીક્ષણ સાથે છૂટકાનો માર્ગ પણ રાખશે.",
+    "engText": "There hath no temptation taken you but such as is common to man: but God is faithful, who will not suffer you to be tempted above that ye are able; but will with the temptation also make a way to escape, that ye may be able to bear it.",
+    "theme": "guidance"
+  },
+  {
+    "id": "dv-26",
+    "bookId": "2CO",
+    "chapter": 4,
+    "verse": 16,
+    "text": "તેથી અમે થાકતા નથી; પણ જો અમારો ભૌતિક મનુષ્યદેહ નાશ પામે તોપણ અમારું આંતરિક મનુષ્યત્વ પ્રતિદિન નવું થતું જાય છે.",
+    "engText": "For which cause we faint not; but though our outward man perish, yet the inward man is renewed day by day.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-27",
+    "bookId": "GAL",
+    "chapter": 2,
+    "verse": 20,
+    "text": "હું ખ્રિસ્તની સાથે વધસ્તંભે જડાયો છું, પરંતુ હું જીવું છું, તોપણ હું નહિ, પણ મારામાં ખ્રિસ્ત જીવે છે; અને હવે મનુષ્યદેહમાં મારું જે જીવન છે તે ઈશ્વરના દીકરા પરના વિશ્વાસથી છે; તેમણે મારા પર પ્રેમ કર્યો અને મારે માટે પોતાનું અર્પણ કર્યું.",
+    "engText": "I am crucified with Christ: nevertheless I live; yet not I, but Christ liveth in me: and the life which I now live in the flesh I live by the faith of the Son of God, who loved me, and gave himself for me.",
+    "theme": "love"
+  },
+  {
+    "id": "dv-28",
+    "bookId": "EPH",
+    "chapter": 2,
+    "verse": 8,
+    "text": "કેમ કે તમે કૃપાથી વિશ્વાસદ્વારા ઉદ્ધાર પામેલા છો, અને એ તમારાથી નથી, એ તો ઈશ્વરનું દાન છે;",
+    "engText": "For by grace are ye saved through faith; and that not of yourselves: it is the gift of God:",
+    "theme": "faith"
+  },
+  {
+    "id": "dv-29",
+    "bookId": "PHP",
+    "chapter": 1,
+    "verse": 6,
+    "text": "જેમણે તમારામાં સારાં કામની શરૂઆત કરી તે, ઈસુ ખ્રિસ્તનાં દિવસ સુધી, તેને સંપૂર્ણ કરતા જશે, એવો મને ભરોસો છે.",
+    "engText": "Being confident of this very thing, that he which hath begun a good work in you will perform it until the day of Jesus Christ:",
+    "theme": "faith"
+  },
+  {
+    "id": "dv-30",
+    "bookId": "COL",
+    "chapter": 3,
+    "verse": 2,
+    "text": "સ્વર્ગીય બાબતો પર મન લગાવો, પૃથ્વી પરની બાબતો પર નહિ.",
+    "engText": "Set your affection on things above, not on things on the earth.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-31",
+    "bookId": "1TH",
+    "chapter": 5,
+    "verse": 16,
+    "text": "સદા આનંદ કરો;",
+    "engText": "Rejoice evermore.",
+    "theme": "joy"
+  },
+  {
+    "id": "dv-32",
+    "bookId": "2TI",
+    "chapter": 1,
+    "verse": 7,
+    "text": "કેમ કે ઈશ્વરે આપણને ભયનો આત્મા નહિ, પણ સામર્થ્યનો, પ્રેમનો તથા સાવધ બુદ્ધિનો [આત્મા] આપ્યો છે.",
+    "engText": "For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind.",
+    "theme": "love"
+  },
+  {
+    "id": "dv-33",
+    "bookId": "HEB",
+    "chapter": 4,
+    "verse": 16,
+    "text": "એ માટે દયા પામવાને તથા યોગ્ય સમયે સહાયને માટે કૃપા પામવા સારુ આપણે હિંમતથી કૃપાસનની પાસે આવીએ.",
+    "engText": "Let us therefore come boldly unto the throne of grace, that we may obtain mercy, and find grace to help in time of need.",
+    "theme": "grace"
+  },
+  {
+    "id": "dv-34",
+    "bookId": "JAS",
+    "chapter": 1,
+    "verse": 5,
+    "text": "તમારામાંનો જો કોઈ જ્ઞાનમાં અપૂર્ણ હોય, તો ઈશ્વર જે સર્વને ઉદારતાથી આપે છે અને ઠપકો આપતા નથી, તેમની પાસેથી તે માગે; એટલે તેને તે આપવામાં આવશે.",
+    "engText": "If any of you lack wisdom, let him ask of God, that giveth to all men liberally, and upbraideth not; and it shall be given him.",
+    "theme": "wisdom"
+  },
+  {
+    "id": "dv-35",
+    "bookId": "1PE",
+    "chapter": 5,
+    "verse": 7,
+    "text": "તમારી સર્વ ચિંતા તેમના પર નાખો, કેમ કે તે તમારી સંભાળ રાખે છે.",
+    "engText": "Casting all your care upon him; for he careth for you.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-36",
+    "bookId": "1JN",
+    "chapter": 1,
+    "verse": 9,
+    "text": "જો આપણે આપણા પાપ કબૂલ કરીએ, તો આપણા પાપ માફ કરવાને તથા આપણને સર્વ અન્યાયથી શુદ્ધ કરવાને તે વિશ્વાસુ તથા ન્યાયી છે.",
+    "engText": "If we confess our sins, he is faithful and just to forgive us our sins, and to cleanse us from all unrighteousness.",
+    "theme": "grace"
+  },
+  {
+    "id": "dv-37",
+    "bookId": "REV",
+    "chapter": 3,
+    "verse": 20,
+    "text": "જુઓ, હું બારણા આગળ ઊભો રહીને ખટખટાવવું છું; જો કોઈ મારી વાણી સાંભળીને બારણું ઉઘાડશે, તો હું તેની પાસે અંદર આવીને તેની સાથે જમીશ, તે પણ મારી સાથે જમશે.",
+    "engText": "Behold, I stand at the door, and knock: if any man hear my voice, and open the door, I will come in to him, and will sup with him, and he with me.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-38",
+    "bookId": "PSA",
+    "chapter": 16,
+    "verse": 11,
+    "text": "તમે મને જીવનનો માર્ગ જણાવશો; તમારી સમક્ષ સંપૂર્ણ આનંદ છે; તમારા જમણા હાથમાં અનંતકાળ ટકનારાં સુખદાયક વાનાં છે.",
+    "engText": "Thou wilt shew me the path of life: in thy presence is fulness of joy; at thy right hand there are pleasures for evermore.",
+    "theme": "guidance"
+  },
+  {
+    "id": "dv-39",
+    "bookId": "PRO",
+    "chapter": 3,
+    "verse": 6,
+    "text": "તારા સર્વ માર્ગોમાં પ્રભુનો અધિકાર સ્વીકાર અને તે તારા માર્ગો સીધા કરશે.",
+    "engText": "In all thy ways acknowledge him, and he shall direct thy paths.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-40",
+    "bookId": "ECC",
+    "chapter": 3,
+    "verse": 11,
+    "text": "યહોવાહે પ્રત્યેક વસ્તુને તેના યોગ્ય સમયમાં સુંદર બનાવી છે. જો કે ઈશ્વરે મનુષ્યના હૃદયમાં સનાતનપણું મૂક્યું છે. છતાં શરૂઆતથી તે અંત સુધી ઈશ્વરનાં કાર્યો મનુષ્ય સમજી શકતો નથી.",
+    "engText": "He hath made every thing beautiful in his time: also he hath set the world in their heart, so that no man can find out the work that God maketh from the beginning to the end.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-41",
+    "bookId": "ISA",
+    "chapter": 26,
+    "verse": 3,
+    "text": "તમારામાં જે દૃઢ મનવાળા છે તેઓને, તમે સંપૂર્ણ શાંતિમાં રાખો, કેમ કે તે તમારા પર ભરોસો કરે છે.",
+    "engText": "Thou wilt keep him in perfect peace, whose mind is stayed on thee: because he trusteth in thee.",
+    "theme": "peace"
+  },
+  {
+    "id": "dv-42",
+    "bookId": "JER",
+    "chapter": 33,
+    "verse": 3,
+    "text": "''તું મને હાંક માર અને હું તને જવાબ આપીશ. અને જે મોટી અને ગૂઢ વાતો તું જાણતો નથી તે હું તને જણાવીશ.",
+    "engText": "Call unto me, and I will answer thee, and shew thee great and mighty things, which thou knowest not.",
+    "theme": "strength"
+  },
+  {
+    "id": "dv-43",
+    "bookId": "LAM",
+    "chapter": 3,
+    "verse": 23,
+    "text": "દરરોજ સવારે તમારી કૃપા નવી થાય છે, તમારું વિશ્વાસુપણું મહાન છે!",
+    "engText": "They are new every morning: great is thy faithfulness.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-44",
+    "bookId": "MAT",
+    "chapter": 5,
+    "verse": 16,
+    "text": "તેમ જ તમે તમારું અજવાળું લોકોની આગળ એવું પ્રકાશવા દો કે તેઓ તમારાં સદકૃત્યો જોઈને સ્વર્ગમાંનાં તમારા પિતાનો મહિમા કરે.",
+    "engText": "Let your light so shine before men, that they may see your good works, and glorify your Father which is in heaven.",
+    "theme": "guidance"
+  },
+  {
+    "id": "dv-45",
+    "bookId": "MRK",
+    "chapter": 11,
+    "verse": 24,
+    "text": "એ માટે હું તમને કહું છું કે, જે સર્વ તમે પ્રાર્થનામાં માગો છો, તે અમને મળ્યું છે એવો વિશ્વાસ રાખો, તો તે તમને મળશે.",
+    "engText": "Therefore I say unto you, What things soever ye desire, when ye pray, believe that ye receive them, and ye shall have them.",
+    "theme": "faith"
+  },
+  {
+    "id": "dv-46",
+    "bookId": "LUK",
+    "chapter": 6,
+    "verse": 31,
+    "text": "લોકો જેમ તમારી સાથે જે રીતે વર્તે તેમ જ તમે પણ તેઓની સાથે વર્તન કરો.",
+    "engText": "And as ye would that men should do to you, do ye also to them likewise.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-47",
+    "bookId": "JHN",
+    "chapter": 8,
+    "verse": 12,
+    "text": "ફરીથી ઈસુએ તેઓને કહ્યું, ‘હું માનવજગતનું અજવાળું છું; જે કોઈ મારી પાછળ આવે છે તે અંધકારમાં નહિ ચાલશે, પણ જીવનનું અજવાળું પામશે.’”",
+    "engText": "Then spake Jesus again unto them, saying, I am the light of the world: he that followeth me shall not walk in darkness, but shall have the light of life.",
+    "theme": "guidance"
+  },
+  {
+    "id": "dv-48",
+    "bookId": "ACT",
+    "chapter": 16,
+    "verse": 31,
+    "text": "ત્યારે તેઓએ કહ્યું કે, પ્રભુ ઈસુ પર વિશ્વાસ કર, એટલે તું તથા તારા ઘરના સર્વ ઉદ્ધાર પામશો.",
+    "engText": "And they said, Believe on the Lord Jesus Christ, and thou shalt be saved, and thy house.",
+    "theme": "faith"
+  },
+  {
+    "id": "dv-49",
+    "bookId": "ROM",
+    "chapter": 8,
+    "verse": 1,
+    "text": "તેથી જેઓ ખ્રિસ્ત ઈસુમાં છે તેઓને હવે કોઈ શિક્ષા નથી.",
+    "engText": "There is therefore now no condemnation to them which are in Christ Jesus, who walk not after the flesh, but after the Spirit.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-50",
+    "bookId": "1CO",
+    "chapter": 13,
+    "verse": 4,
+    "text": "પ્રેમ સહનશીલ તથા પરોપકારી છે; પ્રેમ અદેખાઈ કરતો નથી; પ્રેમ બડાશ મારતો નથી, ફુલાઈ જતો નથી,",
+    "engText": "Charity suffereth long, and is kind; charity envieth not; charity vaunteth not itself, is not puffed up,",
+    "theme": "love"
+  },
+  {
+    "id": "dv-51",
+    "bookId": "2CO",
+    "chapter": 5,
+    "verse": 7,
+    "text": "કેમ કે અમે વિશ્વાસથી ચાલીએ છીએ, દૃષ્ટિથી નહિ.",
+    "engText": "(For we walk by faith, not by sight:)",
+    "theme": "faith"
+  },
+  {
+    "id": "dv-52",
+    "bookId": "GAL",
+    "chapter": 5,
+    "verse": 22,
+    "text": "પણ પવિત્ર આત્માનું ફળ પ્રેમ, આનંદ, શાંતિ, સહનશીલતા, માયાળુપણું, ભલાઈ, વિશ્વાસુપણું,",
+    "engText": "But the fruit of the Spirit is love, joy, peace, longsuffering, gentleness, goodness, faith,",
+    "theme": "love"
+  },
+  {
+    "id": "dv-53",
+    "bookId": "EPH",
+    "chapter": 3,
+    "verse": 20,
+    "text": "હવે આપણે માગીએ કે કલ્પીએ તે કરતાં, જે આપણામાં કાર્ય કરનાર સામર્થ્ય પ્રમાણે, આપણે સારુ પુષ્કળ કરી શકે છે,",
+    "engText": "Now unto him that is able to do exceeding abundantly above all that we ask or think, according to the power that worketh in us,",
+    "theme": "strength"
+  },
+  {
+    "id": "dv-54",
+    "bookId": "PHP",
+    "chapter": 4,
+    "verse": 4,
+    "text": "પ્રભુમાં સદા આનંદ કરો; હું ફરીથી કહું છું, કે આનંદ કરો.",
+    "engText": "Rejoice in the Lord alway: and again I say, Rejoice.",
+    "theme": "joy"
+  },
+  {
+    "id": "dv-55",
+    "bookId": "COL",
+    "chapter": 3,
+    "verse": 15,
+    "text": "ખ્રિસ્તની શાંતિ કે જે પામવા માટે તમે એક શરીરમાં તેડાયેલા છો, તે તમારાં હૃદયોમાં રાજ કરે; અને તમે આભારસ્તુતિ કરો.",
+    "engText": "And let the peace of God rule in your hearts, to the which also ye are called in one body; and be ye thankful.",
+    "theme": "peace"
+  },
+  {
+    "id": "dv-56",
+    "bookId": "1TH",
+    "chapter": 5,
+    "verse": 17,
+    "text": "નિરંતર પ્રાર્થના કરો;",
+    "engText": "Pray without ceasing.",
+    "theme": "prayer"
+  },
+  {
+    "id": "dv-57",
+    "bookId": "2TI",
+    "chapter": 3,
+    "verse": 16,
+    "text": "દરેક શાસ્ત્રવચન ઈશ્વરનાં આત્મા તરફથી આવ્યું છે, માટે આપણે તેને એ રીતે વાંચીએ કે જેથી ઈશ્વરના વિશેનું સત્ય શીખવી શકીએ. વળી આપણે તેને એવી રીતે વાંચવું કે આપણે લોકોને સમજાવી શકીએ કે તેઓ સત્ય પર વિશ્વાસ કરે. જયારે લોકો પાપ કરે ત્યારે તેમને સુધારે. તેમ જ લોકો ને એ પણ શીખવે કે ભલું કેવી રીતે કરવું.",
+    "engText": "All scripture is given by inspiration of God, and is profitable for doctrine, for reproof, for correction, for instruction in righteousness:",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-58",
+    "bookId": "HEB",
+    "chapter": 11,
+    "verse": 1,
+    "text": "હવે વિશ્વાસ તો જે વસ્તુઓની આશા આપણે રાખીએ છીએ તેની ખાતરી છે અને અદ્રશ્ય વસ્તુઓની સાબિતી છે.",
+    "engText": "Now faith is the substance of things hoped for, the evidence of things not seen.",
+    "theme": "faith"
+  },
+  {
+    "id": "dv-59",
+    "bookId": "JAS",
+    "chapter": 1,
+    "verse": 17,
+    "text": "દરેક ઉત્તમ દાન તથા દરેક સંપૂર્ણ દાન ઉપરથી હોય છે અને પ્રકાશોના પિતા જેમનાંમાં પરિવર્તન થતું નથી, તેમ જ જેમનાંમાં ફરવાથી પડતો પડછાયો પણ નથી, તેમની પાસેથી ઊતરે છે.",
+    "engText": "Every good gift and every perfect gift is from above, and cometh down from the Father of lights, with whom is no variableness, neither shadow of turning.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-60",
+    "bookId": "1PE",
+    "chapter": 1,
+    "verse": 2,
+    "text": "જેઓને ઈશ્વરપિતાના પૂર્વજ્ઞાન પ્રમાણે આત્માનાં પવિત્રીકરણથી આજ્ઞાકારી થવા અને ઈસુ ખ્રિસ્તનાં રક્તથી છંટકાવ પામવા સારુ પસંદ કરેલા છે, તેવા તમ સર્વ પર પુષ્કળ કૃપા તથા શાંતિ હો.",
+    "engText": "Elect according to the foreknowledge of God the Father, through sanctification of the Spirit, unto obedience and sprinkling of the blood of Jesus Christ: Grace unto you, and peace, be multiplied.",
+    "theme": "peace"
+  },
+  {
+    "id": "dv-61",
+    "bookId": "1JN",
+    "chapter": 3,
+    "verse": 1,
+    "text": "જુઓ, પિતાએ આપણા પર એટલો પ્રેમ રાખ્યો છે કે, આપણે ઈશ્વરના બાળકો કહેવાઈએ છીએ અને ખરેખર આપણે તેમના બાળકો છીએ. તેથી માનવજગત આપણને ઓળખતું નથી, કેમ કે તેમણે તેમને ઓળખ્યા નહિ.",
+    "engText": "Behold, what manner of love the Father hath bestowed upon us, that we should be called the sons of God: therefore the world knoweth us not, because it knew him not.",
+    "theme": "love"
+  },
+  {
+    "id": "dv-62",
+    "bookId": "REV",
+    "chapter": 21,
+    "verse": 4,
+    "text": "તે તેઓની આંખોમાંનું દરેક આંસુ લૂછી નાખશે; હવે મરણ, શોક, રુદન કે વેદના ફરીથી થશે નહિ. જૂની વાતો જતી રહી છે.’”",
+    "engText": "And God shall wipe away all tears from their eyes; and there shall be no more death, neither sorrow, nor crying, neither shall there be any more pain: for the former things are passed away.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-63",
+    "bookId": "PSA",
+    "chapter": 19,
+    "verse": 14,
+    "text": "હે યહોવાહ, મારા ખડક તથા મારા ઉદ્ધારનાર મારા મુખના શબ્દો તથા મારા હૃદયના વિચારો તમારી આગળ માન્ય થાઓ.",
+    "engText": "Let the words of my mouth, and the meditation of my heart, be acceptable in thy sight, O LORD, my strength, and my redeemer.",
+    "theme": "strength"
+  },
+  {
+    "id": "dv-64",
+    "bookId": "PRO",
+    "chapter": 4,
+    "verse": 23,
+    "text": "પૂર્ણ ખંતથી તારા હૃદયની સંભાળ રાખ, કારણ કે તેમાંથી જ જીવનનો ઉદ્દભવ છે.",
+    "engText": "Keep thy heart with all diligence; for out of it are the issues of life.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-65",
+    "bookId": "ISA",
+    "chapter": 40,
+    "verse": 29,
+    "text": "થાકેલાને તે બળ આપે છે તથા નિર્બળ થયેલાંને પુષ્કળ જોર આપે છે.",
+    "engText": "He giveth power to the faint; and to them that have no might he increaseth strength.",
+    "theme": "strength"
+  },
+  {
+    "id": "dv-66",
+    "bookId": "JER",
+    "chapter": 1,
+    "verse": 2,
+    "text": "યહૂદિયાના રાજા આમોનના દીકરા યોશિયાના શાસનકાળના સમયમાં એટલે તેની કારકિર્દીને તેરમે વર્ષે યહોવાહનું વચન તેની પાસે આવ્યું,",
+    "engText": "To whom the word of the LORD came in the days of Josiah the son of Amon king of Judah, in the thirteenth year of his reign.",
+    "theme": "guidance"
+  },
+  {
+    "id": "dv-67",
+    "bookId": "MAT",
+    "chapter": 6,
+    "verse": 33,
+    "text": "પણ તમે પ્રથમ તેમના રાજ્યને તથા તેમના ન્યાયીપણાને શોધો અને એ બધાં વાનાં પણ તમને અપાશે.",
+    "engText": "But seek ye first the kingdom of God, and his righteousness; and all these things shall be added unto you.",
+    "theme": "prayer"
+  },
+  {
+    "id": "dv-68",
+    "bookId": "MRK",
+    "chapter": 4,
+    "verse": 12,
+    "text": "એ માટે કે તેઓ જોતાં જુએ, પણ જાણે નહિ; અને સાંભળતાં સાંભળે, પણ સમજે નહિ; એમ ન થાય કે તેઓ પશ્ચાતાપ કરે અને તેઓને પાપની માફી મળે.",
+    "engText": "That seeing they may see, and not perceive; and hearing they may hear, and not understand; lest at any time they should be converted, and their sins should be forgiven them.",
+    "theme": "wisdom"
+  },
+  {
+    "id": "dv-69",
+    "bookId": "LUK",
+    "chapter": 11,
+    "verse": 9,
+    "text": "હું તમને કહું છું કે, માગો તો તમને અપાશે; શોધો, તો તમને જડશે; ખટખટાવો, તો તમારે સારુ ઉઘાડાશે.",
+    "engText": "And I say unto you, Ask, and it shall be given you; seek, and ye shall find; knock, and it shall be opened unto you.",
+    "theme": "prayer"
+  },
+  {
+    "id": "dv-70",
+    "bookId": "JHN",
+    "chapter": 10,
+    "verse": 10,
+    "text": "ચોરી કરવા, મારી નાખવા તથા નાશ કરવા સિવાય બીજાકોઈ મતલબથી ચોર આવતો નથી. પણ હું તો તેઓને જીવન મળે અને તે પુષ્કળ મળે, માટે હું આવ્યો છું.",
+    "engText": "The thief cometh not, but for to steal, and to kill, and to destroy: I am come that they might have life, and that they might have it more abundantly.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-71",
+    "bookId": "ROM",
+    "chapter": 8,
+    "verse": 28,
+    "text": "આપણે જાણીએ છીએ કે જેઓ ઈશ્વર ઉપર પ્રેમ રાખે છે અને જેઓ તેમના સંકલ્પ પ્રમાણે તેડાયેલા છે, તેઓને એકંદરે સઘળું હિતકારક નીવડે છે.",
+    "engText": "And we know that all things work together for good to them that love God, to them who are the called according to his purpose.",
+    "theme": "love"
+  },
+  {
+    "id": "dv-72",
+    "bookId": "1CO",
+    "chapter": 13,
+    "verse": 13,
+    "text": "હવે વિશ્વાસ, આશા તથા પ્રેમ એ ત્રણે ટકી રહે છે; પણ એ ત્રણેયમાં પ્રેમ શ્રેષ્ઠ છે.",
+    "engText": "And now abideth faith, hope, charity, these three; but the greatest of these is charity.",
+    "theme": "love"
+  },
+  {
+    "id": "dv-73",
+    "bookId": "2CO",
+    "chapter": 5,
+    "verse": 17,
+    "text": "માટે, જો કોઈ માણસ ખ્રિસ્તમાં છે તો તે નવું સર્જન થયો છે; જે જૂનું હતું તે જતું રહ્યું છે; જુઓ, તે નવું થયું છે.",
+    "engText": "Therefore if any man be in Christ, he is a new creature: old things are passed away; behold, all things are become new.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-74",
+    "bookId": "GAL",
+    "chapter": 6,
+    "verse": 9,
+    "text": "તો આપણે સારું કરતાં થાકવું નહિ; કેમ કે જો કાયર નહિ થઈએ, તો યોગ્ય સમયે લણીશું.",
+    "engText": "And let us not be weary in well doing: for in due season we shall reap, if we faint not.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-75",
+    "bookId": "EPH",
+    "chapter": 4,
+    "verse": 32,
+    "text": "તમે એકબીજા પ્રત્યે માયાળુ અને કરુણાળુ થાઓ, અને જેમ ખ્રિસ્તમાં ઈશ્વરે પણ તમને માફી આપી તેમ તમે એકબીજાને માફ કરો.",
+    "engText": "And be ye kind one to another, tenderhearted, forgiving one another, even as God for Christ’s sake hath forgiven you.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-76",
+    "bookId": "PHP",
+    "chapter": 4,
+    "verse": 6,
+    "text": "કશાની ચિંતા કરો નહિ; પણ સર્વ વિષે પ્રાર્થના તથા વિનંતીઓ વડે આભારરસ્તુતિ સહિત, તમારી અરજો ઈશ્વરને જણાવો.",
+    "engText": "Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God.",
+    "theme": "prayer"
+  },
+  {
+    "id": "dv-77",
+    "bookId": "COL",
+    "chapter": 3,
+    "verse": 23,
+    "text": "તમે જે કંઈ કરો તે માણસોને માટે નહિ, પણ જાણે પ્રભુને માટે કરો છો, એમ સમજીને સઘળું ખરા જીવથી કરો;",
+    "engText": "And whatsoever ye do, do it heartily, as to the Lord, and not unto men;",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-78",
+    "bookId": "1TH",
+    "chapter": 5,
+    "verse": 18,
+    "text": "દરેક બાબતમાં આભારસ્તુતિ કરો, કેમ કે તમારા વિષે ખ્રિસ્ત ઈસુમાં ઈશ્વરની ઇચ્છા એવી જ છે.",
+    "engText": "In every thing give thanks: for this is the will of God in Christ Jesus concerning you.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-79",
+    "bookId": "2TI",
+    "chapter": 1,
+    "verse": 2,
+    "text": "ઈશ્વર પિતા તથા ખ્રિસ્ત ઈસુ આપણા પ્રભુ તરફથી, તને કૃપા, દયા તથા શાંતિ હો.",
+    "engText": "To Timothy, my dearly beloved son: Grace, mercy, and peace, from God the Father and Christ Jesus our Lord.",
+    "theme": "peace"
+  },
+  {
+    "id": "dv-80",
+    "bookId": "HEB",
+    "chapter": 11,
+    "verse": 6,
+    "text": "પણ વિશ્વાસ વગર ઈશ્વરને પ્રસન્ન કરવા એ શક્ય નથી, કેમ કે ઈશ્વરની પાસે જે આવે છે, તેણે એવો વિશ્વાસ કરવો જોઈએ કે તેઓ છે અને જેઓ ખંતથી તેમને શોધે છે તેઓને તે ફળ પણ આપનાર છે.",
+    "engText": "But without faith it is impossible to please him: for he that cometh to God must believe that he is, and that he is a rewarder of them that diligently seek him.",
+    "theme": "faith"
+  },
+  {
+    "id": "dv-81",
+    "bookId": "JAS",
+    "chapter": 4,
+    "verse": 8,
+    "text": "તમે ઈશ્વરની પાસે જાઓ, એટલે તે તમારી પાસે આવશે; ઓ પાપીઓ, તમારાં હાથ શુદ્ધ કરો અને ઓ બે મનવાળાઓ તમે તમારા હૃદય પવિત્ર કરો.",
+    "engText": "Draw nigh to God, and he will draw nigh to you. Cleanse your hands, ye sinners; and purify your hearts, ye double minded.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-82",
+    "bookId": "1PE",
+    "chapter": 1,
+    "verse": 11,
+    "text": "ખ્રિસ્તનો આત્મા જે તેઓમાં હતો તેણે ખ્રિસ્તનાં દુઃખ તથા તે પછીના મહિમા વિષે સાક્ષી આપી, ત્યારે તેણે કયો અથવા કેવો સમય બતાવ્યો તેનું સંશોધન તેઓ કરતા હતા.",
+    "engText": "Searching what, or what manner of time the Spirit of Christ which was in them did signify, when it testified beforehand the sufferings of Christ, and the glory that should follow.",
+    "theme": "praise"
+  },
+  {
+    "id": "dv-83",
+    "bookId": "1JN",
+    "chapter": 4,
+    "verse": 8,
+    "text": "જે પ્રેમ કરતો નથી, તે ઈશ્વરને ઓળખતો નથી, કેમ કે ઈશ્વર પ્રેમ છે.",
+    "engText": "He that loveth not knoweth not God; for God is love.",
+    "theme": "love"
+  },
+  {
+    "id": "dv-84",
+    "bookId": "PSA",
+    "chapter": 27,
+    "verse": 1,
+    "text": "યહોવાહ મારા ઉદ્ધારનાર તથા પ્રકાશ છે; હું કોનાથી બીહું ? યહોવાહ મારા જીવનનું સામર્થ્ય છે; મને કોનો ભય લાગે?",
+    "engText": "The LORD is my light and my salvation; whom shall I fear? the LORD is the strength of my life; of whom shall I be afraid?",
+    "theme": "strength"
+  },
+  {
+    "id": "dv-85",
+    "bookId": "PRO",
+    "chapter": 16,
+    "verse": 3,
+    "text": "તારાં કામો યહોવાહને સોંપી દે એટલે તારી યોજનાઓ સફળ થશે.",
+    "engText": "Commit thy works unto the LORD, and thy thoughts shall be established.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-86",
+    "bookId": "ISA",
+    "chapter": 40,
+    "verse": 31,
+    "text": "પણ યહોવાહની રાહ જોનાર નવું સામર્થ્ય પામશે; તેઓ ગરુડની જેમ પાંખો પ્રસારશે; તેઓ દોડશે અને થાકશે નહિ, તેઓ આગળ ચાલશે અને નિર્બળ થશે નહિ.",
+    "engText": "But they that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles; they shall run, and not be weary; and they shall walk, and not faint.",
+    "theme": "strength"
+  },
+  {
+    "id": "dv-87",
+    "bookId": "JER",
+    "chapter": 1,
+    "verse": 3,
+    "text": "યહૂદિયાના રાજા યોશિયાના દીકરા યહોયાકીમના રાજ્યશાસન દરમ્યાન, તેમ જ તે પછી યહૂદિયાના રાજા યોશિયાના દીકરા સિદકિયાના અગિયારમા વર્ષના અંત સુધી, એટલે તે વર્ષના પાંચમા મહિનામાં યરુશાલેમનો બંદીવાસ થતાં સુધી તે વચન આવ્યું.",
+    "engText": "It came also in the days of Jehoiakim the son of Josiah king of Judah, unto the end of the eleventh year of Zedekiah the son of Josiah king of Judah, unto the carrying away of Jerusalem captive in the fifth month.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-88",
+    "bookId": "MAT",
+    "chapter": 7,
+    "verse": 7,
+    "text": "માગો તો તમને અપાશે; શોધો, તો તમને જડશે; ખટખટાવો, તો તમારે સારુ ઉઘાડાશે.",
+    "engText": "Ask, and it shall be given you; seek, and ye shall find; knock, and it shall be opened unto you:",
+    "theme": "prayer"
+  },
+  {
+    "id": "dv-89",
+    "bookId": "MRK",
+    "chapter": 4,
+    "verse": 22,
+    "text": "કેમ કે જે કંઈ ગુપ્ત છે તે એ માટે છે કે તે પ્રગટ કરાય અને જે ઢાંકેલું છે તે એ સારુ છે કે ખુલ્લું કરવામાં આવે.",
+    "engText": "For there is nothing hid, which shall not be manifested; neither was any thing kept secret, but that it should come abroad.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-90",
+    "bookId": "LUK",
+    "chapter": 1,
+    "verse": 4,
+    "text": "કેમ કે જે વાતો તને શીખવવામાં આવી છે, તેઓની સત્યતા તું જાણે.",
+    "engText": "That thou mightest know the certainty of those things, wherein thou hast been instructed.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-91",
+    "bookId": "JHN",
+    "chapter": 11,
+    "verse": 25,
+    "text": "ઈસુએ તેને કહ્યું કે, ‘પુનરુત્થાન તથા જીવન હું છું; જે મારા પર વિશ્વાસ કરે છે, તે જોકે મૃત્યુ પામે તોપણ તે સજીવન થશે.",
+    "engText": "Jesus said unto her, I am the resurrection, and the life: he that believeth in me, though he were dead, yet shall he live:",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-92",
+    "bookId": "ROM",
+    "chapter": 8,
+    "verse": 31,
+    "text": "ત્યારે એ વાતો વિષે આપણે શું કહીએ? જો ઈશ્વર આપણા પક્ષના તો આપણી વિરુદ્ધ કોણ?",
+    "engText": "What shall we then say to these things? If God be for us, who can be against us?",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-93",
+    "bookId": "1CO",
+    "chapter": 16,
+    "verse": 13,
+    "text": "જાગૃત રહો, વિશ્વાસમાં સ્થિર રહો, સામર્થ્ય બતાવો, બળવાન થાઓ.",
+    "engText": "Watch ye, stand fast in the faith, quit you like men, be strong.",
+    "theme": "strength"
+  },
+  {
+    "id": "dv-94",
+    "bookId": "2CO",
+    "chapter": 9,
+    "verse": 8,
+    "text": "ઈશ્વર તમારા પર સર્વ પ્રકારની પુષ્કળ કૃપા કરવાને સમર્થ છે કે, જેથી હંમેશા તમારી પાસે સર્વ વાતે પુષ્કળ સમૃદ્ધિ હોવાને લીધે, તમે સર્વ સારાં કામો કરવામાં વધતા જાઓ.",
+    "engText": "And God is able to make all grace abound toward you; that ye, always having all sufficiency in all things, may abound to every good work:",
+    "theme": "grace"
+  },
+  {
+    "id": "dv-95",
+    "bookId": "GAL",
+    "chapter": 2,
+    "verse": 5,
+    "text": "તેઓને અમે એક ઘડીભર પણ આધીન થયા નહિ, કે જેથી સુવાર્તાનું સત્ય તમારામાં ચાલુ રહે.",
+    "engText": "To whom we gave place by subjection, no, not for an hour; that the truth of the gospel might continue with you.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-96",
+    "bookId": "EPH",
+    "chapter": 6,
+    "verse": 10,
+    "text": "અંતે, મારા પ્રિય ભાઈઓ, પ્રભુમાં તથા તેમના સામર્થ્યમાં શક્તિવાન થાઓ.",
+    "engText": "Finally, my brethren, be strong in the Lord, and in the power of his might.",
+    "theme": "strength"
+  },
+  {
+    "id": "dv-97",
+    "bookId": "PHP",
+    "chapter": 4,
+    "verse": 7,
+    "text": "ઈશ્વરની શાંતિ જે સર્વ સમજશક્તિની બહાર છે, તે ખ્રિસ્ત ઈસુમાં તમારાં હૃદયોની તથા મનોની સંભાળ રાખશે.",
+    "engText": "And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus.",
+    "theme": "peace"
+  },
+  {
+    "id": "dv-98",
+    "bookId": "COL",
+    "chapter": 1,
+    "verse": 2,
+    "text": "કે, ઈશ્વર આપણા પિતા તરફથી તથા પ્રભુ ઈસુ ખ્રિસ્ત તરફથી તમને કૃપા તથા શાંતિ હો.",
+    "engText": "To the saints and faithful brethren in Christ which are at Colosse: Grace be unto you, and peace, from God our Father and the Lord Jesus Christ.",
+    "theme": "peace"
+  },
+  {
+    "id": "dv-99",
+    "bookId": "1TH",
+    "chapter": 1,
+    "verse": 1,
+    "text": "ઈશ્વરપિતા તથા પ્રભુ ઈસુ ખ્રિસ્તમાં થેસ્સાલોનિકાની મંડળી વિશ્વાસી સમુદાય ને પાઉલ, સિલ્વાનસ તથા તિમોથી લખે છે; તમને કૃપા તથા શાંતિ હો.",
+    "engText": "Paul, and Silvanus, and Timotheus, unto the church of the Thessalonians which is in God the Father and in the Lord Jesus Christ: Grace be unto you, and peace, from God our Father, and the Lord Jesus Christ.",
+    "theme": "peace"
+  },
+  {
+    "id": "dv-100",
+    "bookId": "2TI",
+    "chapter": 1,
+    "verse": 5,
+    "text": "કેમ કે જે નિષ્કપટ વિશ્વાસ તારામાં છે, જે અગાઉ તારી દાદી લોઈસમાં તથા તારી મા યુનિકેમાં રહેલો હતો, અને મને ભરોસો છે કે તારામાં પણ છે, તે મને યાદ છે.",
+    "engText": "When I call to remembrance the unfeigned faith that is in thee, which dwelt first in thy grandmother Lois, and thy mother Eunice; and I am persuaded that in thee also.",
+    "theme": "faith"
+  },
+  {
+    "id": "dv-101",
+    "bookId": "HEB",
+    "chapter": 12,
+    "verse": 1,
+    "text": "આપણી આસપાસ સાક્ષીઓની એટલી મોટી વાદળારૂપી ભીડ છે, તેથી આપણે પણ દરેક પ્રકારના બોજા તથા વળગી રહેનારાં પાપ નાખી દઈએ અને આપણા માટે નિયત કરેલી દોડની સ્પર્ધામાં ધીરજથી દોડીએ.",
+    "engText": "Wherefore seeing we also are compassed about with so great a cloud of witnesses, let us lay aside every weight, and the sin which doth so easily beset us, and let us run with patience the race that is set before us,",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-102",
+    "bookId": "JAS",
+    "chapter": 1,
+    "verse": 1,
+    "text": "વિખેરાઈ ગયેલા બારે કુળને, ઈશ્વરના તથા પ્રભુ ઈસુ ખ્રિસ્તનાં દાસ યાકૂબની સલામ.",
+    "engText": "James, a servant of God and of the Lord Jesus Christ, to the twelve tribes which are scattered abroad, greeting.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-103",
+    "bookId": "1PE",
+    "chapter": 2,
+    "verse": 3,
+    "text": "જેથી જો તમને એવો અનુભવ થયો હોય કે પ્રભુ દયાળુ છે તો તે વડે તમે ઉદ્ધાર પામતાં સુધી વધતાં રહો.",
+    "engText": "If so be ye have tasted that the Lord is gracious.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-104",
+    "bookId": "1JN",
+    "chapter": 4,
+    "verse": 19,
+    "text": "આપણે પ્રેમ રાખીએ છીએ, કેમ કે પહેલાં ઈશ્વરે આપણા પર પ્રેમ રાખ્યો.",
+    "engText": "We love him, because he first loved us.",
+    "theme": "love"
+  },
+  {
+    "id": "dv-105",
+    "bookId": "PSA",
+    "chapter": 34,
+    "verse": 8,
+    "text": "અનુભવ કરો અને જુઓ કે યહોવાહ કેટલા ઉત્તમ છે; જે માણસ તેમના પર ભરોસો રાખે છે તે આશીર્વાદિત છે.",
+    "engText": "O taste and see that the LORD is good: blessed is the man that trusteth in him.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-106",
+    "bookId": "PRO",
+    "chapter": 16,
+    "verse": 9,
+    "text": "માણસનું મન પોતાના માર્ગની યોજના કરે છે, પણ તેનાં પગલાં ચલાવવાનું કામ યહોવાહના હાથમાં છે.",
+    "engText": "A man’s heart deviseth his way: but the LORD directeth his steps.",
+    "theme": "guidance"
+  },
+  {
+    "id": "dv-107",
+    "bookId": "ISA",
+    "chapter": 41,
+    "verse": 10,
+    "text": "તું બીશ નહિ, કેમ કે હું તારી સાથે છું. વ્યાકુળ થઈશ નહિ, કેમ કે હું તારો ઈશ્વર છું. હું તને બળ આપીશ અને તને સહાય કરીશ અને હું મારા જમણા હાથથી તને પકડી રાખીશ.",
+    "engText": "Fear thou not; for I am with thee: be not dismayed; for I am thy God: I will strengthen thee; yea, I will help thee; yea, I will uphold thee with the right hand of my righteousness.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-108",
+    "bookId": "JER",
+    "chapter": 1,
+    "verse": 5,
+    "text": "''ગર્ભસ્થાનમાં ઘડ્યા પહેલાં, મેં તને પસંદ કર્યો હતો; અને ગર્ભસ્થાનમાંથી બહાર આવતા પહેલાં મેં તને પવિત્ર કર્યો હતો. પ્રજાઓને સારુ મેં તને પ્રબોધક થવા માટે નીમ્યો છે.\"",
+    "engText": "Before I formed thee in the belly I knew thee; and before thou camest forth out of the womb I sanctified thee, and I ordained thee a prophet unto the nations.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-109",
+    "bookId": "MAT",
+    "chapter": 11,
+    "verse": 28,
+    "text": "ઓ વૈતરું કરનારાઓ તથા ભારથી લદાયેલાઓ, તમે સઘળા મારી પાસે આવો, અને હું તમને વિસામો આપીશ.",
+    "engText": "Come unto me, all ye that labour and are heavy laden, and I will give you rest.",
+    "theme": "peace"
+  },
+  {
+    "id": "dv-110",
+    "bookId": "MRK",
+    "chapter": 4,
+    "verse": 23,
+    "text": "જેને સાંભળવાને કાન છે તે સાંભળે.’”",
+    "engText": "If any man have ears to hear, let him hear.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-111",
+    "bookId": "LUK",
+    "chapter": 1,
+    "verse": 15,
+    "text": "કેમ કે તે પ્રભુની દ્રષ્ટિમાં મહાન થશે, દ્રાક્ષાસવ કે કોઈ ઉન્મત્ત પીણું પીશે નહિ; અને માતાના પેટમાં હશે ત્યારથી જ પવિત્ર આત્માથી ભરપૂર થશે.",
+    "engText": "For he shall be great in the sight of the Lord, and shall drink neither wine nor strong drink; and he shall be filled with the Holy Ghost, even from his mother’s womb.",
+    "theme": "strength"
+  },
+  {
+    "id": "dv-112",
+    "bookId": "JHN",
+    "chapter": 13,
+    "verse": 34,
+    "text": "‘હું તમને નવી આજ્ઞા આપું છું, કે તમે એકબીજા પર પ્રેમ રાખો,",
+    "engText": "A new commandment I give unto you, That ye love one another; as I have loved you, that ye also love one another.",
+    "theme": "love"
+  },
+  {
+    "id": "dv-113",
+    "bookId": "ROM",
+    "chapter": 8,
+    "verse": 38,
+    "text": "કેમ કે મને ખાતરી છે, કે ઈશ્વરનો જે પ્રેમ આપણા પ્રભુ ઈસુ ખ્રિસ્તમાં છે, તેનાથી આપણને મરણ, જીવન, સ્વર્ગદૂતો, અધિકારીઓ, વર્તમાનનું, ભવિષ્યનું, પરાક્રમીઓ,",
+    "engText": "For I am persuaded, that neither death, nor life, nor angels, nor principalities, nor powers, nor things present, nor things to come,",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-114",
+    "bookId": "1CO",
+    "chapter": 16,
+    "verse": 14,
+    "text": "તમે જે કંઈ કરો તે પ્રેમથી કરો.",
+    "engText": "Let all your things be done with charity.",
+    "theme": "love"
+  },
+  {
+    "id": "dv-115",
+    "bookId": "2CO",
+    "chapter": 12,
+    "verse": 9,
+    "text": "પણ તેમણે મને કહ્યું કે ‘તારે માટે મારી કૃપા પૂરતી છે; કેમ કે નિર્બળતામાં મારું પરાક્રમ સંપૂર્ણ થાય છે’ એ માટે વિશેષે કરીને હું ઘણી ખુશીથી મારી નિર્બળતાનું અભિમાન કરીશ કે ખ્રિસ્તનું પરાક્રમ મારા પર ઊતરી આવે.",
+    "engText": "And he said unto me, My grace is sufficient for thee: for my strength is made perfect in weakness. Most gladly therefore will I rather glory in my infirmities, that the power of Christ may rest upon me.",
+    "theme": "peace"
+  },
+  {
+    "id": "dv-116",
+    "bookId": "GAL",
+    "chapter": 2,
+    "verse": 10,
+    "text": "તેઓએ એટલું જ ઇચ્છ્યું કે અમે ગરીબોને મદદ કરીએ અને તે જ કરવાને હું આતુર હતો.",
+    "engText": "Only they would that we should remember the poor; the same which I also was forward to do.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-117",
+    "bookId": "EPH",
+    "chapter": 1,
+    "verse": 2,
+    "text": "ઈશ્વર આપણા પિતા તથા પ્રભુ ઈસુ ખ્રિસ્તથી તમને કૃપા તથા શાંતિ પ્રાપ્ત હો.",
+    "engText": "Grace be to you, and peace, from God our Father, and from the Lord Jesus Christ.",
+    "theme": "peace"
+  },
+  {
+    "id": "dv-118",
+    "bookId": "PHP",
+    "chapter": 4,
+    "verse": 8,
+    "text": "છેવટે, ભાઈઓ, જે કંઈ સત્ય, જે કંઈ સન્માનપાત્ર, જે કંઈ ઉચિત, જે કંઈ શુદ્ધ, જે કંઈ પ્રેમપાત્ર, જે કંઈ સુકીર્તિમાન છે તથા જો કોઈ સદગુણ, જો કોઈ પ્રશંસા હોય, તો આ બાબતોનો વિચાર કરો.",
+    "engText": "Finally, brethren, whatsoever things are true, whatsoever things are honest, whatsoever things are just, whatsoever things are pure, whatsoever things are lovely, whatsoever things are of good report; if there be any virtue, and if there be any praise, think on these things.",
+    "theme": "praise"
+  },
+  {
+    "id": "dv-119",
+    "bookId": "COL",
+    "chapter": 1,
+    "verse": 29,
+    "text": "તેને માટે હું પણ તેમની શક્તિ કે જે મારામાં કાર્ય કરે છે, તે પ્રમાણે કષ્ટ કરીને મહેનત કરું છું.",
+    "engText": "Whereunto I also labour, striving according to his working, which worketh in me mightily.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-120",
+    "bookId": "1TH",
+    "chapter": 1,
+    "verse": 5,
+    "text": "કેમ કે અમારી સુવાર્તા કેવળ શબ્દમાં નહિ, પણ પરાક્રમમાં, પવિત્ર આત્મામાં તથા ઘણી ખાતરીપૂર્વક તમારી પાસે આવી; તેમ જ તમારે લીધે અમે તમારી મધ્યે કેવી રીતે રહ્યા હતા એ તમે જાણો છો.",
+    "engText": "For our gospel came not unto you in word only, but also in power, and in the Holy Ghost, and in much assurance; as ye know what manner of men we were among you for your sake.",
+    "theme": "strength"
+  },
+  {
+    "id": "dv-121",
+    "bookId": "2TI",
+    "chapter": 1,
+    "verse": 11,
+    "text": "મને તે સુવાર્તાનો સંદેશાવાહક, પ્રેરિત તથા શિક્ષક નીમવામાં આવ્યો છે.",
+    "engText": "Whereunto I am appointed a preacher, and an apostle, and a teacher of the Gentiles.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-122",
+    "bookId": "HEB",
+    "chapter": 13,
+    "verse": 5,
+    "text": "દ્રવ્યલોભથી દૂર રહો; તમારી પાસે જે હોય તેમાં સંતોષ માનો; કેમ કે પ્રભુએ કહ્યું છે કે, ‘હું તને મૂકી દઈશ નહિ અને તજીશ પણ નહિ.’”",
+    "engText": "Let your conversation be without covetousness; and be content with such things as ye have: for he hath said, I will never leave thee, nor forsake thee.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-123",
+    "bookId": "JAS",
+    "chapter": 1,
+    "verse": 7,
+    "text": "એવા માણસે પ્રભુ તરફથી તેને કંઈ મળશે એવું ન ધારવું.",
+    "engText": "For let not that man think that he shall receive any thing of the Lord.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-124",
+    "bookId": "1PE",
+    "chapter": 2,
+    "verse": 5,
+    "text": "તેમની પાસે આવીને તમે પણ આત્મિક ઘરના જીવંત પથ્થર બન્યા અને જે આત્મિક યજ્ઞો ઈસુ ખ્રિસ્તને ધ્વારા ઈશ્વરને પ્રસન્ન છે તેમનું અર્પણ કરવા પવિત્ર યાજકો થયા છો.",
+    "engText": "Ye also, as lively stones, are built up a spiritual house, an holy priesthood, to offer up spiritual sacrifices, acceptable to God by Jesus Christ.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-125",
+    "bookId": "1JN",
+    "chapter": 1,
+    "verse": 3,
+    "text": "હા, અમારી સાથે તમારી પણ સંગત થાય, એ માટે જે અમે જોયું તથા સાંભળ્યું છે, તે તમને પણ જાહેર કરીએ છીએ; અને ખરેખર અમારી સંગત પિતાની સાથે તથા તેમના પુત્ર ઈસુ ખ્રિસ્તની સાથે છે.",
+    "engText": "That which we have seen and heard declare we unto you, that ye also may have fellowship with us: and truly our fellowship is with the Father, and with his Son Jesus Christ.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-126",
+    "bookId": "PSA",
+    "chapter": 37,
+    "verse": 4,
+    "text": "પછી તું યહોવાહમાં આનંદ કરીશ અને તે તારા હૃદયની ઇચ્છાઓ પૂરી પાડશે.",
+    "engText": "Delight thyself also in the LORD: and he shall give thee the desires of thine heart.",
+    "theme": "joy"
+  },
+  {
+    "id": "dv-127",
+    "bookId": "PRO",
+    "chapter": 18,
+    "verse": 10,
+    "text": "યહોવાહનું નામ મજબૂત કિલ્લો છે; નેકીવાન તેમાં નાસી જઈને સુરક્ષિત રહે છે.",
+    "engText": "The name of the LORD is a strong tower: the righteous runneth into it, and is safe.",
+    "theme": "strength"
+  },
+  {
+    "id": "dv-128",
+    "bookId": "ISA",
+    "chapter": 43,
+    "verse": 2,
+    "text": "જ્યારે તું પાણીમાં થઈને જઈશ, ત્યારે હું તારી સાથે હોઈશ; અને તું નદીઓમાં થઈને જઈશ, ત્યારે તેઓ તને ડુબાડશે નહિ. જ્યારે તું અગ્નિમાં ચાલીશ, ત્યારે તને આંચ લાગશે નહિ અને જ્વાળા તને બાળશે નહિ.",
+    "engText": "When thou passest through the waters, I will be with thee; and through the rivers, they shall not overflow thee: when thou walkest through the fire, thou shalt not be burned; neither shall the flame kindle upon thee.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-129",
+    "bookId": "JER",
+    "chapter": 1,
+    "verse": 8,
+    "text": "તે લોકોથી બીશ નહિ, કેમ કે તેઓથી તારો છુટકારો કરવા હું તારી સાથે છું. એવું યહોવાહ કહે છે.\"",
+    "engText": "Be not afraid of their faces: for I am with thee to deliver thee, saith the LORD.",
+    "theme": "strength"
+  },
+  {
+    "id": "dv-130",
+    "bookId": "MAT",
+    "chapter": 19,
+    "verse": 26,
+    "text": "પણ ઈસુએ તેઓની તરફ જોઈને કહ્યું કે, “માણસોને તો એ અશક્ય છે, પણ ઈશ્વરને સર્વ શક્ય છે.”",
+    "engText": "But Jesus beheld them, and said unto them, With men this is impossible; but with God all things are possible.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-131",
+    "bookId": "MRK",
+    "chapter": 4,
+    "verse": 25,
+    "text": "કેમ કે જેની પાસે છે તેને અપાશે અને જેની પાસે નથી, તેનું જે છે તે પણ તેની પાસેથી લઈ લેવાશે.’”",
+    "engText": "For he that hath, to him shall be given: and he that hath not, from him shall be taken even that which he hath.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-132",
+    "bookId": "LUK",
+    "chapter": 1,
+    "verse": 44,
+    "text": "કેમ કે, જો, તારી સલામનો અવાજ મારે કાને પડતાં બાળક મારા પેટમાં આનંદથી કૂદ્યું.",
+    "engText": "For, lo, as soon as the voice of thy salutation sounded in mine ears, the babe leaped in my womb for joy.",
+    "theme": "joy"
+  },
+  {
+    "id": "dv-133",
+    "bookId": "JHN",
+    "chapter": 14,
+    "verse": 6,
+    "text": "ઈસુ તેને કહે છે કે, ‘માર્ગ, સત્ય તથા જીવન હું છું; મારા આશ્રય વિના પિતાની પાસે કોઈ આવતું નથી.",
+    "engText": "Jesus saith unto him, I am the way, the truth, and the life: no man cometh unto the Father, but by me.",
+    "theme": "guidance"
+  },
+  {
+    "id": "dv-134",
+    "bookId": "ROM",
+    "chapter": 10,
+    "verse": 17,
+    "text": "આમ, સંદેશો સાંભળવાથી વિશ્વાસ થાય છે તથા ખ્રિસ્તનાં વચન દ્વારા સંદેશો સાંભળવામાં આવે છે.",
+    "engText": "So then faith cometh by hearing, and hearing by the word of God.",
+    "theme": "faith"
+  },
+  {
+    "id": "dv-135",
+    "bookId": "1CO",
+    "chapter": 1,
+    "verse": 3,
+    "text": "આપણા પિતા ઈશ્વર તરફથી તથા પ્રભુ ઈસુ ખ્રિસ્ત તરફથી તમને કૃપા તથા શાંતિ હો.",
+    "engText": "Grace be unto you, and peace, from God our Father, and from the Lord Jesus Christ.",
+    "theme": "peace"
+  },
+  {
+    "id": "dv-136",
+    "bookId": "2CO",
+    "chapter": 1,
+    "verse": 2,
+    "text": "ઈશ્વર આપણા પિતા તથા ઈસુ ખ્રિસ્ત તમને કૃપા તથા શાંતિ થાઓ.",
+    "engText": "Grace be to you and peace from God our Father, and from the Lord Jesus Christ.",
+    "theme": "peace"
+  },
+  {
+    "id": "dv-137",
+    "bookId": "GAL",
+    "chapter": 2,
+    "verse": 18,
+    "text": "કેમ કે જેને મેં પાડી નાખ્યું, તેને હું ફરીથી બાંધુ, તો હું પોતાને અપરાધી ઠરાવું છું.",
+    "engText": "For if I build again the things which I destroyed, I make myself a transgressor.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-138",
+    "bookId": "EPH",
+    "chapter": 1,
+    "verse": 6,
+    "text": "કે, તેમની કૃપાના મહિમાની સ્તુતિ થાય; એ કૃપા તેમણે પોતાના વહાલા પુત્ર ઈસુ દ્વારા આપણને મફત આપી છે.",
+    "engText": "To the praise of the glory of his grace, wherein he hath made us accepted in the beloved.",
+    "theme": "praise"
+  },
+  {
+    "id": "dv-139",
+    "bookId": "PHP",
+    "chapter": 4,
+    "verse": 19,
+    "text": "મારો ઈશ્વર પોતાના મહિમાની સંપત પ્રમાણે તમારી સર્વ ગરજ ખ્રિસ્ત ઈસુમાં પૂરી પાડશે.",
+    "engText": "But my God shall supply all your need according to his riches in glory by Christ Jesus.",
+    "theme": "praise"
+  },
+  {
+    "id": "dv-140",
+    "bookId": "COL",
+    "chapter": 2,
+    "verse": 3,
+    "text": "તેમનાંમાં જ્ઞાન તથા બુદ્ધિનો સર્વ ખજાનો ગુપ્ત રહેલો છે.",
+    "engText": "In whom are hid all the treasures of wisdom and knowledge.",
+    "theme": "wisdom"
+  },
+  {
+    "id": "dv-141",
+    "bookId": "1TH",
+    "chapter": 1,
+    "verse": 8,
+    "text": "કેમ કે કેવળ મકદોનિયા તથા અખાયામાં તમારાથી પ્રભુની વાતનો પ્રસાર થયો એટલું જ નહિ, પણ સર્વ સ્થળે ઈશ્વર પરનો તમારો વિશ્વાસ પ્રગટ થયો, એ બાબતે અમારે કશું કહેવાની જરૂર જણાતી નથી.",
+    "engText": "For from you sounded out the word of the Lord not only in Macedonia and Achaia, but also in every place your faith to God-ward is spread abroad; so that we need not to speak any thing.",
+    "theme": "faith"
+  },
+  {
+    "id": "dv-142",
+    "bookId": "2TI",
+    "chapter": 1,
+    "verse": 12,
+    "text": "એ કારણથી હું એ દુઃખો સહન કરું છું; તોપણ હું શરમાતો નથી; કેમ કે જેમના પર મેં વિશ્વાસ કર્યો તેમને હું ઓળખું છું, અને મને ભરોસો છે કે, તેમને સોંપેલી મારી અનામત તે દિવસ સુધી સાચવી રાખવાને તે શક્તિમાન છે.",
+    "engText": "For the which cause I also suffer these things: nevertheless I am not ashamed: for I know whom I have believed, and am persuaded that he is able to keep that which I have committed unto him against that day.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-143",
+    "bookId": "HEB",
+    "chapter": 13,
+    "verse": 8,
+    "text": "ઈસુ ખ્રિસ્ત ગઈ કાલે, આજ તથા સદાકાળ એવા અને એવા જ છે.",
+    "engText": "Jesus Christ the same yesterday, and to day, and for ever.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-144",
+    "bookId": "JAS",
+    "chapter": 1,
+    "verse": 8,
+    "text": "આવા પ્રકારના મનુષ્ય બે મનવાળો હોય છે અને પોતાના સઘળા માર્ગોમાં અસ્થિર છે.",
+    "engText": "A double minded man is unstable in all his ways.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-145",
+    "bookId": "1PE",
+    "chapter": 2,
+    "verse": 14,
+    "text": "વળી ખોટું કરનારાઓને દંડ આપવા અને સારું કરનારાઓની પ્રશંસા કરવાને તેણે નીમેલા અધિકારીઓને પણ તમે આધીન થાઓ",
+    "engText": "Or unto governors, as unto them that are sent by him for the punishment of evildoers, and for the praise of them that do well.",
+    "theme": "praise"
+  },
+  {
+    "id": "dv-146",
+    "bookId": "1JN",
+    "chapter": 1,
+    "verse": 5,
+    "text": "હવે જે સંદેશો અમે તેમના દ્વારા સાંભળ્યો છે અને તમને જણાવીએ છીએ, તે એ છે કે ઈશ્વર પ્રકાશ છે અને તેમનાંમાં કંઈ પણ અંધકાર નથી.",
+    "engText": "This then is the message which we have heard of him, and declare unto you, that God is light, and in him is no darkness at all.",
+    "theme": "guidance"
+  },
+  {
+    "id": "dv-147",
+    "bookId": "PSA",
+    "chapter": 46,
+    "verse": 1,
+    "text": "ઈશ્વર આપણો આશ્રય તથા સામર્થ્ય છે, સંકટને સમયે તે હાજરહજૂર મદદગાર છે.",
+    "engText": "God is our refuge and strength, a very present help in trouble.",
+    "theme": "strength"
+  },
+  {
+    "id": "dv-148",
+    "bookId": "PRO",
+    "chapter": 22,
+    "verse": 6,
+    "text": "બાળકે જે માર્ગમાં ચાલવું જોઈએ તેમાં ચાલવાનું તેને શિક્ષણ આપ અને જ્યારે તે વૃદ્ધ થાય ત્યારે તેમાંથી તે ખસે નહિ.",
+    "engText": "Train up a child in the way he should go: and when he is old, he will not depart from it.",
+    "theme": "guidance"
+  },
+  {
+    "id": "dv-149",
+    "bookId": "ISA",
+    "chapter": 53,
+    "verse": 5,
+    "text": "પણ આપણા અપરાધોને લીધે તે વીંધાયો; આપણા પાપોને લીધે તે કચડાયો. આપણને શાંતિ પ્રાપ્ત કરાવવાને માટે તેને શિક્ષા થઈ અને તેના સોળથી આપણને સાજાપણું મળ્યું છે.",
+    "engText": "But he was wounded for our transgressions, he was bruised for our iniquities: the chastisement of our peace was upon him; and with his stripes we are healed.",
+    "theme": "peace"
+  },
+  {
+    "id": "dv-150",
+    "bookId": "JER",
+    "chapter": 1,
+    "verse": 17,
+    "text": "તેથી તું તારી કમર બાંધીને ઊઠ. અને જે કંઈ હું તને ફરમાવુ તે તું તેઓને કહે. તેઓથી તું ગભરાઈશ નહિ, રખેને હું તને તેઓની આગળ ભયગ્રસ્ત કરું.",
+    "engText": "Thou therefore gird up thy loins, and arise, and speak unto them all that I command thee: be not dismayed at their faces, lest I confound thee before them.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-151",
+    "bookId": "MAT",
+    "chapter": 28,
+    "verse": 20,
+    "text": "મેં તમને જે જે આજ્ઞા આપી છે તે સર્વ પાળવાનું તેઓને શીખવવું. અને જુઓ, જગતના અંત સુધી હું સર્વકાળ તમારી સાથે છું.”",
+    "engText": "Teaching them to observe all things whatsoever I have commanded you: and, lo, I am with you alway, even unto the end of the world. Amen.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-152",
+    "bookId": "MRK",
+    "chapter": 4,
+    "verse": 28,
+    "text": "જમીન તો પોતાની જાતે ફળ આપે છે, પહેલાં અંકુર, પછી કણસલું, પછી કણસલાંમાં ભરપૂર દાણા.",
+    "engText": "For the earth bringeth forth fruit of herself; first the blade, then the ear, after that the full corn in the ear.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-153",
+    "bookId": "LUK",
+    "chapter": 1,
+    "verse": 51,
+    "text": "તેમણે પોતાના પરાક્રમી હાથો વડે ઘણાં પરાક્રમી કાર્યો કર્યાં છે, અભિમાનીઓને તેઓનાં હૃદયની કલ્પનામાં તેમણે વિખેરી નાખ્યા છે.",
+    "engText": "He hath shewed strength with his arm; he hath scattered the proud in the imagination of their hearts.",
+    "theme": "strength"
+  },
+  {
+    "id": "dv-154",
+    "bookId": "JHN",
+    "chapter": 14,
+    "verse": 27,
+    "text": "હું તમને શાંતિ આપીને જાઉં છું; મારી શાંતિ હું તમને આપું છું; જેમ માનવજગત આપે છે તેમ હું તમને આપતો નથી. તમારાં હૃદયોને વ્યાકુળ થવા ન દો; અને બીવા પણ દેશો નહીં.",
+    "engText": "Peace I leave with you, my peace I give unto you: not as the world giveth, give I unto you. Let not your heart be troubled, neither let it be afraid.",
+    "theme": "peace"
+  },
+  {
+    "id": "dv-155",
+    "bookId": "ROM",
+    "chapter": 12,
+    "verse": 2,
+    "text": "આ જગતનું રૂપ તમે ન ધરો; પણ તમારાં મનથી નવીનતાને યોગે તમે પૂર્ણ રીતે પરિવર્તન પામો, જેથી ઈશ્વરની સારી, માન્ય તથા સંપૂર્ણ ઇચ્છા શી છે, તે તમે જાણી શકો.",
+    "engText": "And be not conformed to this world: but be ye transformed by the renewing of your mind, that ye may prove what is that good, and acceptable, and perfect, will of God.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-156",
+    "bookId": "1CO",
+    "chapter": 1,
+    "verse": 13,
+    "text": "શું ખ્રિસ્તનાં ભાગ થયા છે? શું પાઉલ તમારે માટે વધસ્તંભે જડાયો છે? અથવા શું તમે પાઉલના નામે બાપ્તિસ્મા પામ્યા હતા?",
+    "engText": "Is Christ divided? was Paul crucified for you? or were ye baptized in the name of Paul?",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-157",
+    "bookId": "2CO",
+    "chapter": 1,
+    "verse": 5,
+    "text": "કેમ કે જેમ ખ્રિસ્તને કારણે ઘણાં દુઃખ અમારા પર આવે છે, તેમ ખ્રિસ્ત દ્વારા અમને પણ ઘણો દિલાસો મળે છે.",
+    "engText": "For as the sufferings of Christ abound in us, so our consolation also aboundeth by Christ.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-158",
+    "bookId": "GAL",
+    "chapter": 2,
+    "verse": 19,
+    "text": "કેમ કે હું ઈશ્વરને માટે જીવવાને, નિયમશાસ્ત્ર દ્વારા નિયમશાસ્ત્ર પ્રત્યે મૃત્યુ પામ્યો છું.",
+    "engText": "For I through the law am dead to the law, that I might live unto God.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-159",
+    "bookId": "EPH",
+    "chapter": 1,
+    "verse": 12,
+    "text": "જેથી ખ્રિસ્ત પર પહેલાંથી આશા રાખનારા અમે તેમના મહિમાની સ્તુતિને સારુ થઈએ.",
+    "engText": "That we should be to the praise of his glory, who first trusted in Christ.",
+    "theme": "praise"
+  },
+  {
+    "id": "dv-160",
+    "bookId": "PHP",
+    "chapter": 1,
+    "verse": 2,
+    "text": "ઈશ્વર આપણા પિતા તથા પ્રભુ ઈસુ ખ્રિસ્ત તરફથી તમને કૃપા તથા શાંતિ હો.",
+    "engText": "Grace be unto you, and peace, from God our Father, and from the Lord Jesus Christ.",
+    "theme": "peace"
+  },
+  {
+    "id": "dv-161",
+    "bookId": "COL",
+    "chapter": 2,
+    "verse": 5,
+    "text": "કેમ કે શારીરિક રીતે હું તમારાથી દૂર છું, તોપણ આત્મામાં તમારી સાથે છું; તમારી સુવ્યવસ્થા તથા ખ્રિસ્ત પરના તમારા વિશ્વાસની દ્રઢતા જોઈને હું આનંદ પામું છું.",
+    "engText": "For though I be absent in the flesh, yet am I with you in the spirit, joying and beholding your order, and the stedfastness of your faith in Christ.",
+    "theme": "faith"
+  },
+  {
+    "id": "dv-162",
+    "bookId": "1TH",
+    "chapter": 3,
+    "verse": 3,
+    "text": "કેમ કે આ વિપત્તિઓથી કોઈ ડગી જાય નહિ. તમે પોતે જાણો છો કે તેને સારુ આપણે નિર્મિત થયેલા છીએ.",
+    "engText": "That no man should be moved by these afflictions: for yourselves know that we are appointed thereunto.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-163",
+    "bookId": "2TI",
+    "chapter": 1,
+    "verse": 13,
+    "text": "જે સત્ય વચનો તેં મારી પાસેથી સાંભળ્યાં તેનો નમૂનો ખ્રિસ્ત ઈસુ પરના વિશ્વાસ તથા પ્રેમમાં પકડી રાખ.",
+    "engText": "Hold fast the form of sound words, which thou hast heard of me, in faith and love which is in Christ Jesus.",
+    "theme": "love"
+  },
+  {
+    "id": "dv-164",
+    "bookId": "HEB",
+    "chapter": 4,
+    "verse": 1,
+    "text": "એ માટે આપણે ડરવું જોઈએ એમ ન થાય, કે તેમના વિશ્રામમાં પ્રવેશ પામવાનું આશાવચન હજી એવું ને એવું હોવા છતાં તમારામાંનો કોઈ કદાચ ત્યાં પહોંચવામાં નિષ્ફળ થાય.",
+    "engText": "Let us therefore fear, lest, a promise being left us of entering into his rest, any of you should seem to come short of it.",
+    "theme": "peace"
+  },
+  {
+    "id": "dv-165",
+    "bookId": "JAS",
+    "chapter": 1,
+    "verse": 12,
+    "text": "જે મનુષ્ય પરીક્ષણમાં પાર ઊતરે છે તે આશીર્વાદિત છે; કેમ કે પાર ઊતર્યા પછી, જીવનનો જે મુગટ પ્રભુએ પોતાના પર પ્રેમ રાખનારાઓને આપવાનું આશાવચન આપ્યું છે તે તેને મળશે.",
+    "engText": "Blessed is the man that endureth temptation: for when he is tried, he shall receive the crown of life, which the Lord hath promised to them that love him.",
+    "theme": "love"
+  },
+  {
+    "id": "dv-166",
+    "bookId": "1PE",
+    "chapter": 2,
+    "verse": 16,
+    "text": "તમે સ્વતંત્ર છો પણ એ સ્વતંત્રતા તમારી દુષ્ટતાને છુપાવવા માટે ન વાપરો; પણ તમે ઈશ્વરના સેવકો જેવા થાઓ.",
+    "engText": "As free, and not using your liberty for a cloke of maliciousness, but as the servants of God.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-167",
+    "bookId": "1JN",
+    "chapter": 1,
+    "verse": 8,
+    "text": "જો આપણે કહીએ કે, આપણામાં પાપ નથી, તો આપણે પોતાને છેતરીએ છીએ અને આપણામાં સત્ય નથી.",
+    "engText": "If we say that we have no sin, we deceive ourselves, and the truth is not in us.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-168",
+    "bookId": "PSA",
+    "chapter": 46,
+    "verse": 10,
+    "text": "લડાઈ બંધ કરો અને જાણો કે હું ઈશ્વર છું; હું વિદેશીઓમાં મોટો મનાઈશ; હું પૃથ્વીમાં મોટો મનાઈશ.",
+    "engText": "Be still, and know that I am God: I will be exalted among the heathen, I will be exalted in the earth.",
+    "theme": "peace"
+  },
+  {
+    "id": "dv-169",
+    "bookId": "PRO",
+    "chapter": 1,
+    "verse": 4,
+    "text": "ભોળા માણસને ચતુરાઈ મળે અને જુવાનોને ડહાપણ તથા વિવેકબુદ્ધિ મળે.",
+    "engText": "To give subtilty to the simple, to the young man knowledge and discretion.",
+    "theme": "wisdom"
+  },
+  {
+    "id": "dv-170",
+    "bookId": "ISA",
+    "chapter": 55,
+    "verse": 8,
+    "text": "\"કેમ કે મારા વિચારો તે તમારા વિચારો નથી, તેમ તમારા માર્ગો તે મારા માર્ગો નથી\" એમ યહોવાહ કહે છે.",
+    "engText": "For my thoughts are not your thoughts, neither are your ways my ways, saith the LORD.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-171",
+    "bookId": "JER",
+    "chapter": 17,
+    "verse": 2,
+    "text": "કેમ કે તેઓના લોકો દરેક ઊંચા પર્વતો પરનાં લીલા ઝાડ પાસે તેઓની વેદીઓ તથા તેઓની અશેરીમ મૂર્તિઓનું સ્મરણ કરે છે,",
+    "engText": "Whilst their children remember their altars and their groves by the green trees upon the high hills.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-172",
+    "bookId": "MAT",
+    "chapter": 5,
+    "verse": 3,
+    "text": "“આત્મામાં જેઓ નિર્ધન છે તેઓ આશીર્વાદિત છે; કેમ કે સ્વર્ગનું રાજ્ય તેઓનું છે.",
+    "engText": "Blessed are the poor in spirit: for theirs is the kingdom of heaven.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-173",
+    "bookId": "MRK",
+    "chapter": 9,
+    "verse": 6,
+    "text": "શું બોલવું એ તેને સૂઝ્યું નહિ, કેમ કે તેઓ બહુ ડરી ગયા હતા.",
+    "engText": "For he wist not what to say; for they were sore afraid.",
+    "theme": "strength"
+  },
+  {
+    "id": "dv-174",
+    "bookId": "LUK",
+    "chapter": 1,
+    "verse": 55,
+    "text": "સદા દયા કરવાનું સંભારીને, તેમણે પોતાના સેવક ઇઝરાયલને સહાય કરી.’”",
+    "engText": "As he spake to our fathers, to Abraham, and to his seed for ever.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-175",
+    "bookId": "JHN",
+    "chapter": 15,
+    "verse": 5,
+    "text": "હું તો દ્રાક્ષાવેલો છું; અને તમે ડાળીઓ છો; જે મારામાં રહે છે અને હું તેનામાં રહું છું, તે જ ઘણાં ફળ આપે છે; કેમ કે મારાથી નિરાળા રહીને તમે કંઈ કરી શકતા નથી.",
+    "engText": "I am the vine, ye are the branches: He that abideth in me, and I in him, the same bringeth forth much fruit: for without me ye can do nothing.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-176",
+    "bookId": "ROM",
+    "chapter": 12,
+    "verse": 12,
+    "text": "આશામાં આનંદ કરો; સંકટમાં ધીરજ રાખો; પ્રાર્થનામાં લાગુ રહો;",
+    "engText": "Rejoicing in hope; patient in tribulation; continuing instant in prayer;",
+    "theme": "prayer"
+  },
+  {
+    "id": "dv-177",
+    "bookId": "1CO",
+    "chapter": 1,
+    "verse": 31,
+    "text": "લખેલું છે કે, ‘જે કોઈ ગર્વ કરે તે પ્રભુમાં ગર્વ કરે.’”",
+    "engText": "That, according as it is written, He that glorieth, let him glory in the Lord.",
+    "theme": "praise"
+  },
+  {
+    "id": "dv-178",
+    "bookId": "2CO",
+    "chapter": 1,
+    "verse": 11,
+    "text": "તમે પ્રાર્થનાથી અમને સહાય કરજો, કે જે કૃપાદાન ઘણાંઓની મારફતે અમને અપાયું, તેને લીધે ઘણાં અમારે માટે આભારસ્તુતિ પણ કરે.",
+    "engText": "Ye also helping together by prayer for us, that for the gift bestowed upon us by the means of many persons thanks may be given by many on our behalf.",
+    "theme": "prayer"
+  },
+  {
+    "id": "dv-179",
+    "bookId": "GAL",
+    "chapter": 2,
+    "verse": 21,
+    "text": "હું ઈશ્વરની કૃપા નિષ્ફળ કરતો નથી, કેમ કે જો ન્યાયીપણું નિયમશાસ્ત્રથી મળતું હોય તો ખ્રિસ્તનાં મરણનો કોઈ અર્થ નથી.",
+    "engText": "I do not frustrate the grace of God: for if righteousness come by the law, then Christ is dead in vain.",
+    "theme": "grace"
+  },
+  {
+    "id": "dv-180",
+    "bookId": "EPH",
+    "chapter": 2,
+    "verse": 7,
+    "text": "એ સારુ કે ખ્રિસ્ત ઈસુમાં આપણા પર તેમની દયાથી તે આગામી કાળોમાં પોતાની કૃપાની અતિ ઘણી સંપત બતાવે.",
+    "engText": "That in the ages to come he might shew the exceeding riches of his grace in his kindness toward us through Christ Jesus.",
+    "theme": "grace"
+  },
+  {
+    "id": "dv-181",
+    "bookId": "PHP",
+    "chapter": 1,
+    "verse": 7,
+    "text": "તમો સર્વ વિષે એ પ્રમાણે માનવું મને ઉચિત લાગે છે; કારણ કે મારાં બંધનોમાં અને સુવાર્તાની હિમાયત કરવામાં તથા તેને સાબિત કરવામાં, તમે બધા કૃપામાં મારા સહભાગી હોવાથી, હું તમને મારા હૃદયમાં રાખું છું.",
+    "engText": "Even as it is meet for me to think this of you all, because I have you in my heart; inasmuch as both in my bonds, and in the defence and confirmation of the gospel, ye all are partakers of my grace.",
+    "theme": "grace"
+  },
+  {
+    "id": "dv-182",
+    "bookId": "COL",
+    "chapter": 2,
+    "verse": 7,
+    "text": "તેમનાંમાં રોપાયેલા, સ્થપાયેલાં અને જેમ શિખામણ પામ્યા તે પ્રમાણે વિશ્વાસમાં સ્થિર રહીને તેમની વધારે આભારસ્તુતિ કરો.",
+    "engText": "Rooted and built up in him, and stablished in the faith, as ye have been taught, abounding therein with thanksgiving.",
+    "theme": "faith"
+  },
+  {
+    "id": "dv-183",
+    "bookId": "1TH",
+    "chapter": 3,
+    "verse": 4,
+    "text": "જયારે અમે તમારી પાસે હતા ત્યારે અમે તમને અગાઉથી કહ્યું હતું કે, આપણા પર વિપત્તિ આવનાર છે અને તે પ્રમાણે થયું તે તમે જાણો છો.",
+    "engText": "For verily, when we were with you, we told you before that we should suffer tribulation; even as it came to pass, and ye know.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-184",
+    "bookId": "2TI",
+    "chapter": 1,
+    "verse": 14,
+    "text": "જે સારી અનામત તને સોંપેલી છે તે આપણામાં રહેનાર પવિત્ર આત્મા વડે સંભાળી રાખ.",
+    "engText": "That good thing which was committed unto thee keep by the Holy Ghost which dwelleth in us.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-185",
+    "bookId": "HEB",
+    "chapter": 4,
+    "verse": 7,
+    "text": "માટે એટલી બધી વાર પછી ફરી નીમેલો દિવસ ઠરાવીને જેમ અગાઉથી કહેવામાં આવ્યું તેમ તે દાઉદ દ્વારા કહે છે કે, જો ‘આજે તમે તેની વાણી સાંભળો, તો તમે તમારાં હૃદયોને કઠણ ન કરો.’”",
+    "engText": "Again, he limiteth a certain day, saying in David, To day, after so long a time; as it is said, To day if ye will hear his voice, harden not your hearts.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-186",
+    "bookId": "JAS",
+    "chapter": 1,
+    "verse": 24,
+    "text": "કેમ કે તે પોતાને જુએ છે, પછી ત્યાંથી ખસી જાય છે, એટલે તે પોતે કેવો હતો, એ તે તરત ભૂલી જાય છે.",
+    "engText": "For he beholdeth himself, and goeth his way, and straightway forgetteth what manner of man he was.",
+    "theme": "guidance"
+  },
+  {
+    "id": "dv-187",
+    "bookId": "1PE",
+    "chapter": 2,
+    "verse": 17,
+    "text": "તમે સર્વને માન આપો, ભાઈઓ પર પ્રેમ રાખો, ઈશ્વરનો ભય રાખો, રાજાનું સન્માન કરો.",
+    "engText": "Honour all men. Love the brotherhood. Fear God. Honour the king.",
+    "theme": "love"
+  },
+  {
+    "id": "dv-188",
+    "bookId": "1JN",
+    "chapter": 1,
+    "verse": 10,
+    "text": "જો આપણે કહીએ કે, આપણે પાપ કર્યું નથી, તો આપણે તેમને જૂઠા પાડીએ છીએ અને તેમનું વચન આપણામાં નથી.",
+    "engText": "If we say that we have not sinned, we make him a liar, and his word is not in us.",
+    "theme": "guidance"
+  },
+  {
+    "id": "dv-189",
+    "bookId": "PSA",
+    "chapter": 51,
+    "verse": 10,
+    "text": "હે ઈશ્વર, મારામાં શુદ્ધ હૃદય ઉત્પન્ન કરો અને મારા આત્માને નવો અને દ્રઢ કરો.",
+    "engText": "Create in me a clean heart, O God; and renew a right spirit within me.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-190",
+    "bookId": "PRO",
+    "chapter": 1,
+    "verse": 10,
+    "text": "મારા દીકરા, જો પાપીઓ તને લલચાવે, તો તું તેઓનું માનતો નહિ.",
+    "engText": "My son, if sinners entice thee, consent thou not.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-191",
+    "bookId": "ISA",
+    "chapter": 12,
+    "verse": 2,
+    "text": "જુઓ, ઈશ્વર મારું તારણ છે; હું તેમના પર ભરોસો રાખીશ અને બીશ નહિ, કેમ કે યહોવાહ, હા, યહોવાહ મારું સામર્થ્ય તથા મારું ગીત છે. તે મારું તારણ થયા છે.\"",
+    "engText": "Behold, God is my salvation; I will trust, and not be afraid: for the LORD JEHOVAH is my strength and my song; he also is become my salvation.",
+    "theme": "strength"
+  },
+  {
+    "id": "dv-192",
+    "bookId": "JER",
+    "chapter": 17,
+    "verse": 3,
+    "text": "તેઓ પોતાની વેદીઓ પર્વતો પર તથા સર્વ નગરમાં સ્મરણમાં લાવે છે. તમારી સર્વ સંપત્તિ તથા તારો ધનસંગ્રહ હું બીજાઓને આપી દઈશ. કેમ કે તારાં પાપ તારી સર્વ સીમમાં છે.",
+    "engText": "O my mountain in the field, I will give thy substance and all thy treasures to the spoil, and thy high places for sin, throughout all thy borders.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-193",
+    "bookId": "MAT",
+    "chapter": 5,
+    "verse": 6,
+    "text": "જેઓને ન્યાયીપણાની ભૂખ તથા તરસ છે તેઓ આશીર્વાદિત છે; કેમ કે તેઓ તૃપ્ત થશે.",
+    "engText": "Blessed are they which do hunger and thirst after righteousness: for they shall be filled.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-194",
+    "bookId": "MRK",
+    "chapter": 9,
+    "verse": 19,
+    "text": "પણ ઈસુ જવાબ આપતાં તેઓને કહે છે કે, ‘ઓ અવિશ્વાસી પેઢી, હું ક્યાં સુધી તમારી સાથે રહીશ? ક્યાં સુધી હું તમારું સહન કરીશ? તેને મારી પાસે લાવો.’”",
+    "engText": "He answereth him, and saith, O faithless generation, how long shall I be with you? how long shall I suffer you? bring him unto me.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-195",
+    "bookId": "LUK",
+    "chapter": 6,
+    "verse": 4,
+    "text": "તેણે ઈશ્વરના ઘરમાં જઈને જે અર્પેલી રોટલી યાજક સિવાય બીજા કોઈને ખાવી ઉચિત ન હતી તે તેણે લઈને ખાધી, અને પોતાના સાથીઓને પણ આપી?’”",
+    "engText": "How he went into the house of God, and did take and eat the shewbread, and gave also to them that were with him; which it is not lawful to eat but for the priests alone?",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-196",
+    "bookId": "JHN",
+    "chapter": 16,
+    "verse": 33,
+    "text": "મેં તમને એ વાતો કહી છે કે, ‘મારામાં તમને શાંતિ પ્રાપ્ત થાય. દુનિયામાં તમને સંકટ છે; પણ હિંમત રાખો; મેં જગતને જીત્યું છે.’”",
+    "engText": "These things I have spoken unto you, that in me ye might have peace. In the world ye shall have tribulation: but be of good cheer; I have overcome the world.",
+    "theme": "peace"
+  },
+  {
+    "id": "dv-197",
+    "bookId": "ROM",
+    "chapter": 15,
+    "verse": 13,
+    "text": "હવે ઈશ્વર કે, જેમનાં પર તમે આશા રાખો છો, તે તમને વિશ્વાસ રાખવામાં અખંડ હર્ષ તથા શાંતિ વડે ભરપૂર કરો, જેથી પવિત્ર આત્માની શક્તિથી તમારી આશા વૃદ્ધિ પામે.",
+    "engText": "Now the God of hope fill you with all joy and peace in believing, that ye may abound in hope, through the power of the Holy Ghost.",
+    "theme": "peace"
+  },
+  {
+    "id": "dv-198",
+    "bookId": "1CO",
+    "chapter": 2,
+    "verse": 11,
+    "text": "કેમ કે કોઈ માણસની વાતો તે માણસમાં જે આત્મા છે તે સિવાય કયો માણસ જાણે છે? એમ જ ઈશ્વરના આત્મા સિવાય ઈશ્વરની વાતો બીજો કોઈ જાણતો નથી.",
+    "engText": "For what man knoweth the things of a man, save the spirit of man which is in him? even so the things of God knoweth no man, but the Spirit of God.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-199",
+    "bookId": "2CO",
+    "chapter": 1,
+    "verse": 14,
+    "text": "જે રીતે તમે અમને સ્વીકાર્યાં, કે પ્રભુ ઈસુના પુનરાગમના જેમ તમે અમારા માટે, તેમ અમે તમારા માટે અભિમાનનું કારણ છીએ, તેવી આશા હું રાખું છું.",
+    "engText": "As also ye have acknowledged us in part, that we are your rejoicing, even as ye also are ours in the day of the Lord Jesus.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-200",
+    "bookId": "GAL",
+    "chapter": 5,
+    "verse": 1,
+    "text": "આપણે બંધનમાં ન રહીએ માટે ખ્રિસ્તે આપણને સ્વતંત્ર કર્યા છે; તેથી સ્થિર રહો અને ફરીથી દાસત્વની ઝૂંસરી નીચે ન જોડાઓ.",
+    "engText": "Stand fast therefore in the liberty wherewith Christ hath made us free, and be not entangled again with the yoke of bondage.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-201",
+    "bookId": "EPH",
+    "chapter": 2,
+    "verse": 9,
+    "text": "કરણીઓથી નહિ, રખેને કોઈ અભિમાન કરે;",
+    "engText": "Not of works, lest any man should boast.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-202",
+    "bookId": "PHP",
+    "chapter": 1,
+    "verse": 8,
+    "text": "કેમ કે હું ઈસુ ખ્રિસ્તની કરુણાથી તમો સર્વ ઉપર કેટલો બધો પ્રેમ રાખું છું, તે વિષે ઈશ્વર મારા સાક્ષી છે.",
+    "engText": "For God is my record, how greatly I long after you all in the bowels of Jesus Christ.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-203",
+    "bookId": "COL",
+    "chapter": 2,
+    "verse": 8,
+    "text": "સાવધાન રહો, કે, છેતરનાર ફિલસૂફીનો ખાલી આડંબર જે ખ્રિસ્ત પ્રમાણે નહિ, પણ માણસોના રીતિરિવાજ પ્રમાણે અને જગતના સિદ્ધાંતો પ્રમાણે છે, તેથી કોઈ તમને ફસાવે નહીં.",
+    "engText": "Beware lest any man spoil you through philosophy and vain deceit, after the tradition of men, after the rudiments of the world, and not after Christ.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-204",
+    "bookId": "1TH",
+    "chapter": 3,
+    "verse": 5,
+    "text": "એ કારણને લીધે જયારે મારાથી વધારે સહન કરી શકાયું નહિ ત્યારે મેં તમારો વિશ્વાસ જાણવા સારુ તિમોથીને મોકલ્યો; એમ ન થાય કે શેતાને કોઈ રીતે તમારું પરીક્ષણ કર્યું હોય ને અમારી મહેનત નકામી ગઈ હોય!",
+    "engText": "For this cause, when I could no longer forbear, I sent to know your faith, lest by some means the tempter have tempted you, and our labour be in vain.",
+    "theme": "faith"
+  },
+  {
+    "id": "dv-205",
+    "bookId": "2TI",
+    "chapter": 1,
+    "verse": 15,
+    "text": "તને ખબર છે કે, આસિયામાંના સઘળાએ મને છોડી દીધો છે; તેઓમાં ફુગિલસ તથા હેર્મોગેનેસ પણ છે.",
+    "engText": "This thou knowest, that all they which are in Asia be turned away from me; of whom are Phygellus and Hermogenes.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-206",
+    "bookId": "HEB",
+    "chapter": 4,
+    "verse": 10,
+    "text": "કેમ કે જેમ ઈશ્વરે પોતાનાં કામોથી વિશ્રામ લીધો તેમ ઈશ્વરના વિશ્રામમાં જેણે પ્રવેશ કર્યો છે, તેણે પણ પોતાનાં કામથી વિશ્રામ લીધો છે.",
+    "engText": "For he that is entered into his rest, he also hath ceased from his own works, as God did from his.",
+    "theme": "peace"
+  },
+  {
+    "id": "dv-207",
+    "bookId": "JAS",
+    "chapter": 1,
+    "verse": 26,
+    "text": "જો તમારામાંનો કોઈ માને કે હું પોતે ધાર્મિક છું, પણ પોતાની જીભને કાબૂમાં રાખતો નથી, તે પોતાના હૃદયને છેતરે છે, તેવા મનુષ્યની ધાર્મિકતા વ્યર્થ છે.",
+    "engText": "If any man among you seem to be religious, and bridleth not his tongue, but deceiveth his own heart, this man’s religion is vain.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-208",
+    "bookId": "1PE",
+    "chapter": 2,
+    "verse": 18,
+    "text": "દાસો, તમે પૂરા ભયથી તમારા માલિકોને આધીન થાઓ, જેઓ સારા તથા નમ્ર છે કેવળ તેઓને જ નહિ, વળી કઠોર માલિકને પણ આધીન થાઓ.",
+    "engText": "Servants, be subject to your masters with all fear; not only to the good and gentle, but also to the froward.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-209",
+    "bookId": "1JN",
+    "chapter": 2,
+    "verse": 4,
+    "text": "જે કહે છે કે હું તેમને ઓળખું છું, પણ તેમની આજ્ઞા પાળતો નથી, તે જૂઠો છે અને તેનામાં સત્ય નથી.",
+    "engText": "He that saith, I know him, and keepeth not his commandments, is a liar, and the truth is not in him.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-210",
+    "bookId": "PSA",
+    "chapter": 55,
+    "verse": 22,
+    "text": "તમારી ચિંતાઓ યહોવાહને સોંપી દો અને તે તમને નિભાવી રાખશે; તે ક્યારેય ન્યાયી વ્યક્તિને પરાજિત થવા દેતા નથી.",
+    "engText": "Cast thy burden upon the LORD, and he shall sustain thee: he shall never suffer the righteous to be moved.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-211",
+    "bookId": "PRO",
+    "chapter": 1,
+    "verse": 23,
+    "text": "મારી ચેતવણી પર ધ્યાન આપો; હું મારો આત્મા તમારા પર રેડીશ; હું મારાં વચનો તમને જણાવીશ.",
+    "engText": "Turn you at my reproof: behold, I will pour out my spirit unto you, I will make known my words unto you.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-212",
+    "bookId": "ISA",
+    "chapter": 25,
+    "verse": 1,
+    "text": "હે યહોવાહ, તમે મારા ઈશ્વર છો; હું તમને મોટા માનીશ, હું તમારા નામની સ્તુતિ કરીશ; કેમ કે તમે અદ્દભુત કાર્યો કર્યાં છે; તમે વિશ્વાસુપણે કરેલી પુરાતનકાળની યોજનાઓ પૂરી કરી છે.",
+    "engText": "O Lord, thou art my God; I will exalt thee, I will praise thy name; for thou hast done wonderful things; thy counsels of old are faithfulness and truth.",
+    "theme": "praise"
+  },
+  {
+    "id": "dv-213",
+    "bookId": "JER",
+    "chapter": 17,
+    "verse": 6,
+    "text": "તે જંગલમાંની બોરડી જેવો થશે. અને હિત થશે ત્યારે તેના જોવામાં આવશે નહિ. તે અરણ્યમાં સૂકી જગ્યાઓમાં ખારવાળા તથા વસ્તીહીન દેશમાં વાસો કરશે.",
+    "engText": "For he shall be like the heath in the desert, and shall not see when good cometh; but shall inhabit the parched places in the wilderness, in a salt land and not inhabited.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-214",
+    "bookId": "MAT",
+    "chapter": 5,
+    "verse": 9,
+    "text": "સુલેહ કરાવનારાંઓ આશીર્વાદિત છે; કેમ કે તેઓ ઈશ્વરના દીકરા કહેવાશે.",
+    "engText": "Blessed are the peacemakers: for they shall be called the children of God.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-215",
+    "bookId": "MRK",
+    "chapter": 9,
+    "verse": 23,
+    "text": "ઈસુએ તેને કહ્યું કે, ‘જો તમે કરી શકો! વિશ્વાસ રાખનારને તો બધું જ શક્ય છે.’”",
+    "engText": "Jesus said unto him, If thou canst believe, all things are possible to him that believeth.",
+    "theme": "faith"
+  },
+  {
+    "id": "dv-216",
+    "bookId": "LUK",
+    "chapter": 6,
+    "verse": 23,
+    "text": "તે દિવસે તમે આનંદ કરો અને ખુશીથી કૂદો કેમ કે જુઓ, સ્વર્ગમાં તમારો બદલો મોટો છે; કેમ કે તેઓના પૂર્વજોએ પ્રબોધકોની પ્રત્યે એવું જ વર્તન કર્યુ હતું.",
+    "engText": "Rejoice ye in that day, and leap for joy: for, behold, your reward is great in heaven: for in the like manner did their fathers unto the prophets.",
+    "theme": "joy"
+  },
+  {
+    "id": "dv-217",
+    "bookId": "JHN",
+    "chapter": 1,
+    "verse": 1,
+    "text": "પ્રારંભમાં શબ્દ હતા. તે ઈશ્વરની સાથે હતા. તે ઈશ્વર હતા.",
+    "engText": "In the beginning was the Word, and the Word was with God, and the Word was God.",
+    "theme": "guidance"
+  },
+  {
+    "id": "dv-218",
+    "bookId": "ROM",
+    "chapter": 5,
+    "verse": 2,
+    "text": "આ જે કૃપામાં આપણે સ્થિર છીએ, તેમાં ઈસુને આશ્રયે વિશ્વાસથી પ્રવેશ પામેલા છીએ; વળી આપણે ઈશ્વરમાં મહિમાની આશાથી આનંદ કરીએ છીએ.",
+    "engText": "By whom also we have access by faith into this grace wherein we stand, and rejoice in hope of the glory of God.",
+    "theme": "faith"
+  },
+  {
+    "id": "dv-219",
+    "bookId": "1CO",
+    "chapter": 3,
+    "verse": 4,
+    "text": "કેમ કે જયારે તમારામાંનો એક કહે કે, ‘હું પાઉલનો છું,’ અને બીજો કહે છે કે ‘હું આપોલસનો છું,’ ત્યારે તમે સાંસારિક માણસોની જેમ વર્તન કરતા નથી?",
+    "engText": "For while one saith, I am of Paul; and another, I am of Apollos; are ye not carnal?",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-220",
+    "bookId": "2CO",
+    "chapter": 1,
+    "verse": 17,
+    "text": "તો શું એવું ઇચ્છવામાં શું હું ઢચુપચુ કરતો હતો? અથવા જે ઇરાદો હું રાખું છું તે શું માનવીય ધોરણો પ્રમાણે રાખું છું, એવું કે મારું બોલવું હા ની ‘હા’ અને ના ની ‘ના’ હોય?",
+    "engText": "When I therefore was thus minded, did I use lightness? or the things that I purpose, do I purpose according to the flesh, that with me there should be yea yea, and nay nay?",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-221",
+    "bookId": "GAL",
+    "chapter": 5,
+    "verse": 4,
+    "text": "તમે જેઓ નિયમશાસ્ત્રના પાલનથી ન્યાયી ઠરવા ચાહો છો, તેઓ ખ્રિસ્તથી અલગ થયા છો; તમે કૃપાથી દૂર થયા છો.",
+    "engText": "Christ is become of no effect unto you, whosoever of you are justified by the law; ye are fallen from grace.",
+    "theme": "grace"
+  },
+  {
+    "id": "dv-222",
+    "bookId": "EPH",
+    "chapter": 2,
+    "verse": 10,
+    "text": "કેમ કે આપણે તેમની કૃતિ છીએ, ખ્રિસ્ત ઈસુમાં સારી કરણીઓ કરવા માટે આપણને ઉત્પન્ન કરવામાં આવ્યા, તે વિષે ઈશ્વરે આગળથી એમ ઠરાવ્યું હતું કે, આપણે તે પ્રમાણે ચાલીએ.",
+    "engText": "For we are his workmanship, created in Christ Jesus unto good works, which God hath before ordained that we should walk in them.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-223",
+    "bookId": "PHP",
+    "chapter": 1,
+    "verse": 18,
+    "text": "તો એથી શું? દરેક રીતે, ગમે તો દંભથી કે સત્યથી, ખ્રિસ્ત ની વાત પ્રગટ કરવામાં આવે છે; તેથી હું આનંદ પામું છું અને પામીશ.",
+    "engText": "What then? notwithstanding, every way, whether in pretence, or in truth, Christ is preached; and I therein do rejoice, yea, and will rejoice.",
+    "theme": "guidance"
+  },
+  {
+    "id": "dv-224",
+    "bookId": "COL",
+    "chapter": 2,
+    "verse": 9,
+    "text": "કેમ કે ઈશ્વરત્વની સર્વ સંપૂર્ણતા ખ્રિસ્તનાં શરીરમાં વસે છે.",
+    "engText": "For in him dwelleth all the fulness of the Godhead bodily.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-225",
+    "bookId": "1TH",
+    "chapter": 3,
+    "verse": 8,
+    "text": "તમે પ્રભુમાં સ્થિર છો તેથી અમને નિરાંત છે.",
+    "engText": "For now we live, if ye stand fast in the Lord.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-226",
+    "bookId": "2TI",
+    "chapter": 1,
+    "verse": 18,
+    "text": "(પ્રભુ કરે કે તે દિવસે પ્રભુ તરફથી તેના પર કૃપા થાય); એફેસસમાં તેણે [મારી] અનહદ સેવા કરી છે તે તું સારી રીતે જાણે છે.",
+    "engText": "The Lord grant unto him that he may find mercy of the Lord in that day: and in how many things he ministered unto me at Ephesus, thou knowest very well.",
+    "theme": "grace"
+  },
+  {
+    "id": "dv-227",
+    "bookId": "HEB",
+    "chapter": 4,
+    "verse": 15,
+    "text": "કેમ કે આપણી નિર્બળતા પર જેમને દયા ન આવે એવા નહિ, પણ તે સર્વ પ્રકારે આપણી જેમ પરીક્ષણ પામેલા છતાં નિષ્પાપ રહ્યા એવા આપણા પ્રમુખ યાજક છે.",
+    "engText": "For we have not an high priest which cannot be touched with the feeling of our infirmities; but was in all points tempted like as we are, yet without sin.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-228",
+    "bookId": "JAS",
+    "chapter": 1,
+    "verse": 27,
+    "text": "વિધવાઓ અને અનાથોના દુઃખના સમયે મુલાકાત લેવી અને જગતથી પોતાને નિષ્કલંક રાખવો એ જ ઈશ્વરની એટલે પિતાની, આગળ શુદ્ધ તથા સ્વચ્છ ધાર્મિકતા છે.",
+    "engText": "Pure religion and undefiled before God and the Father is this, To visit the fatherless and widows in their affliction, and to keep himself unspotted from the world.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-229",
+    "bookId": "1PE",
+    "chapter": 2,
+    "verse": 19,
+    "text": "કેમ કે જો કોઈ માણસ ઈશ્વર તરફના ભક્તિભાવને લીધે અન્યાય વેઠતાં દુઃખ સહે છે તો તે ઈશ્વરની નજરમાં પ્રશંસાપાત્ર છે.",
+    "engText": "For this is thankworthy, if a man for conscience toward God endure grief, suffering wrongfully.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-230",
+    "bookId": "1JN",
+    "chapter": 2,
+    "verse": 6,
+    "text": "હું ઈશ્વરમાં રહું છું એમ જે કહે છે તેણે જેમ ઈસુ ખ્રિસ્ત ચાલ્યા તેમ જ ચાલવું જોઈએ.",
+    "engText": "He that saith he abideth in him ought himself also so to walk, even as he walked.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-231",
+    "bookId": "PSA",
+    "chapter": 56,
+    "verse": 3,
+    "text": "જ્યારે મને બીક લાગશે, ત્યારે હું તમારા પર ભરોસો રાખીશ.",
+    "engText": "What time I am afraid, I will trust in thee.",
+    "theme": "strength"
+  },
+  {
+    "id": "dv-232",
+    "bookId": "PRO",
+    "chapter": 2,
+    "verse": 6,
+    "text": "કેમ કે યહોવાહ ડહાપણ આપે છે, તેમના મુખમાંથી ડહાપણ અને સમજણ વ્યક્ત થાય છે.",
+    "engText": "For the LORD giveth wisdom: out of his mouth cometh knowledge and understanding.",
+    "theme": "wisdom"
+  },
+  {
+    "id": "dv-233",
+    "bookId": "ISA",
+    "chapter": 25,
+    "verse": 5,
+    "text": "સૂકી જગામાં તડકાની જેમ, તમે અજાણ્યાના અવાજને દબાવી દેશો; જેમ વાદળની છાયાથી તડકો ઓછો લાગે છે તેમ દુષ્ટોનું ગાયન મંદ કરવામાં આવશે.",
+    "engText": "Thou shalt bring down the noise of strangers, as the heat in a dry place; even the heat with the shadow of a cloud: the branch of the terrible ones shall be brought low.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-234",
+    "bookId": "JER",
+    "chapter": 17,
+    "verse": 7,
+    "text": "પરંતુ જે પુરુષ યહોવાહ પર વિશ્વાસ રાખે છે અને જેનો આધાર યહોવાહ છે તે આશીર્વાદિત છે.",
+    "engText": "Blessed is the man that trusteth in the LORD, and whose hope the LORD is.",
+    "theme": "hope"
+  },
+  {
+    "id": "dv-235",
+    "bookId": "MAT",
+    "chapter": 5,
+    "verse": 12,
+    "text": "તમે આનંદ કરો તથા ખૂબ હરખાઓ, કેમ કે સ્વર્ગમાં તમારો બદલો મોટો છે. તમારી અગાઉનાં પ્રબોધકોની સાથે લોકો આ રીતે જુલમ કર્યા હતા.",
+    "engText": "Rejoice, and be exceeding glad: for great is your reward in heaven: for so persecuted they the prophets which were before you.",
+    "theme": "joy"
+  },
+  {
+    "id": "dv-236",
+    "bookId": "MRK",
+    "chapter": 9,
+    "verse": 25,
+    "text": "ઘણાં લોકો દોડતા આવે છે, એ જોઈને ઈસુએ અશુદ્ધ આત્માને ધમકાવીને તેને કહ્યું કે, ‘મૂંગા તથા બહેરા આત્માએ, હું તને હુકમ કરું છું કે, તેનામાંથી નીકળ. અને ફરી તેનામાં પ્રવેશીશ નહિ.’”",
+    "engText": "When Jesus saw that the people came running together, he rebuked the foul spirit, saying unto him, Thou dumb and deaf spirit, I charge thee, come out of him, and enter no more into him.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-237",
+    "bookId": "LUK",
+    "chapter": 6,
+    "verse": 36,
+    "text": "માટે જેમ તમારા ઈશ્વરપિતા દયાળુ છે, તેમ તમે દયાળુ થાઓ.",
+    "engText": "Be ye therefore merciful, as your Father also is merciful.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-238",
+    "bookId": "JHN",
+    "chapter": 1,
+    "verse": 6,
+    "text": "ઈશ્વરે મોકલેલો એક માણસ આવ્યો, તેનું નામ યોહાન હતું.",
+    "engText": "There was a man sent from God, whose name was John.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-239",
+    "bookId": "ROM",
+    "chapter": 5,
+    "verse": 21,
+    "text": "તેથી જેમ પાપે મૃત્યુમાં રાજ કર્યું તેમ આપણા પ્રભુ ઈસુ ખ્રિસ્ત દ્વારા ન્યાયીકરણથી અનંતજીવનને અર્થે કૃપા પણ રાજ કરે.",
+    "engText": "That as sin hath reigned unto death, even so might grace reign through righteousness unto eternal life by Jesus Christ our Lord.",
+    "theme": "hope"
+  },
+  {
+    "id": "dv-240",
+    "bookId": "1CO",
+    "chapter": 3,
+    "verse": 10,
+    "text": "ઈશ્વરની મારા પર થયેલી કૃપા પ્રમાણે કુશળ સ્થાપિત તરીકે મેં પાયો નાખ્યો છે; અને તેના પર કોઈ બીજો બાંધે છે. પણ પોતે તેના પર કેવી રીતે બાંધે છે તે વિષે દરેકે સાવધ રહેવું.",
+    "engText": "According to the grace of God which is given unto me, as a wise masterbuilder, I have laid the foundation, and another buildeth thereon. But let every man take heed how he buildeth thereupon.",
+    "theme": "wisdom"
+  },
+  {
+    "id": "dv-241",
+    "bookId": "2CO",
+    "chapter": 1,
+    "verse": 19,
+    "text": "કેમ કે ઈશ્વરના દીકરા ઈસુ ખ્રિસ્ત જે અમારાથી, એટલે મારાથી તથા સિલ્વાનસ અને તિમોથી ધ્વારા, તમારામાં પ્રગટ કરાયા, તે હા તથા ના ન થયા, પણ તે હા થયા.",
+    "engText": "For the Son of God, Jesus Christ, who was preached among you by us, even by me and Silvanus and Timotheus, was not yea and nay, but in him was yea.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-242",
+    "bookId": "GAL",
+    "chapter": 5,
+    "verse": 5,
+    "text": "કેમ કે અમે આત્મા દ્વારા વિશ્વાસથી ન્યાયીપણું પામવાની આશાની રાહ જોઈએ છીએ.",
+    "engText": "For we through the Spirit wait for the hope of righteousness by faith.",
+    "theme": "faith"
+  },
+  {
+    "id": "dv-243",
+    "bookId": "EPH",
+    "chapter": 2,
+    "verse": 18,
+    "text": "કેમ કે તેમના દ્વારા એક આત્મા વડે આપણે બન્ને પિતાની હજૂરમાં જવા પામીએ છીએ.",
+    "engText": "For through him we both have access by one Spirit unto the Father.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-244",
+    "bookId": "PHP",
+    "chapter": 1,
+    "verse": 20,
+    "text": "એ પ્રમાણે મને વિશ્વાસ, અપેક્ષા તથા આશા છે કે, હું કોઈ પણ બાબતમાં શરમાઈશ નહિ; પણ પૂરી હિંમતથી, હંમેશ મુજબ હમણાં પણ, ગમે તો જીવનથી કે મૃત્યુથી, મારા શરીરદ્વારા ખ્રિસ્તનાં મહિમાની વૃદ્ધિ કરવામાં આવે.",
+    "engText": "According to my earnest expectation and my hope, that in nothing I shall be ashamed, but that with all boldness, as always, so now also Christ shall be magnified in my body, whether it be by life, or by death.",
+    "theme": "hope"
+  },
+  {
+    "id": "dv-245",
+    "bookId": "COL",
+    "chapter": 2,
+    "verse": 12,
+    "text": "તેમની સાથે તમે બાપ્તિસ્મામાં દફનાવાયા, અને તેમાં પણ ઈશ્વર જેમણે તેમને મૃત્યુમાંથી સજીવન કર્યા, તેમના સામર્થ્ય પરના વિશ્વાસથી તમને તેમની સાથે ઉઠાડ્યાં.",
+    "engText": "Buried with him in baptism, wherein also ye are risen with him through the faith of the operation of God, who hath raised him from the dead.",
+    "theme": "faith"
+  },
+  {
+    "id": "dv-246",
+    "bookId": "1TH",
+    "chapter": 3,
+    "verse": 10,
+    "text": "અમે રાતદિવસ ઘણી પ્રાર્થના કરીએ છીએ કે, અમે તમને રૂબરૂમાં જોઈએ, અને તમારા વિશ્વાસમાં ઉણપ હોય તો તે દૂર કરીને સંપૂર્ણ કરીએ.",
+    "engText": "Night and day praying exceedingly that we might see your face, and might perfect that which is lacking in your faith?",
+    "theme": "faith"
+  },
+  {
+    "id": "dv-247",
+    "bookId": "2TI",
+    "chapter": 2,
+    "verse": 1,
+    "text": "માટે, મારા દીકરા, ખ્રિસ્ત ઈસુમાં જે કૃપા છે તેમાં તું સામર્થ્યવાન થા.",
+    "engText": "Thou therefore, my son, be strong in the grace that is in Christ Jesus.",
+    "theme": "strength"
+  },
+  {
+    "id": "dv-248",
+    "bookId": "HEB",
+    "chapter": 10,
+    "verse": 4,
+    "text": "કેમ કે ગોધાઓનું તથા બકરાઓનું લોહી પાપો દૂર કરવાને સમર્થ નથી.",
+    "engText": "For it is not possible that the blood of bulls and of goats should take away sins.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-249",
+    "bookId": "JAS",
+    "chapter": 3,
+    "verse": 1,
+    "text": "મારા ભાઈઓ, તમારામાંના ઘણાં ઉપદેશક ન થાઓ, કેમ કે તમે જાણો છો કે ઉપદેશકોને તો વિશેષ સજા થશે.",
+    "engText": "My brethren, be not many masters, knowing that we shall receive the greater condemnation.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-250",
+    "bookId": "1PE",
+    "chapter": 2,
+    "verse": 20,
+    "text": "કેમ કે જયારે પાપ કરવાને લીધે તમે માર ખાઓ છો ત્યારે જો તમે સહન કરો છો, તો તેમાં શું પ્રશંસાપાત્ર છે? પણ જો સારું કરવાને લીધે દુઃખ ભોગવો છો, તે જો તમે સહન કરો છો એ ઈશ્વરની નજરમાં પ્રશંસાપાત્ર છે.",
+    "engText": "For what glory is it, if, when ye be buffeted for your faults, ye shall take it patiently? but if, when ye do well, and suffer for it, ye take it patiently, this is acceptable with God.",
+    "theme": "praise"
+  },
+  {
+    "id": "dv-251",
+    "bookId": "1JN",
+    "chapter": 2,
+    "verse": 7,
+    "text": "વહાલાંઓ, નવી આજ્ઞા નહિ, પણ જૂની આજ્ઞા જે તમારી પાસે આરંભથી હતી, તે વિષે હું તમને લખું છું. જે વચન તમે સાંભળ્યું, તે જ જૂની આજ્ઞા છે.",
+    "engText": "Brethren, I write no new commandment unto you, but an old commandment which ye had from the beginning. The old commandment is the word which ye have heard from the beginning.",
+    "theme": "guidance"
+  },
+  {
+    "id": "dv-252",
+    "bookId": "PSA",
+    "chapter": 62,
+    "verse": 1,
+    "text": "મારો આત્મા શાંતિથી ઈશ્વરની રાહ જુએ છે; કેમ કે તેમનાથી મારો ઉદ્ધાર છે.",
+    "engText": "Truly my soul waiteth upon God: from him cometh my salvation.",
+    "theme": "grace"
+  },
+  {
+    "id": "dv-253",
+    "bookId": "PRO",
+    "chapter": 2,
+    "verse": 18,
+    "text": "કેમ કે તેનું ઘર મૃત્યુની ખીણ તરફ અને તેનો માર્ગ મૃત્યુ તરફ જાય છે.",
+    "engText": "For her house inclineth unto death, and her paths unto the dead.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-254",
+    "bookId": "ISA",
+    "chapter": 26,
+    "verse": 1,
+    "text": "તે દિવસે યહૂદિયા દેશમાં આ ગીત ગવાશે: \"અમારું એક મજબૂત નગર છે; ઈશ્વરે ઉદ્ધારને અર્થે તેના કોટ તથા મોરચા ઠરાવી આપ્યા છે.",
+    "engText": "In that day shall this song be sung in the land of Judah; We have a strong city; salvation will God appoint for walls and bulwarks.",
+    "theme": "strength"
+  },
+  {
+    "id": "dv-255",
+    "bookId": "JER",
+    "chapter": 17,
+    "verse": 10,
+    "text": "હું યહોવાહ મનમાં શું છે તે શોધી કાઢું છું, હું અંત:કરણને પારખું છું. દરેકને હું તેના આચરણ તથા કરણીઓ પ્રમાણે બદલો આપું છું.",
+    "engText": "I the LORD search the heart, I try the reins, even to give every man according to his ways, and according to the fruit of his doings.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-256",
+    "bookId": "MAT",
+    "chapter": 5,
+    "verse": 18,
+    "text": "કેમ કે હું તમને નિશ્ચે કહું છું કે, આકાશ તથા પૃથ્વી જતા રહે ત્યાં સુધી સઘળાં પૂરાં થયા વગર નિયમશાસ્ત્રમાંથી એક કાનો અથવા માત્રા જતી રહેશે નહિ.",
+    "engText": "For verily I say unto you, Till heaven and earth pass, one jot or one tittle shall in no wise pass from the law, till all be fulfilled.",
+    "theme": "wisdom"
+  },
+  {
+    "id": "dv-257",
+    "bookId": "MRK",
+    "chapter": 9,
+    "verse": 31,
+    "text": "કેમ કે ઈસુ પોતાના શિષ્યોને શીખવતા અને તેઓને કહેતાં કે, ‘માણસનો દીકરાને માણસો ધરપકડ કરશે અને તેઓ તેને મારી નાખશે. મારી નંખાયા પછી તે ત્રીજે દિવસે પાછો ઊઠશે.’”",
+    "engText": "For he taught his disciples, and said unto them, The Son of man is delivered into the hands of men, and they shall kill him; and after that he is killed, he shall rise the third day.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-258",
+    "bookId": "LUK",
+    "chapter": 6,
+    "verse": 43,
+    "text": "કોઈ સારા વૃક્ષને ખરાબ ફળ આવતું નથી; વળી કોઈ ખરાબ ઝાડને સારું ફળ આવતું નથી.",
+    "engText": "For a good tree bringeth not forth corrupt fruit; neither doth a corrupt tree bring forth good fruit.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-259",
+    "bookId": "JHN",
+    "chapter": 1,
+    "verse": 9,
+    "text": "ખરું અજવાળું તે ઈસુ હતા કે, જે દુનિયામાં આવીને દરેક માણસને પ્રકાશ આપે છે.",
+    "engText": "That was the true Light, which lighteth every man that cometh into the world.",
+    "theme": "guidance"
+  },
+  {
+    "id": "dv-260",
+    "bookId": "ROM",
+    "chapter": 6,
+    "verse": 3,
+    "text": "શું તમે નથી જાણતા કે, આપણે જેઓ ખ્રિસ્ત ઈસુમાં બાપ્તિસ્મા પામ્યા, તેઓ સર્વ તેમના મરણમાં બાપ્તિસ્મા પામ્યા.",
+    "engText": "Know ye not, that so many of us as were baptized into Jesus Christ were baptized into his death?",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-261",
+    "bookId": "1CO",
+    "chapter": 3,
+    "verse": 14,
+    "text": "જે કોઈએ તે પાયા પર બાંધકામ કર્યું હશે, તે જો ટકી રહેશે તો તે બદલો પામશે.",
+    "engText": "If any man’s work abide which he hath built thereupon, he shall receive a reward.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-262",
+    "bookId": "2CO",
+    "chapter": 1,
+    "verse": 20,
+    "text": "કેમ કે ઈશ્વરનાં જેટલાં આશાવચનો છે તે બધામાં હા તથા તેમાં આમીન છે, એ માટે કે અમારાથી ઈશ્વરનો મહિમા થાય.",
+    "engText": "For all the promises of God in him are yea, and in him Amen, unto the glory of God by us.",
+    "theme": "praise"
+  },
+  {
+    "id": "dv-263",
+    "bookId": "GAL",
+    "chapter": 5,
+    "verse": 7,
+    "text": "તમે સારી રીતે દોડતા હતા, તમને સત્યને અનુસરતા કોણે રોક્યા?",
+    "engText": "Ye did run well; who did hinder you that ye should not obey the truth?",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-264",
+    "bookId": "EPH",
+    "chapter": 2,
+    "verse": 22,
+    "text": "તેમનાંમાં તમે પણ ઈશ્વરના નિવાસને સારુ આત્મામાં એકબીજાની સાથે જોડાઈને બંધાતા જાઓ છો.",
+    "engText": "In whom ye also are builded together for an habitation of God through the Spirit.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-265",
+    "bookId": "PHP",
+    "chapter": 1,
+    "verse": 21,
+    "text": "કેમ કે મારે માટે જીવવું તે ખ્રિસ્ત અને મરવું તે લાભ છે.",
+    "engText": "For to me to live is Christ, and to die is gain.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-266",
+    "bookId": "COL",
+    "chapter": 3,
+    "verse": 1,
+    "text": "એ માટે જો તમને, ખ્રિસ્તની સાથે સજીવન કરવામાં આવ્યા છે, તો જ્યાં ખ્રિસ્ત, ઈશ્વરને જમણે હાથે બિરાજમાન છે ત્યાંની, એટલે કે ઉપરની બાબતોની શોધો કરો.",
+    "engText": "If ye then be risen with Christ, seek those things which are above, where Christ sitteth on the right hand of God.",
+    "theme": "prayer"
+  },
+  {
+    "id": "dv-267",
+    "bookId": "1TH",
+    "chapter": 3,
+    "verse": 13,
+    "text": "એ સારુ કે જયારે આપણા પ્રભુ ઈસુ પોતાના સર્વ સંતોની સાથે આવે, ત્યારે ઈશ્વરપિતા સમક્ષ તેઓ તમારા હૃદયોને પવિત્રતામાં નિર્દોષ ઠરાવીને દ્રઢ કરે.",
+    "engText": "To the end he may stablish your hearts unblameable in holiness before God, even our Father, at the coming of our Lord Jesus Christ with all his saints.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-268",
+    "bookId": "2TI",
+    "chapter": 2,
+    "verse": 3,
+    "text": "માટે ખ્રિસ્ત ઈસુના સારા સૈનિક તરીકે તું દુઃખ સહન કર.",
+    "engText": "Thou therefore endure hardness, as a good soldier of Jesus Christ.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-269",
+    "bookId": "HEB",
+    "chapter": 10,
+    "verse": 25,
+    "text": "જેમ કેટલાક કરે છે તેમ આપણે એકઠા મળવાનું પડતું ન મૂકીએ, પણ આપણે એકબીજાને ઉત્તેજન આપીએ; અને જેમ જેમ તમે તે દિવસ પાસે આવતો નિહાળો તેમ તેમ તમે વિશેષ પ્રયત્ન કરો.",
+    "engText": "Not forsaking the assembling of ourselves together, as the manner of some is; but exhorting one another: and so much the more, as ye see the day approaching.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-270",
+    "bookId": "JAS",
+    "chapter": 3,
+    "verse": 2,
+    "text": "કેમ કે આપણે ઘણી રીતે ઠોકરો ખાઈએ છીએ; જો કોઈ બોલવામાં ઠોકર નથી ખાતો, તો તે સંપૂર્ણ માણસ છે અને પોતાના આખા શરીરને પણ અંકુશમાં રાખવાને શક્તિમાન છે.",
+    "engText": "For in many things we offend all. If any man offend not in word, the same is a perfect man, and able also to bridle the whole body.",
+    "theme": "guidance"
+  },
+  {
+    "id": "dv-271",
+    "bookId": "1JN",
+    "chapter": 2,
+    "verse": 8,
+    "text": "વળી નવી આજ્ઞા જે તેમનાંમાં તથા તમારામાં સત્ય છે, તે હું તમને લખું છું. કેમ કે અંધકાર જતો રહે છે અને ખરું અજવાળું હમણાં પ્રકાશે છે.",
+    "engText": "Again, a new commandment I write unto you, which thing is true in him and in you: because the darkness is past, and the true light now shineth.",
+    "theme": "guidance"
+  },
+  {
+    "id": "dv-272",
+    "bookId": "PSA",
+    "chapter": 84,
+    "verse": 11,
+    "text": "કારણ કે યહોવાહ ઈશ્વર આપણા સૂર્ય તથા ઢાલ છે; યહોવાહ કૃપા તથા ગૌરવ આપશે; ન્યાયથી વર્તનારને માટે તે કંઈ પણ શ્રેષ્ઠ બાબત બાકી રાખશે નહિ.",
+    "engText": "For the LORD God is a sun and shield: the LORD will give grace and glory: no good thing will he withhold from them that walk uprightly.",
+    "theme": "praise"
+  },
+  {
+    "id": "dv-273",
+    "bookId": "PRO",
+    "chapter": 2,
+    "verse": 21,
+    "text": "કેમ કે પ્રામાણિક માણસો જ દેશમાં ઘર બાંધશે અને પ્રામાણિક માણસો તેમાં વિદ્યમાન રહેશે.",
+    "engText": "For the upright shall dwell in the land, and the perfect shall remain in it.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-274",
+    "bookId": "ISA",
+    "chapter": 26,
+    "verse": 6,
+    "text": "પગથી તે ખૂંદાશે; હા દીનોના પગથી અને જરૂરતમંદોના પગથી તે ખૂંદાશે.",
+    "engText": "The foot shall tread it down, even the feet of the poor, and the steps of the needy.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-275",
+    "bookId": "JER",
+    "chapter": 17,
+    "verse": 12,
+    "text": "પરંતુ અમારા સભાસ્થાનનું સ્થાન તે મહિમાવાન રાજ્યાસન, પ્રથમથી ઊંચું કરેલું સ્થાન છે.",
+    "engText": "A glorious high throne from the beginning is the place of our sanctuary.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-276",
+    "bookId": "MAT",
+    "chapter": 5,
+    "verse": 26,
+    "text": "ખરેખર હું તમને કહું છું કે, તમે પૂરેપૂરો દંડ ચૂકવશો નહિ, ત્યાં સુધી તમે ત્યાંથી નીકળશો નહિ.",
+    "engText": "Verily I say unto thee, Thou shalt by no means come out thence, till thou hast paid the uttermost farthing.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-277",
+    "bookId": "MRK",
+    "chapter": 9,
+    "verse": 37,
+    "text": "‘જે કોઈ મારે નામે આવાં બાળકોમાંના એકનો સ્વીકાર કરે, તે મારો સ્વીકાર કરે છે અને જે કોઈ મારો સ્વીકાર કરે છે તે કેવળ મારો જ નહિ, પણ જેમણે મને મોકલ્યો છે તેમનો સ્વીકાર કરે છે.’”",
+    "engText": "Whosoever shall receive one of such children in my name, receiveth me: and whosoever shall receive me, receiveth not me, but him that sent me.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-278",
+    "bookId": "LUK",
+    "chapter": 10,
+    "verse": 1,
+    "text": "આ બનાવો બન્યા પછી પ્રભુએ બીજા સિત્તેર શિષ્યોને નીમીને જે જે શહેર તથા જગ્યામાં તે પોતે જવાના હતા, તેમાં તેઓમાંના બબ્બેને પોતાની આગળ મોકલ્યા.",
+    "engText": "After these things the LORD appointed other seventy also, and sent them two and two before his face into every city and place, whither he himself would come.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-279",
+    "bookId": "JHN",
+    "chapter": 1,
+    "verse": 15,
+    "text": "યોહાને તેમના વિષે સાક્ષી આપી અને પોકારીને કહ્યું કે, “જેમનાં વિષે મેં કહ્યું હતું કે, તેઓ એ જ છે, ‘જે મારી પાછળ આવે છે તે મારા કરતા પણ મોટો છે, કેમ કે તે મારી અગાઉ હતા.”",
+    "engText": "John bare witness of him, and cried, saying, This was he of whom I spake, He that cometh after me is preferred before me: for he was before me.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-280",
+    "bookId": "ROM",
+    "chapter": 6,
+    "verse": 12,
+    "text": "તે માટે તમે પાપની દુર્વાસનાઓને આધીન થઈને પાપને તમારા મર્ત્ય શરીરમાં રાજ કરવા ન દો.",
+    "engText": "Let not sin therefore reign in your mortal body, that ye should obey it in the lusts thereof.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-281",
+    "bookId": "1CO",
+    "chapter": 10,
+    "verse": 7,
+    "text": "જેમ તેઓમાંના કેટલાક મૂર્તિપૂજક થયા, તેવા તમે ન થાઓ; લખેલું છે કે, લોક ખાવાપીવા બેઠા, અને ઊઠીને નાચવા લાગ્યા.",
+    "engText": "Neither be ye idolaters, as were some of them; as it is written, The people sat down to eat and drink, and rose up to play.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-282",
+    "bookId": "2CO",
+    "chapter": 1,
+    "verse": 24,
+    "text": "અમે તમારા વિશ્વાસ પર સત્તા ચલાવીએ છીએ એમ નહિ, પણ તમારા આનંદમાં સહાય કરનારા છીએ; કેમ કે તમે વિશ્વાસથી દૃઢ રહો છો.",
+    "engText": "Not for that we have dominion over your faith, but are helpers of your joy: for by faith ye stand.",
+    "theme": "faith"
+  },
+  {
+    "id": "dv-283",
+    "bookId": "GAL",
+    "chapter": 5,
+    "verse": 8,
+    "text": "આવું કરવાની સમજ તમને તેડનાર તરફથી અપાતી નથી.",
+    "engText": "This persuasion cometh not of him that calleth you.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-284",
+    "bookId": "EPH",
+    "chapter": 3,
+    "verse": 7,
+    "text": "ઈશ્વરના સામર્થ્યના પરાક્રમથી તથા તેમના આપેલા કૃપાદાન પ્રમાણે, હું આ સુવાર્તાનો સેવક થયેલો છું.",
+    "engText": "Whereof I was made a minister, according to the gift of the grace of God given unto me by the effectual working of his power.",
+    "theme": "strength"
+  },
+  {
+    "id": "dv-285",
+    "bookId": "PHP",
+    "chapter": 1,
+    "verse": 26,
+    "text": "જેથી તમારી પાસે મારા ફરીથી આવવાથી મારા વિષેનો તમારો આનંદ ખ્રિસ્ત ઈસુમાં ઘણો વધી જાય.",
+    "engText": "That your rejoicing may be more abundant in Jesus Christ for me by my coming to you again.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-286",
+    "bookId": "COL",
+    "chapter": 3,
+    "verse": 3,
+    "text": "કેમ કે તમે મરણ પામેલા છો અને તમારું જીવન ખ્રિસ્તની સાથે ઈશ્વરમાં ગુપ્ત રાખવામાં આવેલું છે.",
+    "engText": "For ye are dead, and your life is hid with Christ in God.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-287",
+    "bookId": "1TH",
+    "chapter": 4,
+    "verse": 1,
+    "text": "તો ભાઈઓ, છેવટે, અમે પ્રભુ ઈસુમાં નામે તમને વિનંતી તથા સુબોધ કરીએ છીએ કે, તમારે કેવી રીતે વર્તવું અને ઈશ્વરને પ્રસન્ન કરવા, એ વિષે અમારા તરફથી તમે સાંભળ્યું છે તે પ્રમાણે જેમ તમે ચાલો છો, તેમ જ વધારે અને વધારે ચાલતા રહો.",
+    "engText": "Furthermore then we beseech you, brethren, and exhort you by the Lord Jesus, that as ye have received of us how ye ought to walk and to please God, so ye would abound more and more.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-288",
+    "bookId": "2TI",
+    "chapter": 2,
+    "verse": 4,
+    "text": "યુદ્ધમાં જનાર કોઈ સૈનિક દુનિયાદારીના કામકાજમાં ગૂંથાતો નથી કે, જેથી તે પોતાના ઉપરી અધિકારીને સંતોષ પમાડે.",
+    "engText": "No man that warreth entangleth himself with the affairs of this life; that he may please him who hath chosen him to be a soldier.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-289",
+    "bookId": "HEB",
+    "chapter": 10,
+    "verse": 34,
+    "text": "કેમ કે જેઓ બંધનમાં હતા તેઓ પ્રત્યે તમે કરુણા દર્શાવી અને તમારી સંપત્તિની લૂંટ કરાઈ તેને તમે આનંદથી સહન કર્યું, કેમ કે તમે એ જાણતા હતા, કે તમારે માટે તેના કરતા વધારે યોગ્ય તથા સર્વકાળ રહેનારું ધન સ્વર્ગમાં રાખી મૂકવામાં આવેલું છે.",
+    "engText": "For ye had compassion of me in my bonds, and took joyfully the spoiling of your goods, knowing in yourselves that ye have in heaven a better and an enduring substance.",
+    "theme": "love"
+  },
+  {
+    "id": "dv-290",
+    "bookId": "JAS",
+    "chapter": 3,
+    "verse": 3,
+    "text": "જુઓ, ઘોડા કાબુમાં રહે માટે આપણે તેઓના મુખમાં લગામ નાખીને તેના આખા શરીરને નિયંત્રણમાં રાખીએ છીએ.",
+    "engText": "Behold, we put bits in the horses’ mouths, that they may obey us; and we turn about their whole body.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-291",
+    "bookId": "1JN",
+    "chapter": 2,
+    "verse": 9,
+    "text": "જે કહે છે કે, હું અજવાળામાં છું અને પોતાના ભાઈનો દ્વેષ કરે છે, તે હજી સુધી અંધકારમાં જ છે.",
+    "engText": "He that saith he is in the light, and hateth his brother, is in darkness even until now.",
+    "theme": "guidance"
+  },
+  {
+    "id": "dv-292",
+    "bookId": "PSA",
+    "chapter": 90,
+    "verse": 12,
+    "text": "તમે અમને અમારું જીવન એવી રીતે ગણવાને શીખવો કે જેથી અમને ડહાપણવાળું હૃદય પ્રાપ્ત થાય.",
+    "engText": "So teach us to number our days, that we may apply our hearts unto wisdom.",
+    "theme": "wisdom"
+  },
+  {
+    "id": "dv-293",
+    "bookId": "PRO",
+    "chapter": 3,
+    "verse": 8,
+    "text": "તેથી તારું શરીર તંદુરસ્ત રહેશે અને તારું શરીર તાજગીમાં રહેશે.",
+    "engText": "It shall be health to thy navel, and marrow to thy bones.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-294",
+    "bookId": "ISA",
+    "chapter": 26,
+    "verse": 9,
+    "text": "રાત્રે હું તમારે માટે આતુર બની રહું છું; હા, મારા અંતરાત્માથી આગ્રહપૂર્વક હું તમને શોધીશ. કેમ કે પૃથ્વી પર તમારો ન્યાય આવે છે, ત્યારે જગતના રહેવાસીઓ ન્યાયીપણું શીખે છે.",
+    "engText": "With my soul have I desired thee in the night; yea, with my spirit within me will I seek thee early: for when thy judgments are in the earth, the inhabitants of the world will learn righteousness.",
+    "theme": "prayer"
+  },
+  {
+    "id": "dv-295",
+    "bookId": "MAT",
+    "chapter": 5,
+    "verse": 42,
+    "text": "જે કોઈ તારી પાસે માગે તેને તું આપ અને તારી પાસે જે ઉછીનું લેવા ચાહે, તેનાથી મોં ન ફેરવ.",
+    "engText": "Give to him that asketh thee, and from him that would borrow of thee turn not thou away.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-296",
+    "bookId": "LUK",
+    "chapter": 10,
+    "verse": 11,
+    "text": "તમારા શહેરની ધૂળ જે અમારા પગમાં લાગેલી છે તે પણ તમારી વિરુદ્ધ અમે લૂછી નાખીએ છીએ; તોપણ એટલું જાણો કે ઈશ્વરનું રાજ્ય પાસે આવ્યું છે.",
+    "engText": "Even the very dust of your city, which cleaveth on us, we do wipe off against you: notwithstanding be ye sure of this, that the kingdom of God is come nigh unto you.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-297",
+    "bookId": "JHN",
+    "chapter": 1,
+    "verse": 23,
+    "text": "તેણે કહ્યું, “યશાયા પ્રબોધકે જે કહ્યું હતું કે “અરણ્યમાં પોકારનારની એવી વાણી કે, ‘પ્રભુનો માર્ગ તૈયાર કરો, તેમના રસ્તા સીધા કરો.’”",
+    "engText": "He said, I am the voice of one crying in the wilderness, Make straight the way of the Lord, as said the prophet Esaias.",
+    "theme": "guidance"
+  },
+  {
+    "id": "dv-298",
+    "bookId": "ROM",
+    "chapter": 6,
+    "verse": 15,
+    "text": "તો શું, આપણે નિયમશાસ્ત્રને નહિ, પણ કૃપાને આધીન છીએ, તેથી શું પાપ કર્યા કરીએ? ના, એવું ન થાઓ.",
+    "engText": "What then? shall we sin, because we are not under the law, but under grace? God forbid.",
+    "theme": "grace"
+  },
+  {
+    "id": "dv-299",
+    "bookId": "1CO",
+    "chapter": 10,
+    "verse": 15,
+    "text": "તમને સમજુ માણસો સમજીને, હું એ તમને કહું છું, તમે મારી વાતનો વિચાર કરો.",
+    "engText": "I speak as to wise men; judge ye what I say.",
+    "theme": "wisdom"
+  },
+  {
+    "id": "dv-300",
+    "bookId": "2CO",
+    "chapter": 3,
+    "verse": 1,
+    "text": "શું અમે ફરી પોતાની પ્રશંસા કરીએ છીએ? કે શું જેમ બીજા કેટલાકને તેમ, અમને તમારા ઉપર કે તમારી પાસેથી, ભલામણના પત્રો જોઈએ છે?",
+    "engText": "Do we begin again to commend ourselves? or need we, as some others, epistles of commendation to you, or letters of commendation from you?",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-301",
+    "bookId": "GAL",
+    "chapter": 5,
+    "verse": 9,
+    "text": "એક સડેલી કેરી બધી કેરીઓને બગાડે છે. થોડું ખમીર સમગ્ર કણકને ફુલાવે છે.",
+    "engText": "A little leaven leaveneth the whole lump.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-302",
+    "bookId": "EPH",
+    "chapter": 3,
+    "verse": 12,
+    "text": "તેઓ ખ્રિસ્ત ઈસુ માં તેમના પરના વિશ્વાસથી આપણને હિંમત તથા ભરોસાસહિત પ્રવેશ છે.",
+    "engText": "In whom we have boldness and access with confidence by the faith of him.",
+    "theme": "faith"
+  },
+  {
+    "id": "dv-303",
+    "bookId": "PHP",
+    "chapter": 2,
+    "verse": 2,
+    "text": "તો મારો આનંદ એવી રીતે સંપૂર્ણ કરો કે, તમે એક જ મનના થાઓ, એક સરખો પ્રેમ રાખો, એક જીવના તથા એક હૃદયના થાઓ.",
+    "engText": "Fulfil ye my joy, that ye be likeminded, having the same love, being of one accord, of one mind.",
+    "theme": "love"
+  },
+  {
+    "id": "dv-304",
+    "bookId": "COL",
+    "chapter": 3,
+    "verse": 4,
+    "text": "ખ્રિસ્ત જે આપણું જીવન છે, તે જયારે પ્રગટ થશે ત્યારે તમે પણ તેમની સાથે મહિમામાં પ્રગટ થશો.",
+    "engText": "When Christ, who is our life, shall appear, then shall ye also appear with him in glory.",
+    "theme": "praise"
+  },
+  {
+    "id": "dv-305",
+    "bookId": "1TH",
+    "chapter": 4,
+    "verse": 2,
+    "text": "કેમ કે અમે પ્રભુ ઈસુ તરફથી તમને કઈ કઈ આજ્ઞાઓ આપી તે તમે જાણો છો.",
+    "engText": "For ye know what commandments we gave you by the Lord Jesus.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-306",
+    "bookId": "HEB",
+    "chapter": 10,
+    "verse": 37,
+    "text": "કેમ કે જે આવવાના છે, તે તદ્દન થોડીવારમાં જ આવશે અને વિલંબ કરશે નહિ.",
+    "engText": "For yet a little while, and he that shall come will come, and will not tarry.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-307",
+    "bookId": "JAS",
+    "chapter": 3,
+    "verse": 4,
+    "text": "વહાણો પણ કેટલા બધાં મોટાં હોય છે, તેઓ ભયંકર પવનથી ધકેલાય છે, તોપણ બહુ નાના સુકાનથી સુકાનીની મરજી હોય તે તરફ તેઓને ચલાવવામાં આવે છે.",
+    "engText": "Behold also the ships, which though they be so great, and are driven of fierce winds, yet are they turned about with a very small helm, whithersoever the governor listeth.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-308",
+    "bookId": "1JN",
+    "chapter": 2,
+    "verse": 10,
+    "text": "જે પોતાના ભાઈ પર પ્રેમ કરે છે, તે અજવાળામાં રહે છે અને તેનામાં કશું ઠોકરરૂપ નથી.",
+    "engText": "He that loveth his brother abideth in the light, and there is none occasion of stumbling in him.",
+    "theme": "guidance"
+  },
+  {
+    "id": "dv-309",
+    "bookId": "PSA",
+    "chapter": 91,
+    "verse": 1,
+    "text": "પરાત્પર ઈશ્વરના આશ્રયસ્થાનમાં જે વસે છે, તે સર્વસમર્થની છાયામાં રહેશે.",
+    "engText": "He that dwelleth in the secret place of the most High shall abide under the shadow of the Almighty.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-310",
+    "bookId": "PRO",
+    "chapter": 3,
+    "verse": 14,
+    "text": "કેમ કે તેનો વેપાર ચાંદીના વેપાર કરતાં અને તેનો વળતર ચોખ્ખા સોનાના વળતર કરતાં શ્રેષ્ઠ છે.",
+    "engText": "For the merchandise of it is better than the merchandise of silver, and the gain thereof than fine gold.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-311",
+    "bookId": "ISA",
+    "chapter": 26,
+    "verse": 15,
+    "text": "તમે દેશની પ્રજા વધારી છે, હે યહોવાહ, તમે પ્રજા વધારી છે; તમારો મહિમા પ્રગટ કર્યો છે; તમે પૃથ્વીનાં છેડા સુધી સર્વ સીમાઓ વિસ્તારી છે.",
+    "engText": "Thou hast increased the nation, O LORD, thou hast increased the nation: thou art glorified: thou hadst removed it far unto all the ends of the earth.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-312",
+    "bookId": "MAT",
+    "chapter": 5,
+    "verse": 46,
+    "text": "કેમ કે જેઓ તમારા પર પ્રેમ કરે છે, તેઓ પર જો તમે પ્રેમ કરો છો, તો તમને શો બદલો મળે? દાણીઓ પણ શું એમ નથી કરતા?",
+    "engText": "For if ye love them which love you, what reward have ye? do not even the publicans the same?",
+    "theme": "love"
+  },
+  {
+    "id": "dv-313",
+    "bookId": "JHN",
+    "chapter": 1,
+    "verse": 29,
+    "text": "બીજે દિવસે તે પોતાની પાસે ઈસુને આવતા જોઈને કહે છે કે, “જુઓ, ઈશ્વરનું હલવાન, જે માનવજગતનું પાપ દૂર કરે છે!",
+    "engText": "The next day John seeth Jesus coming unto him, and saith, Behold the Lamb of God, which taketh away the sin of the world.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-314",
+    "bookId": "ROM",
+    "chapter": 6,
+    "verse": 21,
+    "text": "તો જે ખરાબ કામોથી તમે હમણાં શરમાઓ છો, તેનાથી તમને તે વખતે શું ફળ હતું? કેમ કે તે કામોનું પરિણામ મૃત્યુ છે.",
+    "engText": "What fruit had ye then in those things whereof ye are now ashamed? for the end of those things is death.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-315",
+    "bookId": "1CO",
+    "chapter": 10,
+    "verse": 18,
+    "text": "જેઓ જાતિએ ઇઝરાયલી છે તેમને જુઓ; શું યજ્ઞ બલિદાનો ખાનારા યજ્ઞવેદીના સહભાગી નથી?",
+    "engText": "Behold Israel after the flesh: are not they which eat of the sacrifices partakers of the altar?",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-316",
+    "bookId": "2CO",
+    "chapter": 3,
+    "verse": 8,
+    "text": "તો તે કરતાં આત્માની સેવા વધતી મહિમાવાન કેમ ન હોય?",
+    "engText": "How shall not the ministration of the spirit be rather glorious?",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-317",
+    "bookId": "EPH",
+    "chapter": 3,
+    "verse": 21,
+    "text": "તેમને ઈશ્વરને ખ્રિસ્ત ઈસુમાં તથા વિશ્વાસી સમુદાયમાં સર્વકાળ પેઢી દરપેઢી મહિમા હો. આમીન.",
+    "engText": "Unto him be glory in the church by Christ Jesus throughout all ages, world without end. Amen.",
+    "theme": "praise"
+  },
+  {
+    "id": "dv-318",
+    "bookId": "PHP",
+    "chapter": 2,
+    "verse": 4,
+    "text": "તમે દરેક માત્ર પોતાના હિત પર જ નહિ, પણ બીજાઓનાં હિત પર પણ લક્ષ રાખો.",
+    "engText": "Look not every man on his own things, but every man also on the things of others.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-319",
+    "bookId": "HEB",
+    "chapter": 11,
+    "verse": 4,
+    "text": "વિશ્વાસથી હાબેલે કાઈનના કરતાં વધારે સારુ બલિદાન ઈશ્વરને ચઢાવ્યું, તેથી તે ન્યાયી છે, એમ તેના સંબંધી સાક્ષી આપવામાં આવી, કેમ કે ઈશ્વરે તેનાં અર્પણો સંબંધી સાક્ષી આપી; અને તેથી તે મૃત્યુ પામેલો હોવા છતાં પણ હજી બોલે છે.",
+    "engText": "By faith Abel offered unto God a more excellent sacrifice than Cain, by which he obtained witness that he was righteous, God testifying of his gifts: and by it he being dead yet speaketh.",
+    "theme": "faith"
+  },
+  {
+    "id": "dv-320",
+    "bookId": "PSA",
+    "chapter": 91,
+    "verse": 2,
+    "text": "હું યહોવાહ વિષે કહીશ કે, \"તે મારા આશ્રય અને ગઢ છે, એ જ મારા ઈશ્વર છે, તેમના પર હું ભરોસો રાખું છું.\"",
+    "engText": "I will say of the LORD, He is my refuge and my fortress: my God; in him will I trust.",
+    "theme": "faith"
+  },
+  {
+    "id": "dv-321",
+    "bookId": "PRO",
+    "chapter": 3,
+    "verse": 17,
+    "text": "તેના માર્ગો સુખદાયક અને તેના બધા રસ્તા શાંતિપૂર્ણ છે.",
+    "engText": "Her ways are ways of pleasantness, and all her paths are peace.",
+    "theme": "peace"
+  },
+  {
+    "id": "dv-322",
+    "bookId": "ISA",
+    "chapter": 26,
+    "verse": 18,
+    "text": "અમે ગર્ભ ધર્યો હતો, અમે પ્રસવ પીડામાં હતા, પણ અમે જાણે વાયુને જન્મ આપ્યો છે. પૃથ્વીનો ઉદ્ધાર અમારાથી થયો નથી અને દુનિયાના રહેવાસીઓ પડ્યા નથી.",
+    "engText": "We have been with child, we have been in pain, we have as it were brought forth wind; we have not wrought any deliverance in the earth; neither have the inhabitants of the world fallen.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-323",
+    "bookId": "MAT",
+    "chapter": 6,
+    "verse": 4,
+    "text": "એ માટે કે તમારા દાનધર્મ ગુપ્તમાં થાય; ગુપ્તમાં જોનાર તમારા પિતા તમને બદલો આપશે.",
+    "engText": "That thine alms may be in secret: and thy Father which seeth in secret himself shall reward thee openly.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-324",
+    "bookId": "JHN",
+    "chapter": 1,
+    "verse": 40,
+    "text": "જે બે શિષ્યો યોહાનનું બોલવું સાંભળીને તેમની પાછળ ગયા હતા, તેઓમાંનો એક સિમોન પિતરનો ભાઈ આન્દ્રિયા હતો.",
+    "engText": "One of the two which heard John speak, and followed him, was Andrew, Simon Peter’s brother.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-325",
+    "bookId": "ROM",
+    "chapter": 8,
+    "verse": 4,
+    "text": "કે જેથી આપણામાં, એટલે દેહ પ્રમાણે નહિ પણ આત્મા પ્રમાણે ચાલનારાંમાં, નિયમશાસ્ત્રની જરૂરિયાત પરિપૂર્ણ થાય.",
+    "engText": "That the righteousness of the law might be fulfilled in us, who walk not after the flesh, but after the Spirit.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-326",
+    "bookId": "1CO",
+    "chapter": 10,
+    "verse": 22,
+    "text": "તો શું આપણે પ્રભુને ચીડવીએ છીએ? શું આપણે તેમના કરતાં વધારે બળવાન છીએ?",
+    "engText": "Do we provoke the Lord to jealousy? are we stronger than he?",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-327",
+    "bookId": "2CO",
+    "chapter": 3,
+    "verse": 9,
+    "text": "કેમ કે જો દંડાજ્ઞાની સેવાનો મહિમા હતો, તો ન્યાયીપણાની સેવા મહિમામાં કેટલી બધી અધિક છે!",
+    "engText": "For if the ministration of condemnation be glory, much more doth the ministration of righteousness exceed in glory.",
+    "theme": "praise"
+  },
+  {
+    "id": "dv-328",
+    "bookId": "PHP",
+    "chapter": 2,
+    "verse": 13,
+    "text": "કેમ કે જે પોતાની પ્રસન્નતા પ્રમાણે તમારામાં ઇચ્છવાની તથા પ્રયત્ન કરવાની પ્રેરણા આપે છે, તે તો ઈશ્વર છે.",
+    "engText": "For it is God which worketh in you both to will and to do of his good pleasure.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-329",
+    "bookId": "HEB",
+    "chapter": 11,
+    "verse": 8,
+    "text": "ઇબ્રાહિમ જે જગ્યા વારસામાં પામવાનો હતો, તેમાં જવાને તેડું પામીને આજ્ઞાધીન થયો, એટલે પોતે ક્યાં જાય છે, એ ન જાણ્યાં છતાં વિશ્વાસથી તે રવાના થયો.",
+    "engText": "By faith Abraham, when he was called to go out into a place which he should after receive for an inheritance, obeyed; and he went out, not knowing whither he went.",
+    "theme": "faith"
+  },
+  {
+    "id": "dv-330",
+    "bookId": "PSA",
+    "chapter": 100,
+    "verse": 4,
+    "text": "આભારસ્તુતિ સાથે તેમના દ્વારમાં પ્રવેશો અને સ્તવન કરતાં તેમના આંગણામાં આવો. આભાર માનીને તેમના નામની પ્રશંસા કરો.",
+    "engText": "Enter into his gates with thanksgiving, and into his courts with praise: be thankful unto him, and bless his name.",
+    "theme": "praise"
+  },
+  {
+    "id": "dv-331",
+    "bookId": "PRO",
+    "chapter": 3,
+    "verse": 20,
+    "text": "તેમના ડહાપણને પ્રતાપે ઊંડાણમાંથી પાણીનાં ઝરણાં ફૂટી નીકળ્યાં અને વાદળોમાંથી ઝાકળ ટપકે છે.",
+    "engText": "By his knowledge the depths are broken up, and the clouds drop down the dew.",
+    "theme": "wisdom"
+  },
+  {
+    "id": "dv-332",
+    "bookId": "ISA",
+    "chapter": 30,
+    "verse": 2,
+    "text": "તેઓ મને પૂછયા વિના મિસરમાં ચાલ્યા જાય છે. તેઓ ફારુનથી રક્ષણ મેળવવા અને મિસરની છાયામાં શરણ શોધે છે.",
+    "engText": "That walk to go down into Egypt, and have not asked at my mouth; to strengthen themselves in the strength of Pharaoh, and to trust in the shadow of Egypt!",
+    "theme": "strength"
+  },
+  {
+    "id": "dv-333",
+    "bookId": "MAT",
+    "chapter": 6,
+    "verse": 10,
+    "text": "તમારું રાજ્ય આવો. જેમ સ્વર્ગમાં તેમ પૃથ્વી પર તમારી ઇચ્છા પૂરી થાઓ.",
+    "engText": "Thy kingdom come. Thy will be done in earth, as it is in heaven.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-334",
+    "bookId": "JHN",
+    "chapter": 1,
+    "verse": 45,
+    "text": "ફિલિપે નથાનિયેલને મળીને કહ્યું કે, ‘નિયમશાસ્ત્રમાં જેમનાં સંબંધી મૂસાએ તથા પ્રબોધકોએ લખેલું છે તેઓ, એટલે નાસરેથના ઈસુ, યૂસફના દીકરા, અમને મળ્યા છે.’”",
+    "engText": "Philip findeth Nathanael, and saith unto him, We have found him, of whom Moses in the law, and the prophets, did write, Jesus of Nazareth, the son of Joseph.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-335",
+    "bookId": "ROM",
+    "chapter": 8,
+    "verse": 13,
+    "text": "કેમ કે જો તમે દેહ પ્રમાણે જીવો તો મરશો જ; પણ જો તમે આત્માથી શરીરનાં કામોને મારી નાખો તો જીવશો.",
+    "engText": "For if ye live after the flesh, ye shall die: but if ye through the Spirit do mortify the deeds of the body, ye shall live.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-336",
+    "bookId": "PHP",
+    "chapter": 2,
+    "verse": 16,
+    "text": "જેથી ખ્રિસ્તનાં સમયમાં મને ગર્વ કરવાનું એવું કારણ મળે કે હું નિરર્થક દોડ્યો નથી અને મેં વ્યર્થ શ્રમ કર્યો નથી.",
+    "engText": "Holding forth the word of life; that I may rejoice in the day of Christ, that I have not run in vain, neither laboured in vain.",
+    "theme": "guidance"
+  },
+  {
+    "id": "dv-337",
+    "bookId": "HEB",
+    "chapter": 11,
+    "verse": 13,
+    "text": "એ સઘળાં વિશ્વાસમાં મૃત્યુ પામ્યા તેઓને વચનોનાં ફળ મળ્યા નહિ, પણ દૂરથી તે નિહાળીને તેમણે અભિવાદન કર્યા અને પોતા વિષે કબૂલ કર્યું છે કે અમે પૃથ્વી પર પરદેશી તથા મુસાફર છીએ.",
+    "engText": "These all died in faith, not having received the promises, but having seen them afar off, and were persuaded of them, and embraced them, and confessed that they were strangers and pilgrims on the earth.",
+    "theme": "faith"
+  },
+  {
+    "id": "dv-338",
+    "bookId": "PSA",
+    "chapter": 103,
+    "verse": 2,
+    "text": "હે મારા આત્મા, યહોવાહને સ્તુત્ય માન, અને તેમના સર્વ ઉપકારો તું ભૂલી ન જા.",
+    "engText": "Bless the LORD, O my soul, and forget not all his benefits:",
+    "theme": "praise"
+  },
+  {
+    "id": "dv-339",
+    "bookId": "PRO",
+    "chapter": 3,
+    "verse": 27,
+    "text": "હિત કરવાની શક્તિ તારા હાથમાં હોય તો જેને માટે તે ઘટિત હોય તેનું હિત કરવામાં પાછો ન પડ.",
+    "engText": "Withhold not good from them to whom it is due, when it is in the power of thine hand to do it.",
+    "theme": "strength"
+  },
+  {
+    "id": "dv-340",
+    "bookId": "ISA",
+    "chapter": 30,
+    "verse": 7,
+    "text": "પણ મિસરની સહાય વ્યર્થ છે; તે માટે મેં તેનું નામ બેસી રહેનારી રાહાબ પાડ્યું છે.",
+    "engText": "For the Egyptians shall help in vain, and to no purpose: therefore have I cried concerning this, Their strength is to sit still.",
+    "theme": "peace"
+  },
+  {
+    "id": "dv-341",
+    "bookId": "MAT",
+    "chapter": 6,
+    "verse": 22,
+    "text": "શરીરનો દીવો તે આંખ છે. એ માટે જો તમારી દ્રષ્ટિ સારી હોય, તો તમારું આખું શરીર પ્રકાશે ભરેલું થશે.",
+    "engText": "The light of the body is the eye: if therefore thine eye be single, thy whole body shall be full of light.",
+    "theme": "guidance"
+  },
+  {
+    "id": "dv-342",
+    "bookId": "JHN",
+    "chapter": 1,
+    "verse": 49,
+    "text": "નથાનિયેલે તેમને જવાબ આપ્યો, ‘ગુરુજી, તમે ઈશ્વરના દીકરા છો; તમે ઇઝરાયલના રાજા છો.’”",
+    "engText": "Nathanael answered and saith unto him, Rabbi, thou art the Son of God; thou art the King of Israel.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-343",
+    "bookId": "ROM",
+    "chapter": 8,
+    "verse": 18,
+    "text": "કેમ કે હું માનું છું કે, જે મહિમા આપણને પ્રગટ થનાર છે તેની સાથે વર્તમાન સમયનાં દુઃખો સરખાવવા યોગ્ય નથી.",
+    "engText": "For I reckon that the sufferings of this present time are not worthy to be compared with the glory which shall be revealed in us.",
+    "theme": "praise"
+  },
+  {
+    "id": "dv-344",
+    "bookId": "PSA",
+    "chapter": 118,
+    "verse": 24,
+    "text": "આ દિવસ યહોવાહે આપણને આપ્યો છે; તેમાં આપણે આનંદોત્સવ કરીએ.",
+    "engText": "This is the day which the LORD hath made; we will rejoice and be glad in it.",
+    "theme": "joy"
+  },
+  {
+    "id": "dv-345",
+    "bookId": "ISA",
+    "chapter": 30,
+    "verse": 17,
+    "text": "એકની ધમકીથી એક હજાર નાસી જશે; પાંચની ધમકીથી તમે બધા નાસી જશો અને તમે માત્ર પર્વત પરના ધ્વજદંડ જેવા અને ડુંગર પર નિશાનના જેવા થોડા જ રહી જશો.\"",
+    "engText": "One thousand shall flee at the rebuke of one; at the rebuke of five shall ye flee: till ye be left as a beacon upon the top of a mountain, and as an ensign on an hill.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-346",
+    "bookId": "JHN",
+    "chapter": 3,
+    "verse": 3,
+    "text": "ઈસુએ તેને જવાબ આપ્યો કે, ‘હું તને નિશ્ચે કહું છું કે, જો કોઈ મનુષ્ય નવો જન્મ પામ્યું ન હોય, તો તે ઈશ્વરનું રાજ્ય જોઈ શકતું નથી.’”",
+    "engText": "Jesus answered and said unto him, Verily, verily, I say unto thee, Except a man be born again, he cannot see the kingdom of God.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-347",
+    "bookId": "ROM",
+    "chapter": 8,
+    "verse": 24,
+    "text": "કેમ કે આપણે આશાથી ઉદ્ધાર પામ્યા છીએ, પણ જે આશા દૃશ્ય હોય તે આશા નથી; કેમ કે કોઈ મનુષ્ય પોતે જે જુએ છે તેની આશા કેવી રીતે કરે?",
+    "engText": "For we are saved by hope: but hope that is seen is not hope: for what a man seeth, why doth he yet hope for?",
+    "theme": "hope"
+  },
+  {
+    "id": "dv-348",
+    "bookId": "PSA",
+    "chapter": 121,
+    "verse": 1,
+    "text": "હું પર્વતો તરફ મારી આંખો ઊંચી કરીશ. મને ક્યાંથી સહાય મળે?",
+    "engText": "I will lift up mine eyes unto the hills, from whence cometh my help.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-349",
+    "bookId": "JHN",
+    "chapter": 3,
+    "verse": 6,
+    "text": "જે મનુષ્યદેહથી જન્મેલું છે તે મનુષ્યદેહ છે; અને જે પવિત્ર આત્માથી જન્મેલું છે તે આત્મા છે.",
+    "engText": "That which is born of the flesh is flesh; and that which is born of the Spirit is spirit.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-350",
+    "bookId": "ROM",
+    "chapter": 8,
+    "verse": 32,
+    "text": "જેમણે પોતાના જ દીકરાને આપણા સર્વને માટે સોંપી દીધો, તેઓ કૃપા કરીને આપણને તેમની સાથે બધુંએ કેમ નહિ આપશે?",
+    "engText": "He that spared not his own Son, but delivered him up for us all, how shall he not with him also freely give us all things?",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-351",
+    "bookId": "PSA",
+    "chapter": 121,
+    "verse": 2,
+    "text": "જે યહોવાહે આકાશ તથા પૃથ્વી ઉત્પન્ન કર્યાં છે, તેમની તરફથી મને સહાય મળે છે.",
+    "engText": "My help cometh from the LORD, which made heaven and earth.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-352",
+    "bookId": "PSA",
+    "chapter": 139,
+    "verse": 14,
+    "text": "હું તમારો આભાર માનીશ, કેમ કે તમારાં કાર્યો અદ્દભુત અને આશ્ચર્યજનક છે. તમે મારા જીવન વિષે સઘળું જાણો છો.",
+    "engText": "I will praise thee; for I am fearfully and wonderfully made: marvellous are thy works; and that my soul knoweth right well.",
+    "theme": "praise"
+  },
+  {
+    "id": "dv-353",
+    "bookId": "PSA",
+    "chapter": 143,
+    "verse": 8,
+    "text": "મને સવારે તમારી કૃપા અનુભવવા દો; કારણ કે હું તમારા પર ભરોસો રાખું છું. જે માર્ગે મારે ચાલવું જોઈએ તે મને બતાવો, કારણ કે હું મારું જીવન તમારા હાથોમાં મૂકું છું.",
+    "engText": "Cause me to hear thy lovingkindness in the morning; for in thee do I trust: cause me to know the way wherein I should walk; for I lift up my soul unto thee.",
+    "theme": "faith"
+  },
+  {
+    "id": "dv-354",
+    "bookId": "PSA",
+    "chapter": 145,
+    "verse": 18,
+    "text": "જેઓ પ્રામાણિકપણે તેમને મદદ માટે પોકારે છે, તેઓની સાથે યહોવાહ રહે છે.",
+    "engText": "The LORD is nigh unto all them that call upon him, to all that call upon him in truth.",
+    "theme": "prayer"
+  },
+  {
+    "id": "dv-355",
+    "bookId": "PSA",
+    "chapter": 147,
+    "verse": 3,
+    "text": "હૃદયભંગ થયેલાઓને તે સાજા કરે છે અને તે તેઓના ઘા રુઝવે છે.",
+    "engText": "He healeth the broken in heart, and bindeth up their wounds.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-356",
+    "bookId": "PSA",
+    "chapter": 2,
+    "verse": 1,
+    "text": "વિદેશીઓ શા માટે તોફાન કરે છે? અને લોકો શા માટે વ્યર્થ યોજનાઓ કરે છે?",
+    "engText": "Why do the heathen rage, and the people imagine a vain thing?",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-357",
+    "bookId": "PSA",
+    "chapter": 2,
+    "verse": 7,
+    "text": "હું તો એ યહોવાહના નિયમો જાહેર કરીશ. તેમણે મને કહ્યું, \"તું મારો પુત્ર છે! આજે મેં તને જન્મ આપ્યો છે.",
+    "engText": "I will declare the decree: the LORD hath said unto me, Thou art my Son; this day have I begotten thee.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-358",
+    "bookId": "PSA",
+    "chapter": 2,
+    "verse": 10,
+    "text": "તેથી હવે, રાજાઓ, તમે સમજો; ઓ પૃથ્વીના અધિકારીઓ, તમે શિખામણ લો.",
+    "engText": "Be wise now therefore, O ye kings: be instructed, ye judges of the earth.",
+    "theme": "wisdom"
+  },
+  {
+    "id": "dv-359",
+    "bookId": "PSA",
+    "chapter": 3,
+    "verse": 2,
+    "text": "ઘણા મારા વિષે કહે છે, \"ઈશ્વર તરફથી તેને કોઈ મદદ મળશે નહિ.\" સેલાહ",
+    "engText": "Many there be which say of my soul, There is no help for him in God. Selah.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-360",
+    "bookId": "PSA",
+    "chapter": 3,
+    "verse": 6,
+    "text": "જે હજારો લોકોએ મને ઘેરી લીધો છે તેઓથી હું બીશ નહિ.",
+    "engText": "I will not be afraid of ten thousands of people, that have set themselves against me round about.",
+    "theme": "strength"
+  },
+  {
+    "id": "dv-361",
+    "bookId": "PSA",
+    "chapter": 4,
+    "verse": 2,
+    "text": "હે મનુષ્યો, તમે ક્યાં સુધી મારા ગૌરવનું અપમાન કરશો? તમે ક્યાં સુધી વ્યર્થતા ઇચ્છશો અને જૂઠાણું ચલાવશો? સેલાહ",
+    "engText": "O ye sons of men, how long will ye turn my glory into shame? how long will ye love vanity, and seek after leasing? Selah.",
+    "theme": "love"
+  },
+  {
+    "id": "dv-362",
+    "bookId": "PSA",
+    "chapter": 4,
+    "verse": 6,
+    "text": "ઘણા કહે છે, \"કોણ અમને કંઈક સારું બતાવશે?\" યહોવાહ, તમારા મુખનો પ્રકાશ અમારા પર પાડો.",
+    "engText": "There be many that say, Who will shew us any good? LORD, lift thou up the light of thy countenance upon us.",
+    "theme": "guidance"
+  },
+  {
+    "id": "dv-363",
+    "bookId": "PSA",
+    "chapter": 5,
+    "verse": 1,
+    "text": "હે યહોવાહ, મારા બોલવા પર કાન ધરો; મારા ચિંતન પર લક્ષ આપો.",
+    "engText": "Give ear to my words, O LORD, consider my meditation.",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-364",
+    "bookId": "PSA",
+    "chapter": 5,
+    "verse": 12,
+    "text": "કેમ કે, હે યહોવાહ, તમે ન્યાયીને આશીર્વાદ આપશો; તમે ઢાલથી તેમ મહેરબાનીથી તેને ઘેરી લેશો.",
+    "engText": "For thou, LORD, wilt bless the righteous; with favour wilt thou compass him as with a shield.",
+    "theme": "praise"
+  },
+  {
+    "id": "dv-365",
+    "bookId": "PSA",
+    "chapter": 6,
+    "verse": 3,
+    "text": "મારો જીવ પણ બહુ મૂંઝાયો છે. પણ, હે યહોવાહ, તે ક્યાં સુધી?",
+    "engText": "My soul is also sore vexed: but thou, O LORD, how long?",
+    "theme": "protection"
+  },
+  {
+    "id": "dv-366",
+    "bookId": "PSA",
+    "chapter": 6,
+    "verse": 6,
+    "text": "હું નિસાસા નાખીને થાકી ગયો છું. દરરોજ રાત્રે હું મારા આંસુઓથી પલંગને પલાળું છું; હું આંસુઓથી મારા બિછાનાને ભીંજવું છું.",
+    "engText": "I am weary with my groaning; all the night make I my bed to swim; I water my couch with my tears.",
+    "theme": "protection"
+  }
+]

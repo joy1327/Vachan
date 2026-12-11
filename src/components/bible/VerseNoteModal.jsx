@@ -6,7 +6,7 @@ import { useLanguage } from '../../context/LanguageContext';
 
 export const VerseNoteModal = ({ isOpen, onClose, verse, book, chapter }) => {
   const { getNoteForVerse, saveNote, deleteNote } = useBible();
-  const { isEnglish } = useLanguage();
+  const { isEnglish, t } = useLanguage();
   const [noteContent, setNoteContent] = useState('');
 
   const currentExistingNote = verse ? getNoteForVerse(book?.id, chapter, verse.verse) : null;
@@ -63,6 +63,7 @@ export const VerseNoteModal = ({ isOpen, onClose, verse, book, chapter }) => {
       onClick={onClose}
       role="dialog"
       aria-modal="true"
+      aria-labelledby="verse-note-modal-title"
     >
       <div
         onClick={(e) => e.stopPropagation()}
@@ -72,23 +73,25 @@ export const VerseNoteModal = ({ isOpen, onClose, verse, book, chapter }) => {
         <div className="p-4 sm:p-5 border-b border-stone-200/80 dark:border-darkBg-border flex items-center justify-between bg-ivory/70 dark:bg-darkBg-surface shrink-0">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-forest dark:bg-forest-light text-gold flex items-center justify-center shadow-xs border border-gold/30">
-              <FileText className="w-5 h-5" />
+              <FileText className="w-5 h-5" aria-hidden="true" />
             </div>
             <div>
-              <h3 className="font-bold text-forest-deep dark:text-ivory leading-tight">
-                {isEnglish ? 'Personal Study Reflection & Note' : 'અંગત અભ્યાસ નોંધ ઉમેરો'}
+              <h3 id="verse-note-modal-title" className="font-bold text-forest-deep dark:text-ivory leading-tight">
+                {t('reader.noteModalTitle')}
               </h3>
-              <p className="text-xs text-vachanText-secondary dark:text-gray-400 font-sans">
+              <p className="text-xs text-vachanText-secondary dark:text-darkBg-muted font-sans">
                 {displayName} {chapter}:{verse.verse}
               </p>
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-lg hover:bg-stone-200/70 dark:hover:bg-darkBg transition-colors flex items-center justify-center"
-            aria-label="Close Note Dialog"
+            className="w-10 h-10 rounded-xl hover:bg-stone-200/70 dark:hover:bg-darkBg transition-colors flex items-center justify-center"
+            title={t('common.close')}
+            aria-label={t('common.close')}
           >
-            <X className="w-5 h-5 text-vachanText-secondary" />
+            <X className="w-5 h-5 text-vachanText-secondary" aria-hidden="true" />
           </button>
         </div>
 
@@ -105,24 +108,21 @@ export const VerseNoteModal = ({ isOpen, onClose, verse, book, chapter }) => {
 
           {/* Note Input */}
           <div>
-            <label className="block text-xs font-bold text-vachanText-main dark:text-gray-300 mb-1.5">
-              {isEnglish ? 'Your Reflection & Notes:' : 'તમારા વિચારો અને આત્મિક મનન (Personal Note):'}
+            <label htmlFor="verse-note-textarea" className="block text-xs font-bold text-vachanText-main dark:text-gray-300 mb-1.5">
+              {t('reader.noteInputLabel')}
             </label>
             <textarea
+              id="verse-note-textarea"
               rows={4}
               value={noteContent}
               onChange={(e) => setNoteContent(e.target.value)}
-              placeholder={
-                isEnglish
-                  ? 'What did the Lord speak to you through this scripture? Write your prayer or insight here...'
-                  : 'આ કલમમાંથી ઈશ્વરે તમને શું શીખવ્યું? તમારી પ્રાર્થના કે વિચાર અહીં લખો...'
-              }
-              className="w-full p-3.5 rounded-2xl border border-stone-200/80 dark:border-darkBg-border bg-stone-50 dark:bg-darkBg text-vachanText-main dark:text-white placeholder:text-vachanText-muted text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-gold"
+              placeholder={t('reader.noteInputPlaceholder')}
+              className="w-full p-3.5 rounded-2xl border border-stone-200/80 dark:border-darkBg-border bg-stone-50 dark:bg-darkBg text-vachanText-main dark:text-white placeholder:text-vachanText-muted text-base sm:text-sm focus:ring-2 focus:ring-gold"
             />
           </div>
 
           <div className="text-[11px] text-vachanText-muted dark:text-gray-400">
-            * {isEnglish ? 'Notes are stored privately inside your browser LocalStorage.' : 'તમારી નોંધો તમારા બ્રાઉઝરના સ્થાનિક સ્ટોરેજમાં સુરક્ષિત રહે છે.'}
+            * {t('reader.notePrivacy')}
           </div>
         </div>
 
@@ -130,11 +130,12 @@ export const VerseNoteModal = ({ isOpen, onClose, verse, book, chapter }) => {
         <div className="p-4 border-t border-stone-200/80 dark:border-darkBg-border bg-stone-50 dark:bg-darkBg-surface flex items-center justify-between shrink-0">
           {currentExistingNote ? (
             <button
+              type="button"
               onClick={handleDelete}
               className="px-4 py-2 rounded-xl text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 text-xs font-bold transition-colors flex items-center gap-1.5"
             >
-              <Trash2 className="w-4 h-4" />
-              <span>{isEnglish ? 'Delete Note' : 'નોંધ કાઢી નાખો'}</span>
+              <Trash2 className="w-4 h-4" aria-hidden="true" />
+              <span>{t('reader.deleteNote')}</span>
             </button>
           ) : (
             <div />
@@ -142,17 +143,20 @@ export const VerseNoteModal = ({ isOpen, onClose, verse, book, chapter }) => {
 
           <div className="flex items-center gap-2">
             <button
+              type="button"
               onClick={onClose}
               className="px-4 py-2 rounded-xl text-xs font-bold text-vachanText-body dark:text-gray-300 hover:bg-stone-200/70 dark:hover:bg-darkBg transition-colors"
             >
-              {isEnglish ? 'Cancel' : 'રદ કરો'}
+              {t('common.cancel')}
             </button>
             <button
+              type="button"
               onClick={handleSave}
-              className="px-5 py-2.5 rounded-xl bg-forest dark:bg-forest-light text-ivory text-xs font-bold hover:brightness-110 transition-all flex items-center gap-1.5 shadow-sm border border-gold/30"
+              disabled={!noteContent.trim()}
+              className="px-5 py-2.5 min-h-[40px] rounded-xl bg-forest dark:bg-forest-light text-ivory text-xs font-bold hover:brightness-110 disabled:opacity-45 disabled:pointer-events-none transition-all flex items-center gap-1.5 shadow-sm border border-gold/30"
             >
-              <Save className="w-4 h-4 text-gold" />
-              <span>{isEnglish ? 'Save Reflection' : 'નોંધ સાચવો'}</span>
+              <Save className="w-4 h-4 text-gold" aria-hidden="true" />
+              <span>{t('reader.saveReflection')}</span>
             </button>
           </div>
         </div>

@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useCallback, useRef } from 'react';
 import { CheckCircle2, AlertCircle, Info, X } from 'lucide-react';
+import { translate } from '../services/i18nService';
 
 const ToastContext = createContext();
 
@@ -31,8 +32,12 @@ export const ToastProvider = ({ children }) => {
   return (
     <ToastContext.Provider value={{ addToast, removeToast }}>
       {children}
-      {/* Toast container floating cleanly below header so it never overlaps AudioBar or MobileBottomNav */}
-      <div className="fixed top-20 right-4 sm:right-6 z-50 flex flex-col gap-2 max-w-sm w-full px-2 sm:px-0 pointer-events-none">
+      {/* Toast container floating cleanly below header without overflowing narrow mobile screens */}
+      <div
+        role="status"
+        aria-live="polite"
+        className="fixed top-20 left-4 right-4 sm:left-auto sm:right-6 z-50 flex flex-col gap-2 sm:max-w-sm sm:w-full pointer-events-none"
+      >
         {toasts.map((toast) => (
           <div
             key={toast.id}
@@ -53,7 +58,8 @@ export const ToastProvider = ({ children }) => {
             <button
               onClick={() => removeToast(toast.id)}
               className="ml-3 p-1 rounded-lg opacity-70 hover:opacity-100 hover:bg-black/10 transition-opacity"
-              aria-label="Close notification"
+              aria-label={translate('common.closeNotification')}
+              title={translate('common.closeNotification')}
             >
               <X className="w-4 h-4" />
             </button>

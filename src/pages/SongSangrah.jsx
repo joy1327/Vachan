@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import {
   Music,
   Search,
@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { useSongs } from '../context/SongContext';
 import { useToast } from '../context/ToastContext';
+import { useLanguage } from '../context/LanguageContext';
 import { SongArtwork } from '../components/songs/SongArtwork';
 import { EmptyState } from '../components/common/EmptyState';
 import { SkeletonLoader } from '../components/common/SkeletonLoader';
@@ -21,7 +22,6 @@ import { shareContent } from '../utils/shareUtils';
 const PAGE_SIZE = 36;
 
 export const SongSangrah = () => {
-  const navigate = useNavigate();
   const {
     songs,
     isLoadingSongs,
@@ -32,6 +32,7 @@ export const SongSangrah = () => {
     getCategoryById,
   } = useSongs();
   const { addToast } = useToast();
+  const { isEnglish, t, formatNumber } = useLanguage();
 
   const [selectedCategory, setSelectedCategory] = useState('all'); // 'all' | 'favorites' | 'mp3' | categoryId
   const [searchQuery, setSearchQuery] = useState('');
@@ -94,44 +95,46 @@ export const SongSangrah = () => {
     e.preventDefault();
     e.stopPropagation();
     const shareUrl = `${window.location.origin}/songs/${song.id}`;
-    const shareText = `✝️ #${song.songNumber} ${song.title}\n\n${song.lyrics}\n\n— વચન • ભજન સંગ્રહ (Bhajan Sangrah)\n${shareUrl}`;
+    const displayTitle = isEnglish && song.englishTitle ? song.englishTitle : song.title;
+    const shareText = `✝️ #${song.songNumber} ${displayTitle}\n\n${song.lyrics}\n\n— ${t('songs.shareFooter')}\n${shareUrl}`;
 
     const result = await shareContent({
-      title: `${song.title} — ભજન સંગ્રહ #${song.songNumber}`,
+      title: `${displayTitle} — ${t('songs.songNumber', { num: song.songNumber })}`,
       text: shareText,
       url: shareUrl,
     });
 
     if (result === 'copied') {
-      addToast('ગીતનું લખાણ શેર કરવા માટે કોપી થયું!', 'success');
+      addToast(t('toasts.songCopied'), 'success');
     } else if (result === 'failed') {
-      addToast('શેર અથવા કોપી કરવામાં અસમર્થ', 'error');
+      addToast(t('toasts.shareFailed'), 'error');
     }
   };
 
   return (
     <div className="font-gujarati animate-fade-in pb-28">
       {/* Christian Editorial Hero Header */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#0F2236] via-[#102A43] to-[#173652] text-ivory py-12 sm:py-16 px-4 sm:px-6 lg:px-8 border-b border-forest-light/40">
+      <section className="relative overflow-hidden bg-gradient-to-b from-forest-deep via-forest to-forest-light text-ivory py-12 sm:py-16 px-4 sm:px-6 lg:px-8 border-b border-gold/25">
         <div className="absolute -top-24 -right-24 w-80 h-80 bg-gold/15 rounded-full blur-3xl pointer-events-none" />
         <div className="max-w-6xl mx-auto relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-3 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-gold/30 text-gold text-xs font-bold">
-              <Music className="w-3.5 h-3.5" />
-              <span>ભજન સંગ્રહ • ગુજરાતી ખ્રિસ્તી ગીતો</span>
+              <Music className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>{t('songs.badge')}</span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
-              ગુજરાતી ખ્રિસ્તી ગીતોનો સંગ્રહ
+              {t('songs.title')}
             </h1>
 
             <p className="text-xs sm:text-base text-ivory/80 leading-relaxed">
-              ભજન સંગ્રહના પરંપરાગત ખ્રિસ્તી સ્તોત્રો, આરાધના, સ્તુતિ, પ્રાર્થના, નાતાલ અને ઈસ્ટર ગીતો — ગીત નંબર અથવા શબ્દો વડે શોધો, વાંચો અને MP3 સાંભળો.
+              {t('songs.subtitle')}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <button
+              type="button"
               onClick={() => setSelectedCategory(selectedCategory === 'favorites' ? 'all' : 'favorites')}
               className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all border ${
                 selectedCategory === 'favorites'
@@ -139,8 +142,8 @@ export const SongSangrah = () => {
                   : 'bg-white/10 text-white border-gold/35 hover:bg-white/15'
               }`}
             >
-              <Heart className={`w-4 h-4 ${selectedCategory === 'favorites' ? 'fill-forest-deep' : 'text-gold'}`} />
-              <span>મનપસંદ ({favoriteIds.length})</span>
+              <Heart className={`w-4 h-4 ${selectedCategory === 'favorites' ? 'fill-forest-deep' : 'text-gold'}`} aria-hidden="true" />
+              <span>{t('songs.favoritesTab', { count: formatNumber(favoriteIds.length) })}</span>
             </button>
           </div>
         </div>
@@ -152,75 +155,87 @@ export const SongSangrah = () => {
         <div className="bg-white dark:bg-darkBg-card rounded-3xl border border-stone-200/80 dark:border-darkBg-border p-4 sm:p-6 shadow-xs space-y-4">
           {/* Search Input */}
           <div className="relative">
-            <Search className="w-4 h-4 text-vachanText-muted absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-vachanText-secondary absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="ભજન નંબર (દા.ત. 1, 6, 263), ગીતનું નામ અથવા શબ્દો લખીને શોધો..."
-              className="w-full pl-11 pr-10 py-3 rounded-2xl border border-stone-200/80 dark:border-darkBg-border bg-stone-50 dark:bg-darkBg text-forest-deep dark:text-white placeholder:text-vachanText-muted text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-gold/60 transition-all"
+              aria-label={t('songs.searchLabel')}
+              placeholder={t('songs.searchPlaceholder')}
+              className="w-full pl-11 pr-12 py-3 rounded-2xl border border-stone-200/80 dark:border-darkBg-border bg-stone-50 dark:bg-darkBg text-forest-deep dark:text-white placeholder:text-vachanText-muted text-base sm:text-sm focus:ring-2 focus:ring-gold/60 transition-all"
             />
             {searchQuery && (
               <button
+                type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-vachanText-muted hover:text-forest-deep dark:hover:text-white"
-                aria-label="Clear Search"
+                className="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-xl text-vachanText-muted hover:text-forest-deep dark:hover:text-white"
+                title={t('common.clearSearch')}
+                aria-label={t('common.clearSearch')}
               >
-                <X className="w-4 h-4" />
+                <X className="w-4 h-4" aria-hidden="true" />
               </button>
             )}
           </div>
 
           {/* Category Filter Chips */}
-          <div className="flex items-center gap-2 overflow-x-auto scrollbar-none pb-1">
+          <div className="flex items-center gap-2 overflow-x-auto scrollbar-none pb-1" role="group" aria-label={t('songs.categoriesLabel')}>
             <button
+              type="button"
+              aria-pressed={selectedCategory === 'all'}
               onClick={() => setSelectedCategory('all')}
-              className={`whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
+              className={`whitespace-nowrap px-3.5 py-2 min-h-[38px] rounded-xl text-xs font-bold transition-all ${
                 selectedCategory === 'all'
                   ? 'bg-forest text-ivory dark:bg-forest-light shadow-xs'
-                  : 'bg-stone-100 dark:bg-darkBg text-vachanText-body dark:text-gray-300 hover:bg-stone-200/70'
+                  : 'bg-stone-100 dark:bg-darkBg text-vachanText-body dark:text-darkBg-muted hover:bg-stone-200/70 dark:hover:bg-darkBg-hover'
               }`}
             >
-              બધાં ગીતો ({songs.length})
+              {t('songs.allSongsTab', { count: formatNumber(songs.length) })}
             </button>
 
             <button
+              type="button"
+              aria-pressed={selectedCategory === 'mp3'}
               onClick={() => setSelectedCategory('mp3')}
-              className={`whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
+              className={`whitespace-nowrap px-3.5 py-2 min-h-[38px] rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
                 selectedCategory === 'mp3'
                   ? 'bg-forest text-ivory dark:bg-forest-light shadow-xs'
-                  : 'bg-stone-100 dark:bg-darkBg text-vachanText-body dark:text-gray-300 hover:bg-stone-200/70'
+                  : 'bg-stone-100 dark:bg-darkBg text-vachanText-body dark:text-darkBg-muted hover:bg-stone-200/70 dark:hover:bg-darkBg-hover'
               }`}
             >
-              <FileAudio className="w-3.5 h-3.5 text-gold" />
-              <span>ઓડિયો MP3 ({mp3Count})</span>
+              <FileAudio className="w-3.5 h-3.5 text-gold" aria-hidden="true" />
+              <span>{t('songs.mp3Filter', { count: formatNumber(mp3Count) })}</span>
             </button>
 
             <button
+              type="button"
+              aria-pressed={selectedCategory === 'favorites'}
               onClick={() => setSelectedCategory('favorites')}
-              className={`whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
+              className={`whitespace-nowrap px-3.5 py-2 min-h-[38px] rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
                 selectedCategory === 'favorites'
                   ? 'bg-gold text-forest-deep shadow-xs'
-                  : 'bg-stone-100 dark:bg-darkBg text-vachanText-body dark:text-gray-300 hover:bg-stone-200/70'
+                  : 'bg-stone-100 dark:bg-darkBg text-vachanText-body dark:text-darkBg-muted hover:bg-stone-200/70 dark:hover:bg-darkBg-hover'
               }`}
             >
-              <Heart className={`w-3.5 h-3.5 ${selectedCategory === 'favorites' ? 'fill-forest-deep' : 'text-rose-500'}`} />
-              <span>મનપસંદ ({favoriteIds.length})</span>
+              <Heart className={`w-3.5 h-3.5 ${selectedCategory === 'favorites' ? 'fill-forest-deep' : 'text-rose-500'}`} aria-hidden="true" />
+              <span>{t('songs.favoritesTab', { count: formatNumber(favoriteIds.length) })}</span>
             </button>
 
             {categories.map((cat) => {
               const count = songs.filter((s) => s.category === cat.id).length;
+              const catLabel = isEnglish ? (cat.englishName || cat.name) : cat.name;
               return (
                 <button
+                  type="button"
                   key={cat.id}
+                  aria-pressed={selectedCategory === cat.id}
                   onClick={() => setSelectedCategory(cat.id)}
-                  className={`whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
+                  className={`whitespace-nowrap px-3.5 py-2 min-h-[38px] rounded-xl text-xs font-bold transition-all ${
                     selectedCategory === cat.id
                       ? 'bg-forest text-ivory dark:bg-forest-light shadow-xs'
-                      : 'bg-stone-100 dark:bg-darkBg text-vachanText-body dark:text-gray-300 hover:bg-stone-200/70'
+                      : 'bg-stone-100 dark:bg-darkBg text-vachanText-body dark:text-darkBg-muted hover:bg-stone-200/70 dark:hover:bg-darkBg-hover'
                   }`}
                 >
-                  {cat.name} ({count})
+                  {catLabel} ({formatNumber(count)})
                 </button>
               );
             })}
@@ -228,19 +243,23 @@ export const SongSangrah = () => {
         </div>
 
         {/* Results Info Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-vachanText-secondary dark:text-gray-400 px-1">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-vachanText-secondary dark:text-darkBg-muted px-1">
           <span>
-            કુલ <strong className="text-forest-deep dark:text-gold font-sans">{filteredSongs.length}</strong> ભજન સંગ્રહ ગીતો મળી આવ્યા (દર્શિત: {visibleSongs.length})
+            {t('songs.resultsSummary', {
+              total: formatNumber(filteredSongs.length),
+              visible: formatNumber(visibleSongs.length),
+            })}
           </span>
           {(selectedCategory !== 'all' || searchQuery) && (
             <button
+              type="button"
               onClick={() => {
                 setSelectedCategory('all');
                 setSearchQuery('');
               }}
-              className="text-gold-dark dark:text-gold font-bold hover:underline"
+              className="text-gold-dark dark:text-gold font-bold hover:underline py-1.5 px-2"
             >
-              ફિલ્ટર સાફ કરો
+              {t('songs.clearFilters')}
             </button>
           )}
         </div>
@@ -253,15 +272,15 @@ export const SongSangrah = () => {
             icon={Music}
             title={
               selectedCategory === 'favorites'
-                ? 'મનપસંદ યાદીમાં કોઈ ગીત નથી'
-                : 'કોઈ મેળ ખાતું ગીત મળ્યું નથી'
+                ? t('songs.emptyFavTitle')
+                : t('songs.emptySearchTitle')
             }
             description={
               selectedCategory === 'favorites'
-                ? 'કોઈપણ ગીત પર હાર્ટ (❤️) આઇકન દબાવીને તેને તમારા મનપસંદ સંગ્રહમાં ઉમેરી શકો છો.'
-                : 'કૃપા કરીને અન્ય ગીત નંબર અથવા શબ્દ વડે શોધો અથવા બધી શ્રેણીઓ પસંદ કરો.'
+                ? t('songs.emptyFavDesc')
+                : t('songs.emptySearchDesc')
             }
-            actionText="બધાં ગીતો જુઓ"
+            actionText={t('songs.showAllSongs')}
             onAction={() => {
               setSelectedCategory('all');
               setSearchQuery('');
@@ -272,96 +291,93 @@ export const SongSangrah = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
               {visibleSongs.map((song) => {
                 const cat = getCategoryById(song.category);
+                const catLabel = isEnglish ? (cat?.englishName || cat?.name) : cat?.name;
                 const fav = isFavorite(song.id);
                 const hasUploadedTrack = Boolean(song.audioMediaId || song.audioUrl);
+                const cardTitle = isEnglish && song.englishTitle ? song.englishTitle : song.title;
 
                 return (
-                  <div
+                  <article
                     key={song.id}
-                    onClick={() => navigate(`/songs/${song.id}`)}
-                    className="rounded-3xl bg-white dark:bg-darkBg-card border border-stone-200/80 dark:border-darkBg-border hover:border-gold/70 hover:shadow-soft-lg transition-all cursor-pointer group overflow-hidden flex flex-col shadow-xs"
+                    className="rounded-3xl bg-white dark:bg-darkBg-card border border-stone-200/80 dark:border-darkBg-border hover:border-gold/70 hover:dark:bg-darkBg-hover hover:shadow-soft-lg transition-all group overflow-hidden flex flex-col shadow-xs"
                   >
                     {/* Artwork Header */}
-                    <div className="relative h-44 sm:h-48 bg-white border-b border-stone-200/80 dark:border-darkBg-border">
-                      <SongArtwork
-                        song={song}
-                        fit="contain"
-                        showOverlay={false}
-                        className="w-full h-full"
-                      />
+                    <div className="relative h-44 sm:h-48 bg-white dark:bg-darkBg-surface border-b border-stone-200/80 dark:border-darkBg-border">
+                      <Link to={`/songs/${song.id}`} className="block w-full h-full" aria-label={cardTitle}>
+                        <SongArtwork
+                          song={song}
+                          fit="contain"
+                          showOverlay={false}
+                          className="w-full h-full"
+                        />
+                      </Link>
 
                       {/* Top Right Quick Actions */}
                       <div className="absolute top-2.5 right-2.5 flex items-center gap-1.5 z-10">
                         <button
                           type="button"
-                          onClick={(e) => {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            toggleFavorite(song.id);
-                          }}
-                          className={`w-9 h-9 rounded-xl backdrop-blur-md flex items-center justify-center transition-all border shadow-xs ${
+                          onClick={() => toggleFavorite(song.id)}
+                          aria-pressed={fav}
+                          className={`w-10 h-10 rounded-xl backdrop-blur-md flex items-center justify-center transition-all border shadow-xs ${
                             fav
                               ? 'bg-rose-500 text-white border-rose-500'
                               : 'bg-forest/85 text-ivory border-forest/20 hover:bg-forest'
                           }`}
-                          title={fav ? 'મનપસંદમાંથી દૂર કરો' : 'મનપસંદમાં ઉમેરો'}
-                          aria-label="Toggle Favorite"
+                          title={fav ? t('songs.toggleFavoriteRemove') : t('songs.toggleFavoriteAdd')}
+                          aria-label={`${cardTitle} — ${fav ? t('songs.toggleFavoriteRemove') : t('songs.toggleFavoriteAdd')}`}
                         >
-                          <Heart className={`w-4 h-4 ${fav ? 'fill-current' : ''}`} />
+                          <Heart className={`w-4 h-4 ${fav ? 'fill-current' : ''}`} aria-hidden="true" />
                         </button>
 
                         <button
                           type="button"
                           onClick={(e) => handleShareSong(e, song)}
-                          className="w-9 h-9 rounded-xl bg-forest/85 hover:bg-forest backdrop-blur-md text-ivory border border-forest/20 shadow-xs flex items-center justify-center transition-all"
-                          title="ગીત શેર કરો"
-                          aria-label="Share Song"
+                          className="w-10 h-10 rounded-xl bg-forest/85 hover:bg-forest backdrop-blur-md text-ivory border border-forest/20 shadow-xs flex items-center justify-center transition-all"
+                          title={t('songs.shareSong')}
+                          aria-label={`${cardTitle} — ${t('songs.shareSong')}`}
                         >
-                          <Share2 className="w-3.5 h-3.5" />
+                          <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
                         </button>
                       </div>
 
                       {/* Category Pill Bottom Left */}
-                      <span className="absolute bottom-2.5 left-3 px-2.5 py-0.5 rounded-lg bg-forest/90 backdrop-blur-sm text-ivory text-[11px] font-bold border border-forest-light/40 shadow-xs">
-                        {cat?.name}
-                      </span>
+                      {catLabel && (
+                        <span className="absolute bottom-2.5 left-3 px-2.5 py-0.5 rounded-lg bg-forest/90 backdrop-blur-sm text-ivory text-[11px] font-bold border border-forest-light/40 shadow-xs pointer-events-none">
+                          {catLabel}
+                        </span>
+                      )}
 
                       {/* Audio Badge Bottom Right (only shown when MP3 is available) */}
                       {hasUploadedTrack && (
-                        <span className="absolute bottom-2.5 right-3 px-2 py-0.5 rounded-lg text-[10px] font-bold flex items-center gap-1 shadow-xs bg-gold text-forest-deep">
-                          <Volume2 className="w-3 h-3" />
-                          ઓડિયો MP3
+                        <span className="absolute bottom-2.5 right-3 px-2 py-0.5 rounded-lg text-[10px] font-bold flex items-center gap-1 shadow-xs bg-gold text-forest-deep pointer-events-none">
+                          <Volume2 className="w-3 h-3" aria-hidden="true" />
+                          {t('songs.audioMp3')}
                         </span>
                       )}
                     </div>
 
                     {/* Card Body */}
-                    <div className="p-5 flex-1 flex flex-col justify-between space-y-3">
+                    <Link to={`/songs/${song.id}`} className="p-5 flex-1 flex flex-col justify-between space-y-3">
                       <div className="space-y-1">
-                        <h2 className="text-lg font-bold text-forest-deep dark:text-ivory group-hover:text-gold transition-colors leading-snug line-clamp-2">
-                          {song.title}
+                        <h2 className="text-lg font-bold text-forest-deep dark:text-ivory group-hover:text-gold-dark dark:group-hover:text-gold transition-colors leading-snug line-clamp-2">
+                          {cardTitle}
                         </h2>
-                        {song.englishTitle && (
-                          <p className="text-xs font-sans text-vachanText-muted dark:text-gray-400 truncate">
-                            {song.englishTitle}
-                          </p>
-                        )}
-                        <p className="text-xs text-vachanText-body dark:text-gray-300 line-clamp-3 leading-relaxed pt-1">
+                        <p className="text-xs text-vachanText-body dark:text-darkBg-muted line-clamp-3 leading-relaxed pt-1">
                           {song.lyrics}
                         </p>
                       </div>
 
                       <div className="pt-3 border-t border-stone-100 dark:border-darkBg-border flex items-center justify-between text-xs">
-                        <span className="text-vachanText-muted dark:text-gray-400 font-sans truncate max-w-[55%]">
-                          ભજન #{song.songNumber}
+                        <span className="text-vachanText-secondary dark:text-darkBg-muted font-sans truncate max-w-[55%]">
+                          {t('songs.songNumber', { num: formatNumber(song.songNumber) })}
                         </span>
                         <span className="font-bold text-forest dark:text-gold flex items-center gap-1 group-hover:underline">
-                          વાંચો અને સાંભળો
-                          <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                          {t('songs.readAndListen')}
+                          <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
                         </span>
                       </div>
-                    </div>
-                  </div>
+                    </Link>
+                  </article>
                 );
               })}
             </div>
@@ -370,13 +386,14 @@ export const SongSangrah = () => {
             {visibleLimit < filteredSongs.length && (
               <div className="text-center pt-4">
                 <button
+                  type="button"
                   onClick={() => setVisibleLimit((prev) => prev + PAGE_SIZE)}
                   className="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl bg-white dark:bg-darkBg-card border border-stone-200/80 dark:border-darkBg-border hover:border-gold text-forest-deep dark:text-gold font-bold text-sm shadow-xs transition-all"
                 >
                   <span>
-                    વધુ ગીતો બતાવો ({filteredSongs.length - visibleLimit} બાકી)
+                    {t('songs.loadMore', { count: formatNumber(filteredSongs.length - visibleLimit) })}
                   </span>
-                  <ChevronDown className="w-4 h-4 text-gold" />
+                  <ChevronDown className="w-4 h-4 text-gold" aria-hidden="true" />
                 </button>
               </div>
             )}

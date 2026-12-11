@@ -4,44 +4,60 @@
 
 @layer base {
   :root {
-    --color-primary: #243B53;
-    --color-primary-deep: #102A43;
-    --color-primary-light: #334E68;
-    --color-accent-gold: #C6A15B;
-    --color-accent-gold-light: #DFC285;
-    --color-bg-ivory: #FAF7F0;
-    --color-bg-sage: #E8EFE8;
+    --background: #F7F4EC;
+    --surface: #EDE8DC;
+    --card: #FFFFFF;
+    --card-hover: #FBF8F0;
+    --primary: #173D32;
+    --text-primary: #292F2C;
+    --text-secondary: #5A625B;
+    --border: #E2DFD5;
+    --color-primary: #173D32;
+    --color-primary-deep: #0F2A22;
+    --color-primary-light: #225546;
+    --color-accent-gold: #D6B77A;
+    --color-accent-gold-light: #E7CFA0;
+    --color-bg-ivory: #F7F4EC;
+    --color-bg-sage: #E5ECE7;
     --color-card-white: #FFFFFF;
-    --color-text-main: #1E293B;
-    --color-text-body: #475569;
-    --color-text-secondary: #64748B;
-    --color-text-muted: #94A3B8;
-    --color-border: #E2E8F0;
+    --color-text-main: #292F2C;
+    --color-text-body: #3F4743;
+    --color-text-secondary: #5A625B;
+    --color-text-muted: #777F78;
+    --color-border: #E2DFD5;
   }
 
   .dark {
-    --color-primary: #38BDF8;
-    --color-primary-deep: #0B132B;
-    --color-primary-light: #1E2D44;
-    --color-accent-gold: #DFBE75;
-    --color-bg-ivory: #0B132B;
-    --color-bg-sage: #16253B;
-    --color-card-white: #16253B;
-    --color-text-main: #F8FAFC;
-    --color-text-body: #CBD5E1;
-    --color-text-secondary: #94A3B8;
-    --color-text-muted: #64748B;
-    --color-border: #263B59;
+    --background: #0B1A15;
+    --surface: #11251E;
+    --card: #163128;
+    --card-hover: #1E3F34;
+    --primary: #D6B77A;
+    --text-primary: #F7F4EC;
+    --text-secondary: #B8C4BE;
+    --border: #284F42;
+    --color-primary: #D6B77A;
+    --color-primary-deep: #0B1A15;
+    --color-primary-light: #1E3F34;
+    --color-accent-gold: #D6B77A;
+    --color-bg-ivory: #0B1A15;
+    --color-bg-sage: #163128;
+    --color-card-white: #163128;
+    --color-text-main: #F7F4EC;
+    --color-text-body: #E1E7E3;
+    --color-text-secondary: #B8C4BE;
+    --color-text-muted: #93A39B;
+    --color-border: #284F42;
   }
 
   html {
     scroll-behavior: smooth;
-    font-family: 'Noto Sans Gujarati', system-ui, -apple-system, sans-serif;
+    font-family: 'Noto Sans Gujarati', 'Inter', system-ui, -apple-system, sans-serif;
     overflow-x: clip;
   }
 
   body {
-    @apply bg-ivory text-vachanText-body transition-colors duration-200 min-h-[100dvh] flex flex-col antialiased selection:bg-gold/25 selection:text-forest-deep;
+    @apply bg-ivory text-vachanText-body transition-colors duration-200 min-h-[100dvh] flex flex-col antialiased selection:bg-gold/30 selection:text-forest-deep;
     overflow-x: clip;
     -webkit-tap-highlight-color: transparent;
   }
@@ -56,12 +72,29 @@
 
   /* Dark mode root styles */
   .dark body {
-    @apply bg-darkBg text-gray-200 selection:bg-gold/30 selection:text-gold-light;
+    @apply bg-darkBg text-[#F7F4EC] selection:bg-gold/30 selection:text-gold-light;
   }
+}
 
-  /* Focus visible accessibility */
-  :focus-visible {
-    @apply outline-none ring-2 ring-gold ring-offset-2 ring-offset-ivory dark:ring-offset-darkBg;
+/* Global accessible keyboard focus indicator */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #D6B77A;
+  outline-offset: 2px;
+}
+
+.gujarati-prose {
+  line-height: 1.8;
+  letter-spacing: 0.005em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 

@@ -1,17 +1,21 @@
 import React, { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { AlertTriangle, X } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
 
 export const ConfirmationModal = ({
   isOpen,
   title,
   message,
-  confirmText = 'હા, ખાતરી છે',
-  cancelText = 'રદ કરો',
+  confirmText,
+  cancelText,
   onConfirm,
   onCancel,
   isDangerous = false,
 }) => {
+  const { t } = useLanguage();
+  const resolvedConfirm = confirmText || t('common.confirm');
+  const resolvedCancel = cancelText || t('common.cancel');
   useEffect(() => {
     if (!isOpen) return;
     const prevOverflow = document.body.style.overflow;
@@ -58,22 +62,26 @@ export const ConfirmationModal = ({
             </p>
           </div>
           <button
+            type="button"
             onClick={onCancel}
-            aria-label="Close"
+            aria-label={t('common.close')}
+            title={t('common.close')}
             className="p-1 rounded-xl text-vachanText-muted hover:text-vachanText-main hover:bg-sage/40 dark:hover:bg-darkBg transition-colors"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
         <div className="pt-2 flex items-center justify-end gap-3 border-t border-sage/30 dark:border-darkBg-border/60">
           <button
+            type="button"
             onClick={onCancel}
             className="px-4 py-2 rounded-xl text-xs font-semibold text-vachanText-secondary hover:text-forest-deep dark:hover:text-ivory hover:bg-sage/40 dark:hover:bg-darkBg transition-colors"
           >
-            {cancelText}
+            {resolvedCancel}
           </button>
           <button
+            type="button"
             onClick={onConfirm}
             className={`px-5 py-2.5 rounded-xl text-xs font-semibold text-white shadow-sm transition-all ${
               isDangerous
@@ -81,7 +89,7 @@ export const ConfirmationModal = ({
                 : 'bg-forest hover:bg-forest-light text-ivory shadow-forest/20'
             }`}
           >
-            {confirmText}
+            {resolvedConfirm}
           </button>
         </div>
       </div>

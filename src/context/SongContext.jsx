@@ -1,11 +1,13 @@
 import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
 import { songStorageService } from '../services/songStorageService';
 import { useToast } from './ToastContext';
+import { useLanguage } from './LanguageContext';
 
 const SongContext = createContext();
 
 export const SongProvider = ({ children }) => {
   const { addToast } = useToast();
+  const { t } = useLanguage();
 
   const [baseSongs, setBaseSongs] = useState([]);
   const [overrides, setOverrides] = useState(() => songStorageService.getOverrides());
@@ -120,13 +122,11 @@ export const SongProvider = ({ children }) => {
       setFavoriteIds(updated);
 
       addToast(
-        exists
-          ? 'ગીત મનપસંદ યાદીમાંથી દૂર કરવામાં આવ્યું'
-          : 'ગીત મનપસંદ યાદીમાં ઉમેરવામાં આવ્યું ❤️',
+        exists ? t('toasts.songRemovedFav') : t('toasts.songAddedFav'),
         exists ? 'info' : 'success'
       );
     },
-    [addToast]
+    [addToast, t]
   );
 
   const setSongFontSize = (size) => {
@@ -172,7 +172,7 @@ export const SongProvider = ({ children }) => {
     };
     songStorageService.saveOverrides(nextOverrides);
     setOverrides(nextOverrides);
-    addToast('નવું ખ્રિસ્તી ગીત સફળતાપૂર્વક ઉમેરવામાં આવ્યું!', 'success');
+    addToast(t('toasts.songCreated'), 'success');
     return newSong;
   };
 
@@ -233,7 +233,7 @@ export const SongProvider = ({ children }) => {
     };
     songStorageService.saveOverrides(nextOverrides);
     setOverrides(nextOverrides);
-    addToast('ગીતની માહિતી સફળતાપૂર્વક અપડેટ કરવામાં આવી!', 'success');
+    addToast(t('toasts.songUpdated'), 'success');
     return updatedPatch;
   };
 
@@ -264,7 +264,7 @@ export const SongProvider = ({ children }) => {
       setFavoriteIds(nextFavs);
     }
 
-    addToast('ગીત સંગ્રહમાંથી દૂર કરવામાં આવ્યું', 'info');
+    addToast(t('toasts.songDeleted'), 'info');
   };
 
   // Admin Category CRUD
@@ -275,13 +275,13 @@ export const SongProvider = ({ children }) => {
       name: catObj.name.trim(),
       englishName: catObj.englishName?.trim() || '',
       description: catObj.description?.trim() || '',
-      accentColor: catObj.accentColor || '#243B53',
+      accentColor: catObj.accentColor || '#173D32',
       isCustom: true,
     };
     const updated = [...categories, newCat];
     songStorageService.saveCategories(updated);
     setCategories(updated);
-    addToast('નવી ગીત શ્રેણી ઉમેરવામાં આવી!', 'success');
+    addToast(t('toasts.categoryAdded'), 'success');
     return newCat;
   };
 
@@ -289,19 +289,19 @@ export const SongProvider = ({ children }) => {
     const updated = categories.map((c) => (c.id === catId ? { ...c, ...patch } : c));
     songStorageService.saveCategories(updated);
     setCategories(updated);
-    addToast('શ્રેણીની વિગત અપડેટ થઈ', 'success');
+    addToast(t('toasts.categoryUpdated'), 'success');
   };
 
   const deleteCategory = (catId) => {
     const inUse = songs.some((s) => s.category === catId);
     if (inUse) {
-      addToast('આ શ્રેણીમાં ગીતો ઉપલબ્ધ હોવાથી તેને દૂર કરી શકાતી નથી.', 'error');
+      addToast(t('toasts.categoryInUse'), 'error');
       return false;
     }
     const updated = categories.filter((c) => c.id !== catId);
     songStorageService.saveCategories(updated);
     setCategories(updated);
-    addToast('શ્રેણી દૂર કરવામાં આવી', 'info');
+    addToast(t('toasts.categoryDeleted'), 'info');
     return true;
   };
 
@@ -309,7 +309,7 @@ export const SongProvider = ({ children }) => {
     const { overrides: cleanOverrides, categories: defCats } = songStorageService.resetSongsCatalog();
     setOverrides(cleanOverrides);
     setCategories(defCats);
-    addToast('મૂળ ભજન સંગ્રહ યાદી પુનઃસ્થાપિત કરવામાં આવી', 'success');
+    addToast(t('toasts.catalogRestored'), 'success');
   };
 
   const getCategoryById = useCallback(

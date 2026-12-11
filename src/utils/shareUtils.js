@@ -66,3 +66,10 @@ export async function shareContent({ title, text, url }) {
   const copied = await copyToClipboard(text || url || title || '');
   return copied ? 'copied' : 'failed';
 }
+
+/**
+ * Builds a WhatsApp share URL (`https://wa.me/?text=...`) for direct one-click sharing.
+ */
+export function getWhatsAppShareUrl(text) {
+  return `https://wa.me/?text=${encodeURIComponent(text || '')}`;
+}

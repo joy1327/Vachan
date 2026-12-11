@@ -24,6 +24,7 @@ import { VerseActionToolbar } from '../components/bible/VerseActionToolbar';
 import { VerseNoteModal } from '../components/bible/VerseNoteModal';
 import { ReaderControls } from '../components/bible/ReaderControls';
 import { SkeletonLoader } from '../components/common/SkeletonLoader';
+import { EmptyState } from '../components/common/EmptyState';
 
 export const BibleReader = () => {
   const { bookId: paramBookId, chapter: paramChapter } = useParams();
@@ -123,7 +124,7 @@ export const BibleReader = () => {
           setChapterData({
             verses: [],
             loading: false,
-            error: isEnglish ? 'Failed to load scripture. Please try again.' : 'વચનો લાવવામાં સમસ્યા થઈ. કૃપા કરીને પુનઃ પ્રયાસ કરો.',
+            error: t('reader.loadError'),
             isDemoSample: false,
             demoNote: null,
             translation: '',
@@ -142,30 +143,29 @@ export const BibleReader = () => {
     navigate(`/read/${bookId}/${chap}`);
   };
 
-  // Chapter navigation handlers
+  // Chapter navigation handlers & boundary flags
+  const allBooks = bibleService.getBooks();
+  const currentBookIndex = allBooks.findIndex((b) => b.id === currentBook?.id);
+  const hasPrevChapter = currentChapter > 1 || currentBookIndex > 0;
+  const hasNextChapter =
+    currentChapter < (currentBook?.chapters || 1) ||
+    (currentBookIndex >= 0 && currentBookIndex < allBooks.length - 1);
+
   const handlePrevChapter = () => {
     if (currentChapter > 1) {
       navigate(`/read/${currentBook.id}/${currentChapter - 1}`);
-    } else {
-      const allBooks = bibleService.getBooks();
-      const currentIndex = allBooks.findIndex((b) => b.id === currentBook.id);
-      if (currentIndex > 0) {
-        const prevBook = allBooks[currentIndex - 1];
-        navigate(`/read/${prevBook.id}/${prevBook.chapters}`);
-      }
+    } else if (currentBookIndex > 0) {
+      const prevBook = allBooks[currentBookIndex - 1];
+      navigate(`/read/${prevBook.id}/${prevBook.chapters}`);
     }
   };
 
   const handleNextChapter = () => {
     if (currentChapter < currentBook?.chapters) {
       navigate(`/read/${currentBook.id}/${currentChapter + 1}`);
-    } else {
-      const allBooks = bibleService.getBooks();
-      const currentIndex = allBooks.findIndex((b) => b.id === currentBook.id);
-      if (currentIndex < allBooks.length - 1) {
-        const nextBook = allBooks[currentIndex + 1];
-        navigate(`/read/${nextBook.id}/1`);
-      }
+    } else if (currentBookIndex >= 0 && currentBookIndex < allBooks.length - 1) {
+      const nextBook = allBooks[currentBookIndex + 1];
+      navigate(`/read/${nextBook.id}/1`);
     }
   };
 
@@ -203,6 +203,12 @@ export const BibleReader = () => {
   };
 
   const displayName = isEnglish ? currentBook?.englishName : currentBook?.name;
+  const bookCategory = isEnglish ? (currentBook?.englishCategory || currentBook?.category) : currentBook?.category;
+  const testamentLabel = currentBook?.testament === 'OT' ? t('bible.ot') : t('bible.nt');
+  const lastReadBookObj = lastRead?.bookId ? bibleService.getBookById(lastRead.bookId) : null;
+  const lastReadBookDisplay = lastReadBookObj
+    ? (isEnglish ? lastReadBookObj.englishName : lastReadBookObj.name)
+    : lastRead?.bookName;
 
   return (
     <div className={`max-w-3xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 font-gujarati animate-fade-in pb-36 lg:pb-16 space-y-5 transition-all ${isFocusMode ? 'pt-2' : ''}`}>
@@ -210,30 +216,21 @@ export const BibleReader = () => {
       {!isFocusMode && (
         <div className="flex flex-wrap items-center justify-between gap-3 text-xs border-b border-stone-200/70 dark:border-darkBg-border pb-2.5">
           <div className="flex items-center gap-2 text-vachanText-secondary dark:text-gray-400">
-            <BookOpen className="w-3.5 h-3.5 text-gold" />
-            <span className="font-bold">
-              {currentBook?.testament === 'OT'
-                ? isEnglish
-                  ? 'Old Testament'
-                  : 'જૂનો કરાર (Old Testament)'
-                : isEnglish
-                ? 'New Testament'
-                : 'નવો કરાર (New Testament)'}
-            </span>
-            <span>•</span>
-            <span>{currentBook?.category}</span>
+            <BookOpen className="w-3.5 h-3.5 text-gold" aria-hidden="true" />
+            <span className="font-bold">{testamentLabel}</span>
+            <span aria-hidden="true">•</span>
+            <span>{bookCategory}</span>
           </div>
 
           {lastRead && (lastRead.bookId !== currentBook?.id || lastRead.chapter !== currentChapter) && (
             <button
+              type="button"
               onClick={handleResumeLastRead}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-forest/10 dark:bg-darkBg text-forest dark:text-gold hover:bg-forest/20 transition-colors font-bold shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[36px] rounded-full bg-forest/10 dark:bg-darkBg text-forest dark:text-gold hover:bg-forest/20 transition-colors font-bold shadow-2xs"
             >
-              <History className="w-3.5 h-3.5" />
+              <History className="w-3.5 h-3.5" aria-hidden="true" />
               <span>
-                {isEnglish
-                  ? `Continue: ${lastRead.bookName} ${lastRead.chapter}`
-                  : `વાંચન ચાલુ રાખો: ${lastRead.bookName} ${lastRead.chapter}`}
+                {t('reader.continueReading', { book: lastReadBookDisplay, chapter: lastRead.chapter })}
               </span>
             </button>
           )}
@@ -247,22 +244,22 @@ export const BibleReader = () => {
         onOpenBookSelector={() => setIsBookModalOpen(true)}
         onPrevChapter={handlePrevChapter}
         onNextChapter={handleNextChapter}
-        hasPrev={true}
-        hasNext={true}
+        hasPrev={hasPrevChapter}
+        hasNext={hasNextChapter}
         isFocusMode={isFocusMode}
         onToggleFocusMode={() => setIsFocusMode(!isFocusMode)}
       />
 
       {/* Editorial Chapter Title & Header */}
       <div className="text-center py-4 space-y-1.5">
-        <span className="inline-block text-[11px] font-sans font-bold uppercase tracking-widest text-gold bg-gold/10 px-3 py-1 rounded-full border border-gold/25">
-          {currentBook?.testament === 'OT' ? (isEnglish ? 'Old Testament' : 'જૂનો કરાર') : (isEnglish ? 'New Testament' : 'નવો કરાર')} • {currentBook?.category}
+        <span className="inline-block text-[11px] font-sans font-bold uppercase tracking-widest text-gold-dark dark:text-gold bg-gold/15 px-3 py-1 rounded-full border border-gold/30">
+          {testamentLabel} • {bookCategory}
         </span>
         <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-forest-deep dark:text-ivory tracking-tight">
           {displayName}
         </h1>
-        <p className="text-xs sm:text-sm font-semibold text-vachanText-secondary dark:text-gray-400 font-sans tracking-wide">
-          {isEnglish ? `Chapter ${currentChapter} of ${currentBook?.chapters}` : `અધ્યાય ${currentChapter} (કુલ ${currentBook?.chapters})`}
+        <p className="text-xs sm:text-sm font-semibold text-vachanText-secondary dark:text-darkBg-muted font-sans tracking-wide">
+          {t('reader.chapterTitle', { chapter: currentChapter, total: currentBook?.chapters || 1 })}
         </p>
       </div>
 
@@ -281,14 +278,25 @@ export const BibleReader = () => {
         {chapterData.loading ? (
           <SkeletonLoader count={7} />
         ) : chapterData.error ? (
-          <div className="text-center py-12 text-red-600 dark:text-red-400 space-y-3">
-            <AlertCircle className="w-10 h-10 mx-auto" />
+          <div className="text-center py-12 text-red-600 dark:text-red-400 space-y-4">
+            <AlertCircle className="w-10 h-10 mx-auto" aria-hidden="true" />
             <p className="text-base font-bold">{chapterData.error}</p>
+            <button
+              type="button"
+              onClick={() => navigate(0)}
+              className="px-5 py-2.5 min-h-[44px] rounded-xl bg-forest text-ivory text-xs font-bold hover:brightness-110 transition-all"
+            >
+              {t('common.tryAgain')}
+            </button>
           </div>
         ) : chapterData.verses.length === 0 ? (
-          <div className="text-center py-12 text-vachanText-secondary">
-            {isEnglish ? 'No verses available.' : 'કોઈ કલમો ઉપલબ્ધ નથી.'}
-          </div>
+          <EmptyState
+            icon={BookOpen}
+            title={t('reader.noVerses')}
+            description={t('reader.noVersesDesc')}
+            actionText={t('reader.chooseBook')}
+            onAction={() => setIsBookModalOpen(true)}
+          />
         ) : (
           <div className="space-y-2.5">
             {chapterData.verses.map((verse) => {
@@ -324,9 +332,9 @@ export const BibleReader = () => {
         {/* Translation Attribution Footer */}
         <div className="mt-8 pt-4 border-t border-stone-100 dark:border-darkBg-border flex flex-wrap items-center justify-between gap-3 text-xs text-vachanText-secondary dark:text-gray-400">
           <div className="flex items-center gap-1.5">
-            <Shield className="w-3.5 h-3.5 text-gold" />
+            <Shield className="w-3.5 h-3.5 text-gold" aria-hidden="true" />
             <span>
-              {isEnglish ? 'Translation:' : 'અનુવાદ:'}{' '}
+              {t('reader.translationLabel')}{' '}
               <strong className="text-forest-deep dark:text-gold font-bold">
                 {chapterData.translation || currentLangConfig.bibleVersion.name}
               </strong>
@@ -343,28 +351,34 @@ export const BibleReader = () => {
       {/* Bottom Chapter Navigation Bar (Descriptive Pager) */}
       <div className="flex items-center justify-between gap-2.5 sm:gap-3 pt-2">
         <button
+          type="button"
           onClick={handlePrevChapter}
-          className="flex-1 py-3 px-3 sm:px-4 rounded-2xl bg-white dark:bg-darkBg-card border border-stone-200/80 dark:border-darkBg-border hover:bg-forest hover:text-ivory dark:hover:bg-forest-light text-forest-deep dark:text-ivory text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 shadow-xs group"
+          disabled={!hasPrevChapter}
+          className="flex-1 min-h-[44px] py-3 px-3 sm:px-4 rounded-2xl bg-white dark:bg-darkBg-card border border-stone-200/80 dark:border-darkBg-border hover:bg-forest hover:text-ivory dark:hover:bg-forest-light disabled:opacity-40 disabled:pointer-events-none text-forest-deep dark:text-ivory text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 shadow-xs group"
         >
-          <ChevronLeft className="w-4 h-4 text-gold group-hover:text-ivory transition-colors" />
-          <span className="truncate">{isEnglish ? 'Previous Chapter' : 'પાછલો અધ્યાય'}</span>
+          <ChevronLeft className="w-4 h-4 text-gold group-hover:text-ivory transition-colors" aria-hidden="true" />
+          <span className="truncate">{t('reader.prevChapter')}</span>
         </button>
 
         <button
+          type="button"
           onClick={() => setIsBookModalOpen(true)}
-          className="py-3 px-4 rounded-2xl bg-stone-100 dark:bg-darkBg border border-stone-200/80 dark:border-darkBg-border hover:bg-stone-200 text-forest-deep dark:text-gold text-xs sm:text-sm font-bold transition-all shadow-xs flex items-center gap-1.5"
-          title={isEnglish ? 'Select Book & Chapter' : 'પુસ્તક પસંદ કરો'}
+          className="min-h-[44px] py-3 px-4 rounded-2xl bg-stone-100 dark:bg-darkBg border border-stone-200/80 dark:border-darkBg-border hover:bg-stone-200 dark:hover:bg-darkBg-hover text-forest-deep dark:text-gold text-xs sm:text-sm font-bold transition-all shadow-xs flex items-center gap-1.5"
+          title={t('reader.selectBookChapter')}
+          aria-label={t('reader.selectBookChapter')}
         >
-          <List className="w-4 h-4 text-gold" />
-          <span className="hidden sm:inline">{isEnglish ? 'All Books' : 'પુસ્તકો'}</span>
+          <List className="w-4 h-4 text-gold" aria-hidden="true" />
+          <span className="hidden sm:inline">{t('reader.allBooks')}</span>
         </button>
 
         <button
+          type="button"
           onClick={handleNextChapter}
-          className="flex-1 py-3 px-3 sm:px-4 rounded-2xl bg-white dark:bg-darkBg-card border border-stone-200/80 dark:border-darkBg-border hover:bg-forest hover:text-ivory dark:hover:bg-forest-light text-forest-deep dark:text-ivory text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 shadow-xs group"
+          disabled={!hasNextChapter}
+          className="flex-1 min-h-[44px] py-3 px-3 sm:px-4 rounded-2xl bg-white dark:bg-darkBg-card border border-stone-200/80 dark:border-darkBg-border hover:bg-forest hover:text-ivory dark:hover:bg-forest-light disabled:opacity-40 disabled:pointer-events-none text-forest-deep dark:text-ivory text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 shadow-xs group"
         >
-          <span className="truncate">{isEnglish ? 'Next Chapter' : 'આગળનો અધ્યાય'}</span>
-          <ChevronRight className="w-4 h-4 text-gold group-hover:text-ivory transition-colors" />
+          <span className="truncate">{t('reader.nextChapter')}</span>
+          <ChevronRight className="w-4 h-4 text-gold group-hover:text-ivory transition-colors" aria-hidden="true" />
         </button>
       </div>
 

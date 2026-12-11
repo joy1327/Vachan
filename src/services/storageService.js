@@ -4,6 +4,8 @@
  * JSON validation, and error tolerance.
  */
 
+import { translate, getStoredLanguage } from './i18nService';
+
 const STORAGE_KEYS = {
   SETTINGS: 'vachan_settings_v1',
   LAST_READ: 'vachan_last_read_v1',
@@ -53,9 +55,10 @@ export const storageService = {
 
   // Last read position
   getLastRead() {
+    const lang = getStoredLanguage();
     return safeGet(STORAGE_KEYS.LAST_READ, {
       bookId: 'JHN',
-      bookName: 'યોહાનની સુવાર્તા',
+      bookName: lang === 'eng' ? 'John' : 'યોહાનની સુવાર્તા',
       chapter: 1,
       timestamp: Date.now(),
     });
@@ -90,7 +93,7 @@ export const storageService = {
       safeSet(STORAGE_KEYS.BOOKMARKS, updated);
       return { success: true, updated };
     }
-    return { success: false, message: 'Already bookmarked', updated: bookmarks };
+    return { success: false, message: translate('toasts.bookmarked'), updated: bookmarks };
   },
   removeBookmark(bookmarkId) {
     const bookmarks = this.getBookmarks().filter((b) => b.id !== bookmarkId);

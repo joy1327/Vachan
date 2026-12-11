@@ -1,41 +1,51 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { SUPPORTED_LANGUAGES, DEFAULT_LANGUAGE_CODE, getLanguageConfig } from '../data/languagesConfig';
-import { TRANSLATIONS } from '../data/translations';
+import {
+  LANG_STORAGE_KEY,
+  isValidLanguageCode,
+  getStoredLanguage,
+  getLocale,
+  translate,
+  formatLocalizedDate,
+  formatLocalizedNumber,
+} from '../services/i18nService';
 
 const LanguageContext = createContext();
-const LANG_STORAGE_KEY = 'vachan_language_code_v1';
 
 export const LanguageProvider = ({ children }) => {
-  const [language, setLanguageState] = useState(() => {
-    try {
-      const saved = localStorage.getItem(LANG_STORAGE_KEY);
-      if (saved && SUPPORTED_LANGUAGES.some((l) => l.code === saved)) {
-        return saved;
-      }
-    } catch {}
-    return DEFAULT_LANGUAGE_CODE;
-  });
+  const [language, setLanguageState] = useState(() => getStoredLanguage());
 
   const currentLangConfig = getLanguageConfig(language);
+  const locale = getLocale(language);
 
   useEffect(() => {
     try {
       localStorage.setItem(LANG_STORAGE_KEY, language);
-    } catch {}
+    } catch {
+      // Ignore storage write errors
+    }
     document.documentElement.lang = language === 'guj' ? 'gu' : 'en';
+    document.title = translate('meta.title', {}, language);
   }, [language]);
 
   const setLanguage = useCallback((code) => {
-    if (SUPPORTED_LANGUAGES.some((l) => l.code === code)) {
+    if (isValidLanguageCode(code)) {
       setLanguageState(code);
     }
   }, []);
 
   const t = useCallback(
-    (key, fallback = '') => {
-      const dict = TRANSLATIONS[language] || TRANSLATIONS[DEFAULT_LANGUAGE_CODE];
-      return dict[key] || fallback || key;
-    },
+    (key, paramsOrFallback) => translate(key, paramsOrFallback, language),
+    [language]
+  );
+
+  const formatDate = useCallback(
+    (dateInput, options) => formatLocalizedDate(dateInput, language, options),
+    [language]
+  );
+
+  const formatNumber = useCallback(
+    (value) => formatLocalizedNumber(value, language),
     [language]
   );
 
@@ -45,10 +55,13 @@ export const LanguageProvider = ({ children }) => {
         language,
         isGujarati: language === 'guj',
         isEnglish: language === 'eng',
+        locale,
         currentLangConfig,
         supportedLanguages: SUPPORTED_LANGUAGES,
         setLanguage,
         t,
+        formatDate,
+        formatNumber,
       }}
     >
       {children}

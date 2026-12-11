@@ -6,12 +6,39 @@
  */
 
 import { BIBLE_BOOKS, SAMPLE_VERSES, DAILY_VERSES, POPULAR_PASSAGES } from '../data/sampleBibleData';
+import { SIGNATURE_REFLECTIONS, THEME_REFLECTIONS } from '../data/dailyVerseThemes';
 import { getLanguageConfig } from '../data/languagesConfig';
 
 // In-memory cache by language: { guj: { GEN: {...} }, eng: { GEN: {...} } }
 const bookCache = {
   guj: {},
   eng: {},
+};
+
+const toLocalCalendarDate = (date) => {
+  if (!date) {
+    const now = new Date();
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  }
+  if (typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date.trim())) {
+    const [y, m, d] = date.trim().split('-').map(Number);
+    return new Date(y, m - 1, d);
+  }
+  const parsed = new Date(date);
+  return new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate());
+};
+
+const formatLocalDate = (d) => {
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+};
+
+const getDailyVerseIndex = (dateObj, total) => {
+  const epochStart = new Date(1970, 0, 1);
+  const daysSinceEpoch = Math.round((dateObj - epochStart) / (1000 * 60 * 60 * 24));
+  return ((daysSinceEpoch % total) + total) % total;
 };
 
 export const bibleService = {
@@ -257,50 +284,17 @@ export const bibleService = {
     if (!entry || lang !== 'eng') return entry;
 
     const engBook = BIBLE_BOOKS.find((b) => b.id === entry.bookId);
-    const engCopyById = {
-      'dv-1': {
-        text: 'For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.',
-        devotional: 'God’s love is unconditional and immeasurable. He gave His only begotten Son so that through faith in Him we might receive forgiveness and eternal life.',
-        lesson: 'Trust in God’s unfailing love today and lay aside doubt and fear.',
-        prayer: 'Heavenly Father, thank You for Your boundless love. Grant me grace to walk in Your Word each day. Amen.',
-        questions: ['How have you experienced God’s love in your life today?'],
-      },
-      'dv-2': {
-        text: 'The LORD is my shepherd; I shall not want.',
-        devotional: 'Just as a faithful shepherd watches over and protects his flock, the Lord cares for every area of our lives and provides what we need.',
-        lesson: 'Let go of anxiety and place your day into the hands of the Good Shepherd.',
-        prayer: 'Lord Jesus, You are my Good Shepherd. Lead me along Your paths of peace today. Amen.',
-        questions: ['In what area of your life do you need the Shepherd’s guidance today?'],
-      },
-      'dv-3': {
-        text: 'Thy word is a lamp unto my feet, and a light unto my path.',
-        devotional: 'In a dark and uncertain world, God’s Holy Word gives us clear wisdom and illuminates every step ahead.',
-        lesson: 'Seek guidance from Scripture before making today’s important decisions.',
-        prayer: 'Lord, let Your Word be the light and compass for my path today. Amen.',
-        questions: ['Have you sought the Bible’s wisdom for a decision you face today?'],
-      },
-      'dv-4': {
-        text: 'I can do all things through Christ which strengtheneth me.',
-        devotional: 'Christ equips believers with spiritual endurance and peace beyond human ability. Rest in His strength rather than your own.',
-        lesson: 'Lean on the Lord’s strength whenever challenges feel overwhelming.',
-        prayer: 'Lord, grant me Your strength and courage in every trial I face today. Amen.',
-        questions: ['What challenge feels heavy today that you can entrust to Christ?'],
-      },
-    };
-
-    const localized = engCopyById[entry.id] || {
-      text: entry.text,
-      devotional: 'God’s love is unconditional and eternal. Trust in His Word today and let His presence fill your heart with peace.',
-      lesson: 'Rely on the Lord in all circumstances and do not lean on your own understanding.',
-      prayer: 'Heavenly Father, thank You for Your love and truth. Guide my steps today. Amen.',
-      questions: ['How can you apply this Scripture verse in your life today?'],
-    };
+    const engReflection =
+      SIGNATURE_REFLECTIONS[entry.id]?.eng ||
+      THEME_REFLECTIONS[entry.theme]?.eng ||
+      THEME_REFLECTIONS.protection.eng;
 
     return {
       ...entry,
       bookName: engBook?.englishName || entry.bookName,
       reference: `${engBook?.englishName || entry.bookName} ${entry.chapter}:${entry.verse}`,
-      ...localized,
+      text: entry.engText || entry.text,
+      ...engReflection,
     };
   },
 
@@ -309,17 +303,24 @@ export const bibleService = {
    */
   getDailyVerse(date, lang = 'guj') {
     if (!DAILY_VERSES || DAILY_VERSES.length === 0) return null;
-    const today = date ? new Date(date) : new Date();
-    const dayOfYear = Math.floor(
-      (today - new Date(today.getFullYear(), 0, 0)) / 1000 / 60 / 60 / 24
-    );
-    const index = dayOfYear % DAILY_VERSES.length;
+    const targetDate = toLocalCalendarDate(date);
+    const index = getDailyVerseIndex(targetDate, DAILY_VERSES.length);
     const entry = DAILY_VERSES[index] || DAILY_VERSES[0];
-    return this.localizeDailyVerse(entry, lang);
+    return this.localizeDailyVerse({ ...entry, date: formatLocalDate(targetDate) }, lang);
   },
 
-  getAllDailyVerses(lang = 'guj') {
-    return DAILY_VERSES.map((d) => this.localizeDailyVerse(d, lang));
+  getAllDailyVerses(lang = 'guj', date = null, count = DAILY_VERSES.length) {
+    if (!DAILY_VERSES || DAILY_VERSES.length === 0) return [];
+    const targetDate = toLocalCalendarDate(date);
+    const total = Math.min(Math.max(1, count), DAILY_VERSES.length);
+    return Array.from({ length: total }, (_, offset) => {
+      const entryDate = new Date(
+        targetDate.getFullYear(),
+        targetDate.getMonth(),
+        targetDate.getDate() - offset
+      );
+      return this.getDailyVerse(entryDate, lang);
+    });
   },
 
   getPopularPassages() {

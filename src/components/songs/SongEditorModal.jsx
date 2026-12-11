@@ -13,10 +13,12 @@ import {
 } from 'lucide-react';
 import { useSongs } from '../../context/SongContext';
 import { useToast } from '../../context/ToastContext';
+import { useLanguage } from '../../context/LanguageContext';
 
 export const SongEditorModal = ({ isOpen, onClose, editingSong }) => {
   const { categories, addSong, updateSong, getMediaUrl } = useSongs();
   const { addToast } = useToast();
+  const { isEnglish, t } = useLanguage();
 
   const [songNumber, setSongNumber] = useState('');
   const [title, setTitle] = useState('');
@@ -93,7 +95,7 @@ export const SongEditorModal = ({ isOpen, onClose, editingSong }) => {
         setCategory(categories[0]?.id || 'worship');
         setAuthorOrSource('');
         setScriptureRef('');
-        setAudioLicenseNote('સંચાલક દ્વારા ઉમેરેલ કાયદેસર પરવાનગી પ્રાપ્ત ઓડિયો');
+        setAudioLicenseNote(t('songAdmin.defaultLicenseNote'));
         setLyrics('');
         setIsFeatured(false);
         setAudioFile(null);
@@ -136,7 +138,7 @@ export const SongEditorModal = ({ isOpen, onClose, editingSong }) => {
     const file = e.target.files?.[0];
     if (!file) return;
     if (!file.type.startsWith('audio/')) {
-      addToast('કૃપા કરીને માન્ય ઓડિયો ફાઇલ (MP3, WAV, OGG, M4A) પસંદ કરો', 'error');
+      addToast(t('validation.mp3Only'), 'error');
       return;
     }
     setAudioFile(file);
@@ -148,7 +150,7 @@ export const SongEditorModal = ({ isOpen, onClose, editingSong }) => {
     const file = e.target.files?.[0];
     if (!file) return;
     if (!file.type.startsWith('image/')) {
-      addToast('કૃપા કરીને માન્ય છબી ફાઇલ (JPG, PNG, WebP) પસંદ કરો', 'error');
+      addToast(t('validation.imageOnly'), 'error');
       return;
     }
     setThumbnailFile(file);
@@ -175,11 +177,11 @@ export const SongEditorModal = ({ isOpen, onClose, editingSong }) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!title.trim() || !lyrics.trim()) {
-      addToast('કૃપા કરીને ગીતનું ગુજરાતી શીર્ષક અને સંપૂર્ણ ગીત લખાણ દાખલ કરો', 'error');
+      addToast(t('validation.songTitleLyricsRequired'), 'error');
       return;
     }
     if (!complianceConfirmed) {
-      addToast('કૃપા કરીને ખ્રિસ્તી ગીત અને કાયદેસર ઓડિયોની ખાતરી પર ટિક કરો', 'error');
+      addToast(t('validation.prayerConsentRequired'), 'error');
       return;
     }
 
@@ -190,7 +192,7 @@ export const SongEditorModal = ({ isOpen, onClose, editingSong }) => {
         title: title.trim(),
         englishTitle: englishTitle.trim(),
         category,
-        authorOrSource: authorOrSource.trim() || 'ગુજરાતી ખ્રિસ્તી ગીત સંગ્રહ',
+        authorOrSource: authorOrSource.trim() || t('songAdmin.defaultAuthor'),
         scriptureRef: scriptureRef.trim(),
         audioLicenseNote: audioLicenseNote.trim(),
         lyrics: lyrics.trim(),
@@ -217,7 +219,7 @@ export const SongEditorModal = ({ isOpen, onClose, editingSong }) => {
       onClose();
     } catch (err) {
       console.error(err);
-      addToast('ગીત સાચવવામાં ભૂલ આવી. કૃપા કરીને પુનઃ પ્રયાસ કરો.', 'error');
+      addToast(t('toasts.songSaveError'), 'error');
     } finally {
       setIsSaving(false);
     }
@@ -238,61 +240,62 @@ export const SongEditorModal = ({ isOpen, onClose, editingSong }) => {
         <div className="px-5 sm:px-6 py-4 border-b border-stone-200/80 dark:border-darkBg-border flex items-center justify-between bg-ivory/80 dark:bg-darkBg-surface shrink-0">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-forest dark:bg-forest-light text-gold flex items-center justify-center border border-gold/30 shadow-xs">
-              <Music className="w-5 h-5" />
+              <Music className="w-5 h-5" aria-hidden="true" />
             </div>
             <div>
               <h2 className="text-lg font-bold text-forest-deep dark:text-ivory leading-tight">
-                {editingSong ? 'ખ્રિસ્તી ગીત સંપાદિત કરો (Edit Song)' : 'નવું ગુજરાતી ખ્રિસ્તી ગીત ઉમેરો'}
+                {editingSong ? t('songAdmin.editorEditTitle') : t('songAdmin.editorNewTitle')}
               </h2>
               <p className="text-xs text-vachanText-secondary dark:text-gray-400">
-                ફક્ત અધિકૃત ગુજરાતી ખ્રિસ્તી ગીતો, સ્તોત્રો અને કાયદેસર ઓડિયો ઉમેરો
+                {t('songAdmin.editorSubtitle')}
               </p>
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
             className="w-9 h-9 rounded-xl text-vachanText-secondary hover:text-forest-deep dark:hover:text-ivory hover:bg-stone-200/70 dark:hover:bg-darkBg flex items-center justify-center transition-colors"
-            aria-label="Close Editor"
+            title={t('common.close')}
+            aria-label={t('common.close')}
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
         {/* Scrollable Form Body */}
-        <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-5">
+        <form noValidate onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-5">
           {/* Basic Song Info */}
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-4">
             <div className="sm:col-span-2">
               <label className="block text-xs font-bold text-forest-deep dark:text-gray-200 mb-1.5">
-                ગીત નંબર #
+                {t('songAdmin.songNumberLabel')}
               </label>
               <input
                 type="number"
                 min="1"
                 value={songNumber}
                 onChange={(e) => setSongNumber(e.target.value)}
-                placeholder="દા.ત. ૧૩"
+                placeholder="13"
                 className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200/80 dark:border-darkBg-border bg-stone-50 dark:bg-darkBg text-forest-deep dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-gold/60"
               />
             </div>
 
             <div className="sm:col-span-6">
               <label className="block text-xs font-bold text-forest-deep dark:text-gray-200 mb-1.5">
-                ગુજરાતી ગીત શીર્ષક <span className="text-rose-500">*</span>
+                {t('songAdmin.gujTitleLabel')} <span className="text-rose-500">*</span>
               </label>
               <input
                 type="text"
-                required
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="દા.ત. હે પ્રભુ ઈસુ, તારી સ્તુતિ હો..."
+                placeholder={t('songAdmin.gujTitlePlaceholder')}
                 className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200/80 dark:border-darkBg-border bg-stone-50 dark:bg-darkBg text-forest-deep dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-gold/60"
               />
             </div>
 
             <div className="sm:col-span-4">
               <label className="block text-xs font-bold text-forest-deep dark:text-gray-200 mb-1.5">
-                શ્રેણી (Category) <span className="text-rose-500">*</span>
+                {t('songAdmin.categoryLabel')} <span className="text-rose-500">*</span>
               </label>
               <select
                 value={category}
@@ -301,7 +304,7 @@ export const SongEditorModal = ({ isOpen, onClose, editingSong }) => {
               >
                 {categories.map((cat) => (
                   <option key={cat.id} value={cat.id}>
-                    {cat.name} ({cat.englishName || cat.id})
+                    {isEnglish ? (cat.englishName || cat.name) : cat.name}
                   </option>
                 ))}
               </select>
@@ -311,39 +314,39 @@ export const SongEditorModal = ({ isOpen, onClose, editingSong }) => {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
               <label className="block text-xs font-bold text-forest-deep dark:text-gray-200 mb-1.5">
-                અંગ્રેજી શીર્ષક (વૈકલ્પિક)
+                {t('songAdmin.engTitleLabel')}
               </label>
               <input
                 type="text"
                 value={englishTitle}
                 onChange={(e) => setEnglishTitle(e.target.value)}
-                placeholder="English Title (optional)"
+                placeholder={t('songAdmin.engTitlePlaceholder')}
                 className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200/80 dark:border-darkBg-border bg-stone-50 dark:bg-darkBg text-forest-deep dark:text-white text-sm font-sans focus:outline-none focus:ring-2 focus:ring-gold/60"
               />
             </div>
 
             <div>
               <label className="block text-xs font-bold text-forest-deep dark:text-gray-200 mb-1.5">
-                રચયિતા / સંગીત સ્રોત
+                {t('songAdmin.authorLabel')}
               </label>
               <input
                 type="text"
                 value={authorOrSource}
                 onChange={(e) => setAuthorOrSource(e.target.value)}
-                placeholder="દા.ત. પરંપરાગત મંડળી ગીત"
+                placeholder={t('songAdmin.authorPlaceholder')}
                 className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200/80 dark:border-darkBg-border bg-stone-50 dark:bg-darkBg text-forest-deep dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-gold/60"
               />
             </div>
 
             <div>
               <label className="block text-xs font-bold text-forest-deep dark:text-gray-200 mb-1.5">
-                બાઇબલ આધાર / સંદર્ભ
+                {t('songAdmin.scriptureRefLabel')}
               </label>
               <input
                 type="text"
                 value={scriptureRef}
                 onChange={(e) => setScriptureRef(e.target.value)}
-                placeholder="દા.ત. ગીતશાસ્ત્ર ૧૦૦:૧-૨"
+                placeholder={t('songAdmin.scriptureRefPlaceholder')}
                 className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200/80 dark:border-darkBg-border bg-stone-50 dark:bg-darkBg text-forest-deep dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-gold/60"
               />
             </div>
@@ -353,7 +356,7 @@ export const SongEditorModal = ({ isOpen, onClose, editingSong }) => {
           <div className="space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <label className="text-xs font-bold text-forest-deep dark:text-gray-200">
-                સંપૂર્ણ ગુજરાતી ગીત લખાણ (Gujarati Lyrics) <span className="text-rose-500">*</span>
+                {t('songAdmin.lyricsLabel')} <span className="text-rose-500">*</span>
               </label>
               <div className="flex items-center gap-1.5">
                 <button
@@ -361,34 +364,36 @@ export const SongEditorModal = ({ isOpen, onClose, editingSong }) => {
                   onClick={() => insertLyricsSnippet('પલ્લવી:\n')}
                   className="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-gold/15 text-gold-dark dark:text-gold border border-gold/30 hover:bg-gold/25 transition-colors"
                 >
-                  + પલ્લવી
+                  {t('songAdmin.insertChorus')}
                 </button>
                 <button
                   type="button"
                   onClick={() => insertLyricsSnippet('\n\n૧.\n')}
                   className="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-darkBg text-forest-deep dark:text-gray-200 border border-stone-200/80 dark:border-darkBg-border hover:bg-stone-200/70 transition-colors"
                 >
-                  + અંતરો ૧
+                  {t('songAdmin.insertStanza1')}
                 </button>
                 <button
                   type="button"
-                  onClick={() => insertLyricsSnippet('\n[પલ્લવી]')}
+                  onClick={() => insertLyricsSnippet('\n\n૨.\n')}
                   className="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-darkBg text-forest-deep dark:text-gray-200 border border-stone-200/80 dark:border-darkBg-border hover:bg-stone-200/70 transition-colors"
                 >
-                  + [પલ્લવી]
+                  {t('songAdmin.insertStanza2')}
                 </button>
               </div>
             </div>
 
             <textarea
               ref={lyricsRef}
-              required
               rows={8}
               value={lyrics}
               onChange={(e) => setLyrics(e.target.value)}
-              placeholder={`દરેક અંતરા વચ્ચે એક ખાલી લાઇન છોડો જેથી ગીતનું વાંચન સ્પષ્ટ દેખાય.\n\nપલ્લવી:\n...\n\n૧.\n...`}
+              placeholder={t('songAdmin.lyricsPlaceholder')}
               className="w-full p-4 rounded-2xl border border-stone-200/80 dark:border-darkBg-border bg-ivory/40 dark:bg-darkBg text-forest-deep dark:text-white text-base leading-relaxed font-gujarati focus:outline-none focus:ring-2 focus:ring-gold/60"
             />
+            <p className="text-[11px] text-vachanText-muted dark:text-gray-400">
+              {t('songAdmin.lyricsHint')}
+            </p>
           </div>
 
           {/* Media Uploads Grid: Audio & Thumbnail */}
@@ -397,8 +402,8 @@ export const SongEditorModal = ({ isOpen, onClose, editingSong }) => {
             <div className="p-4 rounded-2xl bg-stone-50 dark:bg-darkBg border border-stone-200/80 dark:border-darkBg-border space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-forest-deep dark:text-ivory flex items-center gap-1.5">
-                  <FileAudio className="w-4 h-4 text-gold" />
-                  ઓડિયો ફાઇલ અપલોડ (MP3 / WAV)
+                  <FileAudio className="w-4 h-4 text-gold" aria-hidden="true" />
+                  {t('songAdmin.mp3UploadLabel')}
                 </span>
                 {(audioPreviewUrl || audioFile) && (
                   <button
@@ -411,7 +416,7 @@ export const SongEditorModal = ({ isOpen, onClose, editingSong }) => {
                     }}
                     className="text-[11px] text-rose-600 dark:text-rose-400 hover:underline flex items-center gap-1 font-semibold"
                   >
-                    <Trash2 className="w-3 h-3" /> દૂર કરો
+                    <Trash2 className="w-3 h-3" aria-hidden="true" /> {t('common.delete')}
                   </button>
                 )}
               </div>
@@ -429,8 +434,8 @@ export const SongEditorModal = ({ isOpen, onClose, editingSong }) => {
                 onClick={() => audioInputRef.current?.click()}
                 className="w-full py-2.5 px-3 rounded-xl border border-dashed border-gold/60 bg-white dark:bg-darkBg-card hover:bg-gold/10 text-xs font-bold text-forest-deep dark:text-gold flex items-center justify-center gap-2 transition-colors"
               >
-                <Upload className="w-4 h-4" />
-                <span>{audioFile ? audioFile.name : 'ડિવાઇસમાંથી ઓડિયો ફાઇલ પસંદ કરો'}</span>
+                <Upload className="w-4 h-4" aria-hidden="true" />
+                <span>{audioFile ? audioFile.name : t('songAdmin.chooseMp3')}</span>
               </button>
 
               {audioPreviewUrl && (
@@ -439,7 +444,7 @@ export const SongEditorModal = ({ isOpen, onClose, editingSong }) => {
 
               <div>
                 <label className="block text-[11px] text-vachanText-secondary dark:text-gray-400 mb-1">
-                  અથવા કાયદેસર ઓડિયો URL ઉમેરો:
+                  URL:
                 </label>
                 <input
                   type="url"
@@ -455,13 +460,13 @@ export const SongEditorModal = ({ isOpen, onClose, editingSong }) => {
 
               <div>
                 <label className="block text-[11px] text-vachanText-secondary dark:text-gray-400 mb-1">
-                  ઓડિયો લાયસન્સ / ક્રેડિટ નોંધ:
+                  {t('songAdmin.audioLicenseLabel')}
                 </label>
                 <input
                   type="text"
                   value={audioLicenseNote}
                   onChange={(e) => setAudioLicenseNote(e.target.value)}
-                  placeholder="દા.ત. ચર્ચ કોયર દ્વારા રેકોર્ડેડ"
+                  placeholder={t('songAdmin.audioLicensePlaceholder')}
                   className="w-full px-3 py-1.5 rounded-lg border border-stone-200/80 dark:border-darkBg-border bg-white dark:bg-darkBg-card text-xs text-forest-deep dark:text-white"
                 />
               </div>
@@ -471,8 +476,8 @@ export const SongEditorModal = ({ isOpen, onClose, editingSong }) => {
             <div className="p-4 rounded-2xl bg-stone-50 dark:bg-darkBg border border-stone-200/80 dark:border-darkBg-border space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-forest-deep dark:text-ivory flex items-center gap-1.5">
-                  <ImageIcon className="w-4 h-4 text-gold" />
-                  ગીત થંબનેલ છબી (Thumbnail Image)
+                  <ImageIcon className="w-4 h-4 text-gold" aria-hidden="true" />
+                  {t('songAdmin.thumbLabel')}
                 </span>
                 {(thumbnailPreviewUrl || thumbnailFile) && (
                   <button
@@ -485,7 +490,7 @@ export const SongEditorModal = ({ isOpen, onClose, editingSong }) => {
                     }}
                     className="text-[11px] text-rose-600 dark:text-rose-400 hover:underline flex items-center gap-1 font-semibold"
                   >
-                    <Trash2 className="w-3 h-3" /> દૂર કરો
+                    <Trash2 className="w-3 h-3" aria-hidden="true" /> {t('common.delete')}
                   </button>
                 )}
               </div>
@@ -503,15 +508,15 @@ export const SongEditorModal = ({ isOpen, onClose, editingSong }) => {
                 onClick={() => thumbInputRef.current?.click()}
                 className="w-full py-2.5 px-3 rounded-xl border border-dashed border-gold/60 bg-white dark:bg-darkBg-card hover:bg-gold/10 text-xs font-bold text-forest-deep dark:text-gold flex items-center justify-center gap-2 transition-colors"
               >
-                <Upload className="w-4 h-4" />
-                <span>{thumbnailFile ? thumbnailFile.name : 'ડિવાઇસમાંથી થંબનેલ છબી પસંદ કરો'}</span>
+                <Upload className="w-4 h-4" aria-hidden="true" />
+                <span>{thumbnailFile ? thumbnailFile.name : t('songAdmin.chooseThumb')}</span>
               </button>
 
               {thumbnailPreviewUrl && (
                 <div className="h-24 w-full rounded-xl overflow-hidden border border-stone-200 dark:border-darkBg-border">
                   <img
                     src={thumbnailPreviewUrl}
-                    alt="Thumbnail preview"
+                    alt={t('songAdmin.thumbLabel')}
                     className="w-full h-full object-cover"
                   />
                 </div>
@@ -519,7 +524,7 @@ export const SongEditorModal = ({ isOpen, onClose, editingSong }) => {
 
               <div>
                 <label className="block text-[11px] text-vachanText-secondary dark:text-gray-400 mb-1">
-                  અથવા છબી URL ઉમેરો:
+                  URL:
                 </label>
                 <input
                   type="url"
@@ -541,8 +546,8 @@ export const SongEditorModal = ({ isOpen, onClose, editingSong }) => {
                   className="rounded accent-forest h-4 w-4"
                 />
                 <span className="text-xs font-semibold text-forest-deep dark:text-gray-300 flex items-center gap-1">
-                  <Sparkles className="w-3.5 h-3.5 text-gold" />
-                  મુખ્ય પસંદગીનાં ગીતમાં દર્શાવો (Featured)
+                  <Sparkles className="w-3.5 h-3.5 text-gold" aria-hidden="true" />
+                  {t('songAdmin.featuredLabel')}
                 </span>
               </label>
             </div>
@@ -561,11 +566,8 @@ export const SongEditorModal = ({ isOpen, onClose, editingSong }) => {
               htmlFor="song-compliance-check"
               className="text-xs text-vachanText-body dark:text-gray-300 leading-relaxed cursor-pointer select-none"
             >
-              <span className="font-bold text-forest-deep dark:text-gold inline-flex items-center gap-1 mr-1">
-                <ShieldCheck className="w-3.5 h-3.5" />
-                ખાતરી:
-              </span>
-              આ ફક્ત ગુજરાતી ખ્રિસ્તી આરાધના/ભક્તિ ગીત છે, તેનું ગુજરાતી લખાણ સચોટ છે, અને અપલોડ કરેલ ઓડિયો કે છબી કાયદેસર રીતે પરવાનગી પ્રાપ્ત છે.
+              <ShieldCheck className="w-3.5 h-3.5 inline-block mr-1 text-gold" aria-hidden="true" />
+              {t('songAdmin.complianceNote')}
             </label>
           </div>
 
@@ -576,15 +578,21 @@ export const SongEditorModal = ({ isOpen, onClose, editingSong }) => {
               onClick={onClose}
               className="px-4 py-2.5 rounded-xl text-xs font-bold text-vachanText-secondary hover:bg-stone-100 dark:hover:bg-darkBg transition-colors"
             >
-              રદ કરો
+              {t('common.cancel')}
             </button>
             <button
               type="submit"
-              disabled={isSaving || !complianceConfirmed}
+              disabled={isSaving}
               className="px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-forest hover:bg-forest-light text-ivory disabled:opacity-45 flex items-center gap-2 shadow-sm transition-all"
             >
-              <Save className="w-4 h-4 text-gold" />
-              <span>{isSaving ? 'સાચવી રહ્યા છીએ...' : editingSong ? 'ફેરફારો સાચવો' : 'ગીત સંગ્રહમાં ઉમેરો'}</span>
+              <Save className="w-4 h-4 text-gold" aria-hidden="true" />
+              <span>
+                {isSaving
+                  ? t('common.loading')
+                  : editingSong
+                  ? t('songAdmin.saveChangesBtn')
+                  : t('songAdmin.addToCatalogBtn')}
+              </span>
             </button>
           </div>
         </form>

@@ -3,6 +3,7 @@ import { storageService } from '../services/storageService';
 import { bibleService } from '../services/bibleService';
 import { useToast } from './ToastContext';
 import { useLanguage } from './LanguageContext';
+import { translate } from '../services/i18nService';
 import {
   subscribeVoices,
   resolveVoiceSelection,
@@ -14,7 +15,7 @@ const BibleContext = createContext();
 
 export const BibleProvider = ({ children }) => {
   const { addToast } = useToast();
-  const { language } = useLanguage();
+  const { language, t } = useLanguage();
 
   const [bookmarks, setBookmarks] = useState(() => storageService.getBookmarks());
   const [notes, setNotes] = useState(() => storageService.getNotes());
@@ -27,7 +28,7 @@ export const BibleProvider = ({ children }) => {
     isPlaying: false,
     isPaused: false,
     bookId: 'JHN',
-    bookName: 'યોહાનની સુવાર્તા',
+    bookName: language === 'eng' ? 'John' : 'યોહાનની સુવાર્તા',
     chapter: 1,
     currentVerseIndex: 0,
     currentVerse: 1,
@@ -114,12 +115,7 @@ export const BibleProvider = ({ children }) => {
       if (sessionId !== speechSessionRef.current) return;
 
       if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-        addToast(
-          langCode === 'eng'
-            ? 'Speech synthesis not supported in this browser'
-            : 'આ બ્રાઉઝરમાં ઓડિયો સ્પીચ સપોર્ટેડ નથી',
-          'error'
-        );
+        addToast(translate('toasts.speechUnsupported', {}, langCode), 'error');
         return;
       }
 
@@ -132,10 +128,7 @@ export const BibleProvider = ({ children }) => {
           currentVerse: versesList?.[0]?.verse || 1,
         }));
         pausedPositionRef.current = { verseIndex: 0, chunkIndex: 0 };
-        addToast(
-          langCode === 'eng' ? 'Chapter narration finished' : 'અધ્યાયનું શ્રવણ પૂર્ણ થયું',
-          'success'
-        );
+        addToast(translate('toasts.chapterAudioFinished', {}, langCode), 'success');
         return;
       }
 
@@ -156,9 +149,7 @@ export const BibleProvider = ({ children }) => {
           selectedVoiceURI: '',
         }));
         addToast(
-          langCode === 'eng'
-            ? 'No English speech voice found in this browser.'
-            : 'આ બ્રાઉઝરમાં ગુજરાતી અવાજ ઉપલબ્ધ નથી — સ્પષ્ટ ગુજરાતી ઓડિયો માટે Microsoft Edge અથવા Gujarati Voice વાપરો.',
+          translate(langCode === 'eng' ? 'toasts.noEnglishVoice' : 'toasts.noGujaratiVoice', {}, langCode),
           'info',
           5000
         );
@@ -219,13 +210,7 @@ export const BibleProvider = ({ children }) => {
         // Guard against silent/broken voice failing instantaneously on real text
         if (elapsedMs < 35 && chunkText.length > 8) {
           setAudioState((prev) => ({ ...prev, isPlaying: false, isPaused: true }));
-          addToast(
-            langCode === 'eng'
-              ? 'Selected voice failed to speak cleanly. Please try another voice or browser.'
-              : 'પસંદ કરેલ અવાજ સ્પષ્ટ રીતે ચાલી શક્યો નથી — કૃપા કરીને અન્ય અવાજ અથવા Microsoft Edge પસંદ કરો.',
-            'info',
-            4500
-          );
+          addToast(translate('toasts.voiceFailed', {}, langCode), 'info', 4500);
           return;
         }
 
@@ -246,10 +231,7 @@ export const BibleProvider = ({ children }) => {
             currentVerse: versesList[0]?.verse || 1,
           }));
           pausedPositionRef.current = { verseIndex: 0, chunkIndex: 0 };
-          addToast(
-            langCode === 'eng' ? 'Chapter narration finished' : 'અધ્યાયનું શ્રવણ પૂર્ણ થયું',
-            'success'
-          );
+          addToast(translate('toasts.chapterAudioFinished', {}, langCode), 'success');
         }
       };
 
@@ -258,12 +240,7 @@ export const BibleProvider = ({ children }) => {
         if (e.error === 'canceled' || e.error === 'interrupted') return;
         console.warn('Speech synthesis utterance error:', e.error || e);
         setAudioState((prev) => ({ ...prev, isPlaying: false, isPaused: true }));
-        addToast(
-          langCode === 'eng'
-            ? 'Audio playback interrupted. Click Play to resume.'
-            : 'ઓડિયો વાંચનમાં વિક્ષેપ આવ્યો. ફરી શરૂ કરવા Play દબાવો.',
-          'error'
-        );
+        addToast(translate('toasts.audioInterrupted', {}, langCode), 'error');
       };
 
       window.speechSynthesis.speak(utterance);
@@ -291,10 +268,7 @@ export const BibleProvider = ({ children }) => {
         const res = await bibleService.getVerses(bookId, chapter, activeLang);
         const verses = res.verses || [];
         if (verses.length === 0) {
-          addToast(
-            activeLang === 'eng' ? 'No verses found for this chapter' : 'આ અધ્યાય માટે કલમો ઉપલબ્ધ નથી',
-            'error'
-          );
+          addToast(translate('toasts.noChapterVerses', {}, activeLang), 'error');
           return;
         }
 
@@ -343,9 +317,7 @@ export const BibleProvider = ({ children }) => {
         startPlaybackAt(startIndex, 0, verses, speedRef.current || 1, activeLang);
         if (resolved.mode !== 'unavailable') {
           addToast(
-            activeLang === 'eng'
-              ? `Audio reading started: ${displayName} Chapter ${chapter}`
-              : `ઓડિયો વાંચન શરૂ: ${displayName} અધ્યાય ${chapter}`,
+            translate('toasts.audioStarted', { book: displayName, chapter }, activeLang),
             'success'
           );
         }
@@ -515,12 +487,12 @@ export const BibleProvider = ({ children }) => {
     if (isAlready) {
       const updated = storageService.removeBookmark(id);
       setBookmarks(updated);
-      addToast('કલમ બુકમાર્ક્સમાંથી દૂર કરવામાં આવી', 'info');
+      addToast(t('toasts.bookmarkRemoved'), 'info');
       return false;
     } else {
       const res = storageService.addBookmark(verseObj);
       setBookmarks(res.updated);
-      addToast('કલમ સફળતાપૂર્વક સાચવવામાં આવી (Bookmarked)', 'success');
+      addToast(t('toasts.bookmarked'), 'success');
       return true;
     }
   };
@@ -528,7 +500,7 @@ export const BibleProvider = ({ children }) => {
   const removeBookmark = (bookmarkId) => {
     const updated = storageService.removeBookmark(bookmarkId);
     setBookmarks(updated);
-    addToast('બુકમાર્ક દૂર કરવામાં આવ્યો', 'info');
+    addToast(t('toasts.bookmarkRemoved'), 'info');
   };
 
   const isBookmarked = (bookId, chapter, verse) => {
@@ -540,13 +512,13 @@ export const BibleProvider = ({ children }) => {
   const saveNote = (noteObj) => {
     const updated = storageService.saveNote(noteObj);
     setNotes(updated);
-    addToast('તમારી નોંધ સફળતાપૂર્વક સાચવવામાં આવી', 'success');
+    addToast(t('toasts.noteSaved'), 'success');
   };
 
   const deleteNote = (noteId) => {
     const updated = storageService.deleteNote(noteId);
     setNotes(updated);
-    addToast('નોંધ કાઢી નાખવામાં આવી', 'info');
+    addToast(t('toasts.noteDeleted'), 'info');
   };
 
   const getNoteForVerse = (bookId, chapter, verse) => {
@@ -559,9 +531,9 @@ export const BibleProvider = ({ children }) => {
     const updated = storageService.setHighlight(bookId, chapter, verse, color);
     setHighlights({ ...updated });
     if (color) {
-      addToast('કલમ હાઇલાઇટ કરવામાં આવી', 'success');
+      addToast(t('toasts.highlighted'), 'success');
     } else {
-      addToast('હાઇલાઇટ દૂર કરવામાં આવી', 'info');
+      addToast(t('toasts.highlightCleared'), 'info');
     }
   };
 
@@ -576,7 +548,7 @@ export const BibleProvider = ({ children }) => {
     setPlanProgress({ ...updated });
     const isDone = updated[planId]?.includes(dayNumber);
     if (isDone) {
-      addToast(`વાંચન પ્લાન: દિવસ ${dayNumber} પૂર્ણ થયો!`, 'success');
+      addToast(t('toasts.planDayCompleted', { day: dayNumber }), 'success');
     }
     return updated;
   };
@@ -584,7 +556,7 @@ export const BibleProvider = ({ children }) => {
   const resetPlan = (planId) => {
     const updated = storageService.resetPlanProgress(planId);
     setPlanProgress({ ...updated });
-    addToast('વાંચન યોજના પ્રગતિ રીસેટ થઈ', 'info');
+    addToast(t('toasts.planReset'), 'info');
   };
 
   // Wipe all data
@@ -597,11 +569,11 @@ export const BibleProvider = ({ children }) => {
     setPlanProgress({});
     setLastReadState({
       bookId: 'JHN',
-      bookName: 'યોહાનની સુવાર્તા',
+      bookName: language === 'eng' ? 'John' : 'યોહાનની સુવાર્તા',
       chapter: 1,
       timestamp: Date.now(),
     });
-    addToast('તમામ ડેટા સફળતાપૂર્વક સાફ કરવામાં આવ્યો છે', 'info');
+    addToast(t('toasts.allDataCleared'), 'info');
   };
 
   return (

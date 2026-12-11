@@ -1,5 +1,6 @@
 import React from 'react';
 import { Bookmark, FileText, Volume2 } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
 
 export const VerseItem = ({
   verse,
@@ -12,6 +13,7 @@ export const VerseItem = ({
   fontSizeClass = 'reader-size-base',
   lineSpacingClass = 'leading-relaxed',
 }) => {
+  const { t } = useLanguage();
   // Highlight background styles
   const getHighlightClass = () => {
     if (!highlightColor) return '';
@@ -34,6 +36,7 @@ export const VerseItem = ({
       onClick={onToggleSelect}
       role="button"
       tabIndex={0}
+      aria-pressed={isSelected}
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
@@ -57,18 +60,22 @@ export const VerseItem = ({
                 ? 'bg-gold text-forest-deep shadow-xs animate-pulse'
                 : isSelected
                 ? 'bg-forest text-gold dark:bg-gold dark:text-forest-deep shadow-xs'
-                : 'text-stone-400 dark:text-gray-500 group-hover:text-forest dark:group-hover:text-gold group-hover:bg-stone-200/50 dark:group-hover:bg-darkBg'
+                : 'text-vachanText-secondary dark:text-darkBg-muted group-hover:text-forest dark:group-hover:text-gold group-hover:bg-stone-200/50 dark:group-hover:bg-darkBg'
             }`}
           >
-            {isSpeaking ? <Volume2 className="w-3.5 h-3.5" /> : verse.verse}
+            {isSpeaking ? <Volume2 className="w-3.5 h-3.5" aria-hidden="true" /> : verse.verse}
           </span>
 
           <div className="flex items-center gap-0.5">
             {hasBookmark && (
-              <Bookmark className="w-3 h-3 text-gold fill-gold" title="બુકમાર્ક કરેલ (Bookmarked)" />
+              <span title={t('reader.bookmarkedTooltip')} aria-label={t('reader.bookmarkedTooltip')}>
+                <Bookmark className="w-3 h-3 text-gold fill-gold" aria-hidden="true" />
+              </span>
             )}
             {hasNote && (
-              <FileText className="w-3 h-3 text-forest dark:text-gold" title="નોંધ ઉમેરેલ (Note Attached)" />
+              <span title={t('reader.noteAttachedTooltip')} aria-label={t('reader.noteAttachedTooltip')}>
+                <FileText className="w-3 h-3 text-forest dark:text-gold" aria-hidden="true" />
+              </span>
             )}
           </div>
         </div>
@@ -84,7 +91,7 @@ export const VerseItem = ({
           {/* Quick Note preview if present */}
           {hasNote && hasNote.note && (
             <div className="mt-2 text-xs font-gujarati bg-stone-50 dark:bg-darkBg text-vachanText-body dark:text-gray-300 p-2.5 rounded-xl border border-stone-200/70 dark:border-darkBg-border border-l-3 border-l-gold flex items-center gap-2 shadow-2xs">
-              <span className="font-bold text-gold">નોંધ:</span>
+              <span className="font-bold text-gold">{t('common.noteLabel')}</span>
               <span className="truncate">{hasNote.note}</span>
             </div>
           )}

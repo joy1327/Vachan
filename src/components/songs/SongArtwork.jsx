@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Music } from 'lucide-react';
 import { useSongs } from '../../context/SongContext';
+import { useLanguage } from '../../context/LanguageContext';
 
 const CATEGORY_GRADIENTS = {
   worship: 'from-[#102A43] via-[#243B53] to-[#334E68]',
@@ -20,22 +21,25 @@ export const SongArtwork = ({
   className = '',
 }) => {
   const { getThumbnailSrc } = useSongs();
+  const { isEnglish, t, formatNumber } = useLanguage();
   const [imgFailed, setImgFailed] = useState(false);
 
   const thumbnailSrc = getThumbnailSrc(song);
   const gradient = CATEGORY_GRADIENTS[song?.category] || CATEGORY_GRADIENTS.worship;
+  const altTitle = (isEnglish && song?.englishTitle ? song.englishTitle : song?.title) || t('songs.artworkFallbackAlt');
 
   if (thumbnailSrc && !imgFailed) {
     const isContain = fit === 'contain';
     return (
       <div
         className={`relative overflow-hidden ${
-          isContain ? 'bg-white' : 'bg-forest-deep'
+          isContain ? 'bg-white dark:bg-darkBg-surface' : 'bg-forest-deep'
         } ${className}`}
       >
         <img
           src={thumbnailSrc}
-          alt={song?.title || 'Christian Song Artwork'}
+          alt={altTitle}
+          loading="lazy"
           onError={() => setImgFailed(true)}
           className={`w-full h-full ${
             isContain ? 'object-contain p-2' : 'object-cover'
@@ -83,7 +87,7 @@ export const SongArtwork = ({
         </div>
         {song?.songNumber && (
           <span className="text-[11px] font-sans font-bold tracking-wider text-gold-light/95 bg-black/25 px-2 py-0.5 rounded-full border border-gold/25">
-            ગીત #{song.songNumber}
+            {t('songs.songHash', { num: formatNumber(song.songNumber) })}
           </span>
         )}
       </div>

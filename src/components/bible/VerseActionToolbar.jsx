@@ -15,7 +15,7 @@ export const VerseActionToolbar = ({
 }) => {
   const { toggleBookmark, isBookmarked, setVerseHighlight, audioState } = useBible();
   const { addToast } = useToast();
-  const { isEnglish } = useLanguage();
+  const { isEnglish, t, formatNumber } = useLanguage();
 
   if (!selectedVerses || selectedVerses.length === 0) return null;
 
@@ -28,29 +28,29 @@ export const VerseActionToolbar = ({
       : `${displayName} ${chapter}:${sortedVerses[0].verse}-${sortedVerses[sortedVerses.length - 1].verse}`;
 
   const combinedText = sortedVerses.map((v) => `${v.verse}. ${v.text}`).join('\n');
-  const fullShareText = `"${combinedText}"\n— ${verseRefStr} (${isEnglish ? 'Vachan | Holy Bible' : 'વચન | પવિત્ર બાઇબલ'})`;
+  const fullShareText = `"${combinedText}"\n— ${verseRefStr} (${t('dailyVerse.appSignature')})`;
 
   // Copy handler
   const handleCopy = async () => {
     const copied = await copyToClipboard(fullShareText);
     if (copied) {
-      addToast(isEnglish ? 'Verse copied to clipboard!' : 'કલમ ક્લિપબોર્ડ પર કોપી થઈ ગઈ!', 'success');
+      addToast(t('toasts.verseCopied'), 'success');
     } else {
-      addToast(isEnglish ? 'Unable to copy' : 'કોપી કરવામાં અસમર્થ', 'error');
+      addToast(t('toasts.verseCopyFailed'), 'error');
     }
   };
 
   // Share handler
   const handleShare = async () => {
     const result = await shareContent({
-      title: `વચન — ${verseRefStr}`,
+      title: t('dailyVerse.shareTitle', { reference: verseRefStr }),
       text: fullShareText,
       url: window.location.href,
     });
     if (result === 'copied') {
-      addToast(isEnglish ? 'Copied to clipboard for sharing' : 'શેર કરવા માટે કલમ કોપી થઈ ગઈ!', 'success');
+      addToast(t('toasts.verseCopiedForShare'), 'success');
     } else if (result === 'failed') {
-      addToast(isEnglish ? 'Unable to share or copy' : 'શેર અથવા કોપી કરવામાં અસમર્થ', 'error');
+      addToast(t('toasts.shareFailed'), 'error');
     }
   };
 
@@ -67,28 +67,21 @@ export const VerseActionToolbar = ({
         text: v.text,
       });
     });
-    addToast(
-      isFirstBookmarked
-        ? (isEnglish ? 'Bookmark removed' : 'બુકમાર્ક દૂર કર્યો')
-        : (isEnglish ? 'Verse bookmarked!' : 'કલમ સાચવવામાં આવી!'),
-      'success'
-    );
   };
 
   // Highlight color choices
   const colors = [
-    { name: 'gold', bg: 'bg-[#C6A15B]' },
-    { name: 'sage', bg: 'bg-[#6E987B]' },
-    { name: 'rose', bg: 'bg-[#F472B6]' },
-    { name: 'blue', bg: 'bg-[#38BDF8]' },
-    { name: null, bg: 'bg-transparent border border-white/50' }, // Clear
+    { name: 'gold', labelKey: 'reader.colorGold', bg: 'bg-[#C6A15B]' },
+    { name: 'sage', labelKey: 'reader.colorSage', bg: 'bg-[#6E987B]' },
+    { name: 'rose', labelKey: 'reader.colorRose', bg: 'bg-[#F472B6]' },
+    { name: 'blue', labelKey: 'reader.colorBlue', bg: 'bg-[#38BDF8]' },
+    { name: null, labelKey: null, bg: 'bg-transparent border border-white/50' }, // Clear
   ];
 
   const handleHighlight = (color) => {
     sortedVerses.forEach((v) => {
       setVerseHighlight(book?.id, chapter, v.verse, color);
     });
-    addToast(color ? (isEnglish ? 'Highlighted!' : 'હાઇલાઇટ થયું!') : (isEnglish ? 'Highlight cleared' : 'હાઇલાઇટ રદ થયું'), 'info');
   };
 
   return createPortal(
@@ -99,7 +92,7 @@ export const VerseActionToolbar = ({
           : 'bottom-[4.5rem] lg:bottom-8'
       }`}
     >
-      <div className="bg-[#102A43]/95 dark:bg-[#070F1E]/95 backdrop-blur-xl text-ivory rounded-2xl shadow-2xl border border-gold/50 p-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div className="bg-forest-deep/95 dark:bg-darkBg/95 backdrop-blur-xl text-ivory rounded-2xl shadow-2xl border border-gold/50 p-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         {/* Reference Tag + Mobile Close Row */}
         <div className="flex items-center justify-between gap-2 px-1 sm:pl-2">
           <div className="flex items-center gap-2 min-w-0">
@@ -107,17 +100,17 @@ export const VerseActionToolbar = ({
               {verseRefStr}
             </span>
             <span className="text-xs text-ivory/70 hidden md:inline">
-              ({sortedVerses.length} {isEnglish ? 'selected' : 'પસંદ કરેલ'})
+              ({t('reader.selectedCount', { count: formatNumber(sortedVerses.length) })})
             </span>
           </div>
           <button
             type="button"
             onClick={onClearSelection}
             className="sm:hidden p-1.5 rounded-xl text-ivory/70 hover:text-red-400 hover:bg-forest transition-colors"
-            title={isEnglish ? 'Clear Selection' : 'પસંદગી રદ કરો'}
-            aria-label="Clear Selection"
+            title={t('reader.clearSelection')}
+            aria-label={t('reader.clearSelection')}
           >
-            <X className="w-4 h-4" />
+            <X className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
 
@@ -129,11 +122,11 @@ export const VerseActionToolbar = ({
               type="button"
               onClick={handleCopy}
               className="p-2 rounded-xl hover:bg-forest text-ivory hover:text-gold transition-colors flex items-center gap-1.5 text-xs font-semibold"
-              title={isEnglish ? 'Copy' : 'કોપી'}
-              aria-label="Copy Verse"
+              title={t('common.copy')}
+              aria-label={t('common.copy')}
             >
-              <Copy className="w-4 h-4" />
-              <span className="hidden sm:inline">{isEnglish ? 'Copy' : 'કોપી'}</span>
+              <Copy className="w-4 h-4" aria-hidden="true" />
+              <span className="hidden sm:inline">{t('reader.copyShort')}</span>
             </button>
 
             {/* Share */}
@@ -141,56 +134,62 @@ export const VerseActionToolbar = ({
               type="button"
               onClick={handleShare}
               className="p-2 rounded-xl hover:bg-forest text-ivory hover:text-gold transition-colors flex items-center gap-1.5 text-xs font-semibold"
-              title={isEnglish ? 'Share' : 'શેર'}
-              aria-label="Share Verse"
+              title={t('common.share')}
+              aria-label={t('common.share')}
             >
-              <Share2 className="w-4 h-4" />
-              <span className="hidden sm:inline">{isEnglish ? 'Share' : 'શેર'}</span>
+              <Share2 className="w-4 h-4" aria-hidden="true" />
+              <span className="hidden sm:inline">{t('reader.shareShort')}</span>
             </button>
 
             {/* Bookmark */}
             <button
               type="button"
               onClick={handleToggleBookmark}
-              className={`p-2 rounded-xl hover:bg-forest transition-colors flex items-center gap-1.5 text-xs font-semibold ${
+              aria-pressed={isFirstBookmarked}
+              className={`p-2 min-h-[38px] rounded-xl hover:bg-forest transition-colors flex items-center gap-1.5 text-xs font-semibold ${
                 isFirstBookmarked ? 'text-gold' : 'text-ivory'
               }`}
-              title={isEnglish ? 'Bookmark' : 'સાચવો'}
-              aria-label="Bookmark Verse"
+              title={isFirstBookmarked ? t('common.removeBookmark') : t('common.bookmark')}
+              aria-label={isFirstBookmarked ? t('common.removeBookmark') : t('common.bookmark')}
             >
               {isFirstBookmarked ? (
-                <BookmarkCheck className="w-4 h-4 text-gold fill-gold" />
+                <BookmarkCheck className="w-4 h-4 text-gold fill-gold" aria-hidden="true" />
               ) : (
-                <Bookmark className="w-4 h-4" />
+                <Bookmark className="w-4 h-4" aria-hidden="true" />
               )}
-              <span className="hidden sm:inline">{isEnglish ? 'Save' : 'સાચવો'}</span>
+              <span className="hidden sm:inline">{t('reader.saveShort')}</span>
             </button>
 
             {/* Note */}
             <button
               type="button"
               onClick={() => onOpenNoteModal(sortedVerses[0])}
-              className="p-2 rounded-xl hover:bg-forest text-ivory hover:text-gold transition-colors flex items-center gap-1.5 text-xs font-semibold"
-              title={isEnglish ? 'Add Note' : 'નોંધ ઉમેરો'}
-              aria-label="Add Verse Note"
+              className="p-2 min-h-[38px] rounded-xl hover:bg-forest text-ivory hover:text-gold transition-colors flex items-center gap-1.5 text-xs font-semibold"
+              title={t('reader.addNote')}
+              aria-label={t('reader.addNote')}
             >
-              <FileText className="w-4 h-4" />
-              <span className="hidden sm:inline">{isEnglish ? 'Note' : 'નોંધ'}</span>
+              <FileText className="w-4 h-4" aria-hidden="true" />
+              <span className="hidden sm:inline">{t('reader.noteShort')}</span>
             </button>
           </div>
 
           {/* Highlight Color Picker */}
-          <div className="flex items-center gap-1.5 pl-2 border-l border-white/20">
-            {colors.map((c, i) => (
-              <button
-                type="button"
-                key={i}
-                onClick={() => handleHighlight(c.name)}
-                className={`w-5 h-5 rounded-full ${c.bg} hover:scale-110 transition-transform active:scale-95 shadow-xs`}
-                title={c.name ? `${c.name} highlight` : 'Clear highlight'}
-                aria-label={c.name ? `Highlight ${c.name}` : 'Clear highlight'}
-              />
-            ))}
+          <div className="flex items-center gap-1.5 pl-2 border-l border-white/20" role="group" aria-label={t('reader.highlightColors')}>
+            {colors.map((c, i) => {
+              const colorLabel = c.labelKey
+                ? t('reader.highlightColor', { color: t(c.labelKey) })
+                : t('reader.clearHighlight');
+              return (
+                <button
+                  type="button"
+                  key={i}
+                  onClick={() => handleHighlight(c.name)}
+                  className={`w-7 h-7 rounded-full ${c.bg} hover:scale-110 transition-transform active:scale-95 shadow-xs`}
+                  title={colorLabel}
+                  aria-label={colorLabel}
+                />
+              );
+            })}
           </div>
 
           {/* Desktop Close / Dismiss */}
@@ -198,10 +197,10 @@ export const VerseActionToolbar = ({
             type="button"
             onClick={onClearSelection}
             className="hidden sm:inline-flex p-1.5 rounded-xl text-ivory/60 hover:text-red-400 hover:bg-forest transition-colors ml-1"
-            title={isEnglish ? 'Clear Selection' : 'પસંદગી રદ કરો'}
-            aria-label="Clear Selection"
+            title={t('reader.clearSelection')}
+            aria-label={t('reader.clearSelection')}
           >
-            <X className="w-4 h-4" />
+            <X className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
       </div>

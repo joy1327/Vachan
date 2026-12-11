@@ -19,7 +19,7 @@ export const BookSelectorModal = ({
   currentChapter,
   onSelectBookAndChapter,
 }) => {
-  const { isEnglish } = useLanguage();
+  const { isEnglish, t, formatNumber } = useLanguage();
   const [activeTab, setActiveTab] = useState('ALL'); // 'ALL' | 'OT' | 'NT'
   const [searchQuery, setSearchQuery] = useState('');
   const [mobileStep, setMobileStep] = useState('books'); // 'books' | 'chapters'
@@ -72,7 +72,8 @@ export const BookSelectorModal = ({
         (b) =>
           b.name.toLowerCase().includes(q) ||
           b.englishName.toLowerCase().includes(q) ||
-          b.category.toLowerCase().includes(q)
+          b.category.toLowerCase().includes(q) ||
+          (b.englishCategory && b.englishCategory.toLowerCase().includes(q))
       );
     }
     return list;
@@ -121,17 +122,17 @@ export const BookSelectorModal = ({
                 id="book-selector-title"
                 className="text-base sm:text-lg font-bold text-forest-deep dark:text-ivory leading-tight truncate"
               >
-                {isEnglish ? 'Select Book & Chapter' : 'પુસ્તક અને અધ્યાય પસંદ કરો'}
+                {t('reader.selectBookChapter')}
               </h2>
               <div className="flex items-center gap-2 text-[11px] sm:text-xs text-vachanText-secondary dark:text-gray-400 font-sans truncate">
                 <span>
-                  {isEnglish ? '66 Books of the Holy Bible' : 'પવિત્ર બાઇબલનાં ૬૬ પુસ્તકો'}
+                  {t('reader.modalSubtitle')}
                 </span>
                 {activeBookName && (
                   <>
-                    <span className="hidden xs:inline">•</span>
+                    <span className="hidden xs:inline" aria-hidden="true">•</span>
                     <span className="hidden xs:inline-flex items-center gap-1 text-gold-dark dark:text-gold font-semibold">
-                      <BookOpen className="w-3 h-3" />
+                      <BookOpen className="w-3 h-3" aria-hidden="true" />
                       {activeBookName} {currentChapter}
                     </span>
                   </>
@@ -141,11 +142,13 @@ export const BookSelectorModal = ({
           </div>
 
           <button
+            type="button"
             onClick={onClose}
             className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl text-vachanText-secondary hover:text-forest-deep dark:text-gray-400 dark:hover:text-ivory hover:bg-stone-200/70 dark:hover:bg-darkBg transition-colors flex items-center justify-center shrink-0"
-            aria-label="Close Book Selector"
+            title={t('reader.closeSelector')}
+            aria-label={t('reader.closeSelector')}
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
@@ -153,15 +156,12 @@ export const BookSelectorModal = ({
         <div className="px-4 sm:px-6 py-3 border-b border-stone-200/80 dark:border-darkBg-border bg-white dark:bg-darkBg-card flex flex-col sm:flex-row sm:items-center gap-2.5 shrink-0">
           {/* Search Field */}
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-vachanText-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-vachanText-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
             <input
               ref={searchInputRef}
               type="text"
-              placeholder={
-                isEnglish
-                  ? 'Search book (Genesis, Psalms, John...)'
-                  : 'પુસ્તક શોધો (ઉદા. યોહાન, John, ગીતશાસ્ત્ર)...'
-              }
+              placeholder={t('reader.searchBookPlaceholder')}
+              aria-label={t('reader.searchBookPlaceholder')}
               value={searchQuery}
               onChange={(e) => {
                 setSearchQuery(e.target.value);
@@ -171,14 +171,16 @@ export const BookSelectorModal = ({
             />
             {searchQuery && (
               <button
+                type="button"
                 onClick={() => {
                   setSearchQuery('');
                   searchInputRef.current?.focus();
                 }}
                 className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-vachanText-muted hover:text-forest-deep dark:hover:text-white"
-                aria-label="Clear search"
+                title={t('common.clearSearch')}
+                aria-label={t('common.clearSearch')}
               >
-                <X className="w-3.5 h-3.5" />
+                <X className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
             )}
           </div>
@@ -186,11 +188,12 @@ export const BookSelectorModal = ({
           {/* Segmented Testament Tabs */}
           <div className="flex items-center bg-stone-100 dark:bg-darkBg p-1 rounded-xl border border-stone-200/70 dark:border-darkBg-border shrink-0 overflow-x-auto">
             {[
-              { id: 'ALL', label: isEnglish ? 'All (66)' : 'બધાં (66)' },
-              { id: 'OT', label: isEnglish ? 'Old (39)' : 'જૂનો કરાર (39)' },
-              { id: 'NT', label: isEnglish ? 'New (27)' : 'નવો કરાર (27)' },
+              { id: 'ALL', label: `${t('bible.booksTabAll')} (${formatNumber(66)})` },
+              { id: 'OT', label: `${t('bible.booksTabOT')} (${formatNumber(39)})` },
+              { id: 'NT', label: `${t('bible.booksTabNT')} (${formatNumber(27)})` },
             ].map((tab) => (
               <button
+                type="button"
                 key={tab.id}
                 onClick={() => {
                   setActiveTab(tab.id);
@@ -212,28 +215,28 @@ export const BookSelectorModal = ({
         <div className="md:hidden px-4 py-2 border-b border-stone-200/70 dark:border-darkBg-border bg-stone-50 dark:bg-darkBg-surface flex items-center justify-between gap-2 shrink-0">
           {mobileStep === 'chapters' ? (
             <button
+              type="button"
               onClick={() => setMobileStep('books')}
               className="inline-flex items-center gap-1.5 text-xs font-bold text-forest dark:text-gold py-1"
             >
-              <ChevronLeft className="w-4 h-4" />
-              <span>{isEnglish ? 'All Books' : 'બધાં પુસ્તકો'}</span>
+              <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+              <span>{t('reader.backToBooks')}</span>
             </button>
           ) : (
             <span className="text-xs font-bold text-vachanText-secondary dark:text-gray-400">
-              {isEnglish ? `Select a Book (${filteredBooks.length})` : `પુસ્તક પસંદ કરો (${filteredBooks.length})`}
+              {t('reader.allBooks')} ({formatNumber(filteredBooks.length)})
             </span>
           )}
 
           {selectedBook && (
             <button
+              type="button"
               onClick={() => setMobileStep(mobileStep === 'books' ? 'chapters' : 'books')}
               className="text-xs font-bold px-2.5 py-1 rounded-lg bg-gold/15 text-gold-dark dark:text-gold border border-gold/30 truncate max-w-[180px]"
             >
               {mobileStep === 'books'
                 ? `${isEnglish ? selectedBook.englishName : selectedBook.name} →`
-                : isEnglish
-                ? 'Switch Book'
-                : 'પુસ્તક બદલો'}
+                : t('reader.backToBooks')}
             </button>
           )}
         </div>
@@ -247,25 +250,26 @@ export const BookSelectorModal = ({
             } md:col-span-5 flex-col min-h-0 border-r border-stone-200/80 dark:border-darkBg-border bg-white dark:bg-darkBg-card`}
           >
             <div className="hidden md:flex items-center justify-between px-4 py-2.5 border-b border-stone-100 dark:border-darkBg-border/60 text-[11px] font-bold uppercase tracking-wider text-vachanText-muted dark:text-gray-400 shrink-0">
-              <span>{isEnglish ? 'Books' : 'પુસ્તકોની યાદી'}</span>
-              <span>{filteredBooks.length}</span>
+              <span>{t('bible.allBooks')}</span>
+              <span>{formatNumber(filteredBooks.length)}</span>
             </div>
 
             <div className="flex-1 overflow-y-auto p-2.5 sm:p-3 space-y-1">
               {filteredBooks.length === 0 ? (
                 <div className="py-12 px-4 text-center space-y-2">
-                  <Sparkles className="w-6 h-6 text-gold/60 mx-auto" />
+                  <Sparkles className="w-6 h-6 text-gold/60 mx-auto" aria-hidden="true" />
                   <p className="text-sm font-semibold text-vachanText-secondary dark:text-gray-400">
-                    {isEnglish ? 'No matching books found' : 'કોઈ પુસ્તક મળ્યું નથી'}
+                    {t('reader.noBooksMatched')}
                   </p>
                   <button
+                    type="button"
                     onClick={() => {
                       setSearchQuery('');
                       setActiveTab('ALL');
                     }}
                     className="text-xs font-bold text-gold hover:underline"
                   >
-                    {isEnglish ? 'Reset filters' : 'ફિલ્ટર રીસેટ કરો'}
+                    {t('common.reset')}
                   </button>
                 </div>
               ) : (
@@ -273,10 +277,14 @@ export const BookSelectorModal = ({
                   const isSelected = selectedBook?.id === book.id;
                   const isActiveReading = currentBookId === book.id;
                   const primaryBookName = isEnglish ? book.englishName : book.name;
-                  const secondaryBookName = isEnglish ? book.name : book.englishName;
+                  const bookCategory = isEnglish ? (book.englishCategory || book.category) : book.category;
+                  const testamentTag = isEnglish
+                    ? book.testament
+                    : (book.testament === 'OT' ? 'જૂ' : 'ન');
 
                   return (
                     <button
+                      type="button"
                       key={book.id}
                       onClick={() => handleSelectBook(book)}
                       className={`w-full text-left px-3 py-2.5 rounded-xl transition-all flex items-center justify-between gap-2 group ${
@@ -294,8 +302,9 @@ export const BookSelectorModal = ({
                               ? 'bg-stone-100 text-forest-deep dark:bg-darkBg dark:text-gray-300 border border-stone-200/70 dark:border-darkBg-border'
                               : 'bg-gold/15 text-gold-dark dark:bg-gold/15 dark:text-gold border border-gold/30'
                           }`}
+                          title={book.testament === 'OT' ? t('bible.ot') : t('bible.nt')}
                         >
-                          {book.testament}
+                          {testamentTag}
                         </span>
                         <div className="min-w-0">
                           <div className="text-sm font-bold leading-snug truncate flex items-center gap-1.5">
@@ -303,7 +312,7 @@ export const BookSelectorModal = ({
                             {isActiveReading && (
                               <span
                                 className="w-1.5 h-1.5 rounded-full bg-gold shrink-0"
-                                title={isEnglish ? 'Currently reading' : 'હાલમાં વાંચેલ'}
+                                title={t('reader.currentlyReading')}
                               />
                             )}
                           </div>
@@ -314,7 +323,7 @@ export const BookSelectorModal = ({
                                 : 'text-vachanText-muted dark:text-gray-400'
                             }`}
                           >
-                            {secondaryBookName}
+                            {bookCategory}
                           </div>
                         </div>
                       </div>
@@ -327,12 +336,13 @@ export const BookSelectorModal = ({
                               : 'bg-stone-100 dark:bg-darkBg text-vachanText-secondary dark:text-gray-400'
                           }`}
                         >
-                          {book.chapters}
+                          {formatNumber(book.chapters)}
                         </span>
                         <ChevronRight
                           className={`w-4 h-4 transition-transform group-hover:translate-x-0.5 ${
                             isSelected ? 'text-gold' : 'text-vachanText-muted/70'
                           }`}
+                          aria-hidden="true"
                         />
                       </div>
                     </button>
@@ -359,22 +369,20 @@ export const BookSelectorModal = ({
                         {isEnglish ? selectedBook.englishName : selectedBook.name}
                       </h3>
                       <span className="text-[10px] font-sans font-bold uppercase px-2 py-0.5 rounded-full bg-gold/15 text-gold-dark dark:text-gold border border-gold/30 shrink-0">
-                        {selectedBook.testament === 'OT'
-                          ? isEnglish ? 'Old Testament' : 'જૂનો કરાર'
-                          : isEnglish ? 'New Testament' : 'નવો કરાર'}
+                        {selectedBook.testament === 'OT' ? t('bible.ot') : t('bible.nt')}
                       </span>
                     </div>
                     <p className="text-xs text-vachanText-secondary dark:text-gray-400 font-sans mt-0.5 truncate">
-                      {isEnglish ? selectedBook.name : selectedBook.englishName} • {selectedBook.category}
+                      {isEnglish ? (selectedBook.englishCategory || selectedBook.category) : selectedBook.category} • {t('bible.chaptersCount', { count: formatNumber(selectedBook.chapters) })}
                     </p>
                   </div>
 
                   <div className="text-right shrink-0">
                     <div className="text-xs font-bold text-forest-deep dark:text-ivory">
-                      {selectedBook.chapters} {isEnglish ? 'Ch.' : 'અધ્યાય'}
+                      {t('bible.chaptersCount', { count: formatNumber(selectedBook.chapters) })}
                     </div>
                     <div className="text-[10px] text-vachanText-muted dark:text-gray-400">
-                      {isEnglish ? 'Tap to open' : 'ખોલવા ક્લિક કરો'}
+                      {t('reader.selectChapterPrompt')}
                     </div>
                   </div>
                 </div>
@@ -385,8 +393,10 @@ export const BookSelectorModal = ({
                     {Array.from({ length: selectedBook.chapters }, (_, i) => i + 1).map((ch) => {
                       const isCurrentChap =
                         selectedBook.id === currentBookId && ch === Number(currentChapter);
+                      const chapTitle = `${isEnglish ? selectedBook.englishName : selectedBook.name} — ${t('reader.shortChapter', { chapter: ch })}`;
                       return (
                         <button
+                          type="button"
                           key={ch}
                           onClick={() => handleChooseChapter(ch)}
                           className={`h-10 sm:h-11 rounded-xl font-bold text-sm font-sans transition-all flex items-center justify-center ${
@@ -394,9 +404,8 @@ export const BookSelectorModal = ({
                               ? 'bg-gradient-to-br from-gold to-gold-dark text-forest-deep font-extrabold ring-2 ring-forest dark:ring-gold shadow-md scale-[1.03]'
                               : 'bg-white dark:bg-darkBg hover:bg-forest hover:text-ivory dark:hover:bg-forest-light text-forest-deep dark:text-gray-200 border border-stone-200/80 dark:border-darkBg-border shadow-2xs active:scale-95'
                           }`}
-                          title={`${isEnglish ? selectedBook.englishName : selectedBook.name} ${
-                            isEnglish ? 'Chapter' : 'અધ્યાય'
-                          } ${ch}`}
+                          title={chapTitle}
+                          aria-label={chapTitle}
                         >
                           {ch}
                         </button>

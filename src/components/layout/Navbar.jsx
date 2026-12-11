@@ -1,13 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { BookOpen, Search, Moon, Sun, Menu, X, User, Sparkles } from 'lucide-react';
+import { BookOpen, Search, Moon, Sun, Menu, X, User } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { LanguageSelector } from '../common/LanguageSelector';
 
 export const Navbar = () => {
   const { theme, toggleTheme } = useTheme();
-  const { isEnglish } = useLanguage();
+  const { t } = useLanguage();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const navigate = useNavigate();
 
@@ -26,56 +26,54 @@ export const Navbar = () => {
   }, [mobileMenuOpen]);
 
   const navLinks = [
-    { to: '/', label: isEnglish ? 'Home' : 'મુખ્ય પૃષ્ઠ' },
-    { to: '/read', label: isEnglish ? 'Bible' : 'બાઇબલ' },
-    { to: '/songs', label: isEnglish ? 'Bhajan Sangrah' : 'ભજન સંગ્રહ' },
-    { to: '/daily-verse', label: isEnglish ? 'Daily Verse' : 'આજનું વચન' },
-    { to: '/study', label: isEnglish ? 'Study' : 'અભ્યાસ' },
-    { to: '/plans', label: isEnglish ? 'Plans' : 'યોજના' },
-    { to: '/prayer', label: isEnglish ? 'Prayer' : 'પ્રાર્થના' },
-    { to: '/community', label: isEnglish ? 'Community' : 'સંગત' },
-    { to: '/about', label: isEnglish ? 'About' : 'પરિચય' },
+    { to: '/', label: t('nav.home') },
+    { to: '/read', label: t('nav.bible') },
+    { to: '/songs', label: t('nav.songs') },
+    { to: '/daily-verse', label: t('nav.dailyVerse') },
+    { to: '/study', label: t('nav.study') },
+    { to: '/plans', label: t('nav.plans') },
+    { to: '/prayer', label: t('nav.prayer') },
+    { to: '/community', label: t('nav.community') },
+    { to: '/about', label: t('nav.about') },
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-white/85 dark:bg-darkBg/90 backdrop-blur-md border-b border-stone-200/70 dark:border-darkBg-border transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+    <header className="sticky top-0 z-50 bg-white/90 dark:bg-darkBg/95 backdrop-blur-md border-b border-stone-200/80 dark:border-darkBg-border transition-colors">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between gap-2 h-16">
           {/* Logo & Brand Identity */}
           <Link
             to="/"
-            className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-xl p-1"
-            aria-label="Vachan Home"
+            className="flex items-center gap-2.5 group rounded-xl p-1 flex-shrink-0"
+            aria-label={t('nav.homeAria')}
           >
             <div className="w-9 h-9 rounded-xl bg-forest-deep text-gold flex items-center justify-center shadow-sm group-hover:scale-105 transition-all duration-300 border border-gold/30">
-              <BookOpen className="w-4 h-4 stroke-[2.2]" />
+              <BookOpen className="w-4 h-4 stroke-[2.2]" aria-hidden="true" />
             </div>
             <div className="flex flex-col">
               <div className="flex items-center gap-1.5 leading-none">
                 <span className="font-gujarati text-xl font-bold tracking-tight text-forest-deep dark:text-ivory group-hover:text-forest transition-colors">
-                  વચન
-                </span>
-                <span className="text-[9px] uppercase font-sans font-extrabold tracking-wider px-1.5 py-0.5 rounded bg-gold/15 text-gold-dark dark:text-gold border border-gold/30">
-                  VACHAN
+                  {t('meta.brand')}
                 </span>
               </div>
-              <span className="text-[10px] font-sans text-vachanText-muted dark:text-gray-400 mt-0.5 hidden xs:inline">
-                {isEnglish ? 'Gujarati & English Bible' : 'પવિત્ર બાઇબલ અને આત્મિક વિકાસ'}
+              <span className="text-[11px] font-sans text-vachanText-secondary dark:text-darkBg-muted mt-0.5 hidden xl:inline">
+                {t('meta.brandSubtitle')}
               </span>
             </div>
           </Link>
 
           {/* Desktop Navigation Links (Editorial Minimalist) */}
-          <nav className="hidden lg:flex items-center gap-1 xl:gap-1.5" aria-label="Main Navigation">
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1" aria-label={t('nav.mainNavigation')}>
             {navLinks.map((link) => (
               <NavLink
                 key={link.to}
                 to={link.to}
+                end={link.to === '/'}
                 className={({ isActive }) =>
-                  `px-3 py-1.5 rounded-lg text-xs font-semibold transition-all font-gujarati ${
+                  `px-2 xl:px-3 py-2 rounded-lg text-[11.5px] xl:text-xs font-semibold whitespace-nowrap transition-all font-gujarati ${
                     isActive
-                      ? 'bg-forest text-ivory dark:bg-forest-light dark:text-ivory shadow-xs font-bold'
-                      : 'text-vachanText-body dark:text-gray-300 hover:text-forest-deep dark:hover:text-gold hover:bg-stone-100 dark:hover:bg-darkBg-card'
+                      ? 'bg-forest text-ivory dark:bg-forest-light dark:text-ivory shadow-xs font-bold ring-1 ring-gold/40'
+                      : 'text-vachanText-body dark:text-darkBg-muted hover:text-forest-deep dark:hover:text-gold hover:bg-stone-100 dark:hover:bg-darkBg-card'
                   }`
                 }
               >
@@ -85,104 +83,121 @@ export const Navbar = () => {
           </nav>
 
           {/* Action Tools */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
             {/* Language Selector Dropdown */}
             <LanguageSelector variant="dropdown" className="hidden sm:block" />
 
             {/* Search Button */}
             <button
+              type="button"
               onClick={() => navigate('/search')}
-              className="w-9 h-9 rounded-xl text-vachanText-body dark:text-gray-200 bg-stone-50 dark:bg-darkBg-card border border-stone-200/80 dark:border-darkBg-border hover:border-gold hover:text-forest dark:hover:text-gold transition-all shadow-xs flex items-center justify-center focus-visible:ring-2 focus-visible:ring-gold"
-              title={isEnglish ? 'Search Scripture' : 'શાસ્ત્ર શોધો (Search)'}
-              aria-label="Search Bible"
+              className="w-10 h-10 rounded-xl text-vachanText-body dark:text-gray-200 bg-stone-50 dark:bg-darkBg-card border border-stone-200/80 dark:border-darkBg-border hover:border-gold hover:text-forest dark:hover:text-gold transition-all shadow-xs flex items-center justify-center"
+              title={t('nav.search')}
+              aria-label={t('nav.search')}
             >
-              <Search className="w-4 h-4" />
+              <Search className="w-4 h-4" aria-hidden="true" />
             </button>
 
             {/* Dashboard / Bookmarks Button */}
             <Link
               to="/dashboard"
-              className="w-9 h-9 rounded-xl text-vachanText-body dark:text-gray-200 bg-stone-50 dark:bg-darkBg-card border border-stone-200/80 dark:border-darkBg-border hover:border-gold hover:text-forest dark:hover:text-gold transition-all shadow-xs flex items-center justify-center focus-visible:ring-2 focus-visible:ring-gold"
-              title={isEnglish ? 'My Dashboard & Bookmarks' : 'મારું ડેશબોર્ડ (બુકમાર્ક્સ)'}
-              aria-label="My Dashboard"
+              className="w-10 h-10 rounded-xl text-vachanText-body dark:text-gray-200 bg-stone-50 dark:bg-darkBg-card border border-stone-200/80 dark:border-darkBg-border hover:border-gold hover:text-forest dark:hover:text-gold transition-all shadow-xs flex items-center justify-center"
+              title={t('nav.dashboardFull')}
+              aria-label={t('nav.dashboard')}
             >
-              <User className="w-4 h-4" />
+              <User className="w-4 h-4" aria-hidden="true" />
             </Link>
 
             {/* Dark / Light Mode Toggle */}
             <button
+              type="button"
               onClick={toggleTheme}
-              className="w-9 h-9 rounded-xl text-vachanText-body dark:text-gold bg-stone-50 dark:bg-darkBg-card border border-stone-200/80 dark:border-darkBg-border hover:border-gold transition-all shadow-xs flex items-center justify-center focus-visible:ring-2 focus-visible:ring-gold"
-              title={theme === 'dark' ? (isEnglish ? 'Light Mode' : 'પ્રકાશ મોડ') : (isEnglish ? 'Dark Mode' : 'અંધકાર મોડ')}
-              aria-label="Toggle Reading Theme"
+              className="w-10 h-10 rounded-xl text-vachanText-body dark:text-gold bg-stone-50 dark:bg-darkBg-card border border-stone-200/80 dark:border-darkBg-border hover:border-gold transition-all shadow-xs flex items-center justify-center"
+              title={theme === 'dark' ? t('theme.lightMode') : t('theme.darkMode')}
+              aria-label={theme === 'dark' ? t('theme.switchToLight') : t('theme.switchToDark')}
             >
               {theme === 'dark' ? (
-                <Sun className="w-4 h-4 text-gold" />
+                <Sun className="w-4 h-4 text-gold" aria-hidden="true" />
               ) : (
-                <Moon className="w-4 h-4 text-forest" />
+                <Moon className="w-4 h-4 text-forest" aria-hidden="true" />
               )}
             </button>
 
             {/* Mobile Menu Button (opens mobile drawer) */}
             <button
+              type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden w-9 h-9 rounded-xl text-vachanText-main dark:text-gray-200 bg-stone-50 dark:bg-darkBg-card border border-stone-200/80 dark:border-darkBg-border hover:border-gold transition-all shadow-xs flex items-center justify-center focus-visible:ring-2 focus-visible:ring-gold"
-              aria-label="Toggle Navigation Menu"
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-nav-drawer"
+              className="lg:hidden w-10 h-10 rounded-xl text-vachanText-main dark:text-gray-200 bg-stone-50 dark:bg-darkBg-card border border-stone-200/80 dark:border-darkBg-border hover:border-gold transition-all shadow-xs flex items-center justify-center"
+              aria-label={mobileMenuOpen ? t('nav.closeMenu') : t('nav.openMenu')}
+              title={mobileMenuOpen ? t('nav.closeMenu') : t('nav.openMenu')}
             >
-              {mobileMenuOpen ? <X className="w-4 h-4 text-forest dark:text-gold" /> : <Menu className="w-4 h-4" />}
+              {mobileMenuOpen ? <X className="w-4 h-4 text-forest dark:text-gold" aria-hidden="true" /> : <Menu className="w-4 h-4" aria-hidden="true" />}
             </button>
           </div>
         </div>
       </div>
 
-      {/* Mobile Drawer Dropdown */}
+      {/* Mobile Drawer Dropdown + Backdrop */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-stone-200/80 dark:border-darkBg-border bg-white/98 dark:bg-darkBg-surface/98 backdrop-blur-xl px-4 pt-3 pb-24 max-h-[calc(100dvh-4rem)] overflow-y-auto space-y-2.5 shadow-2xl animate-fade-in font-gujarati">
-          {/* Mobile Language Selector Row */}
-          <div className="flex items-center justify-between p-3 mb-2 bg-ivory dark:bg-darkBg rounded-2xl border border-stone-200/70 dark:border-darkBg-border shadow-xs">
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-gold" />
-              <span className="text-xs font-bold text-forest-deep dark:text-ivory">
-                {isEnglish ? 'Select Language' : 'ભાષા પસંદ કરો'}
-              </span>
-            </div>
-            <LanguageSelector variant="segmented" />
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-            {navLinks.map((link) => (
-              <NavLink
-                key={link.to}
-                to={link.to}
-                onClick={() => setMobileMenuOpen(false)}
-                className={({ isActive }) =>
-                  `flex items-center justify-between px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
-                    isActive
-                      ? 'bg-forest text-ivory dark:bg-forest-light dark:text-ivory shadow-xs font-bold'
-                      : 'text-vachanText-body dark:text-gray-200 hover:bg-stone-100 dark:hover:bg-darkBg-card'
-                  }`
-                }
-              >
-                <span>{link.label}</span>
-                <span className="text-xs text-vachanText-muted">→</span>
-              </NavLink>
-            ))}
-          </div>
-
-          <div className="pt-2 border-t border-stone-200/70 dark:border-darkBg-border mt-2">
-            <Link
-              to="/dashboard"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-between px-4 py-2.5 rounded-xl text-xs font-semibold text-forest dark:text-gold bg-stone-50 dark:bg-darkBg border border-stone-200/70 dark:border-darkBg-border hover:border-gold transition-colors shadow-xs"
-            >
+        <>
+          <div
+            className="lg:hidden fixed inset-0 top-16 bg-black/45 backdrop-blur-[2px] z-40"
+            onClick={() => setMobileMenuOpen(false)}
+            aria-hidden="true"
+          />
+          <div
+            id="mobile-nav-drawer"
+            className="lg:hidden relative z-50 border-t border-stone-200/80 dark:border-darkBg-border bg-white dark:bg-darkBg-surface px-4 pt-3 pb-24 max-h-[calc(100dvh-4rem)] overflow-y-auto space-y-2.5 shadow-2xl animate-fade-in font-gujarati"
+          >
+            {/* Mobile Language Selector Row */}
+            <div className="flex items-center justify-between p-3 mb-2 bg-ivory dark:bg-darkBg rounded-2xl border border-stone-200/70 dark:border-darkBg-border shadow-xs">
               <div className="flex items-center gap-2">
-                <User className="w-3.5 h-3.5 text-gold" />
-                <span>{isEnglish ? 'My Dashboard & Bookmarks' : 'મારું ડેશબોર્ડ (બુકમાર્ક્સ અને નોંધો)'}</span>
+                <span className="w-2 h-2 rounded-full bg-gold" aria-hidden="true" />
+                <span className="text-xs font-bold text-forest-deep dark:text-ivory">
+                  {t('language.select')}
+                </span>
               </div>
-              <span className="text-xs text-vachanText-muted">→</span>
-            </Link>
+              <LanguageSelector variant="segmented" />
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+              {navLinks.map((link) => (
+                <NavLink
+                  key={link.to}
+                  to={link.to}
+                  end={link.to === '/'}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={({ isActive }) =>
+                    `flex items-center justify-between px-4 py-3 min-h-[44px] rounded-xl text-sm font-semibold transition-all ${
+                      isActive
+                        ? 'bg-forest text-ivory dark:bg-forest-light dark:text-ivory shadow-xs font-bold'
+                        : 'text-vachanText-body dark:text-gray-200 hover:bg-stone-100 dark:hover:bg-darkBg-card'
+                    }`
+                  }
+                >
+                  <span>{link.label}</span>
+                  <span className="text-xs opacity-70" aria-hidden="true">→</span>
+                </NavLink>
+              ))}
+            </div>
+
+            <div className="pt-2 border-t border-stone-200/70 dark:border-darkBg-border mt-2">
+              <Link
+                to="/dashboard"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center justify-between px-4 py-3 min-h-[44px] rounded-xl text-xs sm:text-sm font-semibold text-forest dark:text-gold bg-stone-50 dark:bg-darkBg border border-stone-200/70 dark:border-darkBg-border hover:border-gold transition-colors shadow-xs"
+              >
+                <div className="flex items-center gap-2">
+                  <User className="w-4 h-4 text-gold" aria-hidden="true" />
+                  <span>{t('nav.dashboardFull')}</span>
+                </div>
+                <span className="text-xs opacity-70" aria-hidden="true">→</span>
+              </Link>
+            </div>
           </div>
-        </div>
+        </>
       )}
     </header>
   );
